@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Sample tender list preview with placeholder rows">
+  <rect width="1600" height="1000" fill="#f4f7fb"/>
+  <rect width="1600" height="72" fill="#ffffff"/>
+  <text x="32" y="44" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="18" font-weight="700">New Tenders  24</text>
+  <text x="280" y="44" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="14">Wish list  3    Target  2    Final  1    Pipeline  18    Submitted  40    Closed  12</text>
+  <rect x="24" y="92" width="220" height="40" rx="8" fill="#fff"/>
+  <text x="40" y="117" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="13">All sectors</text>
+  <rect x="256" y="92" width="220" height="40" rx="8" fill="#fff"/>
+  <text x="272" y="117" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="13">All tenders</text>
+  <rect x="488" y="92" width="220" height="40" rx="8" fill="#fff"/>
+  <text x="504" y="117" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="13">Sort by date</text>
+  <rect x="24" y="148" width="1552" height="44" rx="8" fill="#fff"/>
+  <text x="40" y="176" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13">Search sample tender name, demo id, or region</text>
+  <rect x="24" y="210" width="1552" height="44" fill="#0e6ba8"/>
+  <text x="48" y="238" fill="#fff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">#     DEMO ID          TENDER NAME                         SECTOR      TYPE        CLIENT            REGION        NOTES</text>
+  <g font-family="Segoe UI, sans-serif" font-size="13" fill="#1e293b">
+    <rect x="24" y="254" width="1552" height="88" fill="#fff"/>
+    <text x="48" y="292">1</text>
+    <text x="90" y="292" font-weight="700">DEMO-26-01-0101</text>
+    <text x="280" y="286">Sample corridor upgrade study</text>
+    <text x="280" y="312" fill="#64748b">Placeholder notice for a highway link</text>
+    <text x="760" y="292">Highway</text>
+    <text x="900" y="292">Study</text>
+    <text x="1040" y="292">Sample Authority</text>
+    <text x="1240" y="292">North</text>
+    <text x="1400" y="292" fill="#087fd2">View</text>
+    <rect x="24" y="342" width="1552" height="88" fill="#f8fafc"/>
+    <text x="48" y="380">2</text>
+    <text x="90" y="380" font-weight="700">DEMO-26-01-0102</text>
+    <text x="280" y="374">Demo bridge assessment</text>
+    <text x="280" y="400" fill="#64748b">Example scope for a river crossing</text>
+    <text x="760" y="380">Metro</text>
+    <text x="900" y="380">Review</text>
+    <text x="1040" y="380">Demo Department</text>
+    <text x="1240" y="380">West</text>
+    <text x="1400" y="380" fill="#087fd2">View</text>
+    <rect x="24" y="430" width="1552" height="88" fill="#fff"/>
+    <text x="48" y="468">3</text>
+    <text x="90" y="468" font-weight="700">DEMO-26-01-0103</text>
+    <text x="280" y="462">Example urban link</text>
+    <text x="280" y="488" fill="#64748b">Fictional city road improvement</text>
+    <text x="760" y="468">Highway</text>
+    <text x="900" y="468">Advisory</text>
+    <text x="1040" y="468">Sample Works</text>
+    <text x="1240" y="468">South</text>
+    <text x="1400" y="468" fill="#087fd2">View</text>
+    <rect x="24" y="518" width="1552" height="88" fill="#f8fafc"/>
+    <text x="48" y="556">4</text>
+    <text x="90" y="556" font-weight="700">DEMO-26-01-0104</text>
+    <text x="280" y="550">Sample feasibility note</text>
+    <text x="280" y="576" fill="#64748b">Placeholder package, no live record</text>
+    <text x="760" y="556">Other</text>
+    <text x="900" y="556">Study</text>
+    <text x="1040" y="556">Example Client</text>
+    <text x="1240" y="556">East</text>
+    <text x="1400" y="556" fill="#087fd2">View</text>
+    <rect x="24" y="606" width="1552" height="88" fill="#fff"/>
+    <text x="48" y="644">5</text>
+    <text x="90" y="644" font-weight="700">DEMO-26-01-0105</text>
+    <text x="280" y="638">Demo station precinct</text>
+    <text x="280" y="664" fill="#64748b">Illustrative transit area study</text>
+    <text x="760" y="644">Metro</text>
+    <text x="900" y="644">Study</text>
+    <text x="1040" y="644">Sample Authority</text>
+    <text x="1240" y="644">Central</text>
+    <text x="1400" y="644" fill="#087fd2">View</text>
+  </g>
+  <text x="32" y="760" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="13">Showing 5 sample rows. Figures and names are placeholders.</text>
+</svg>

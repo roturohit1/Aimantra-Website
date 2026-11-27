@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Sample tender dashboard preview with placeholder figures">
+  <rect width="1600" height="1000" fill="#f4f7fb"/>
+  <rect width="1600" height="64" fill="#ffffff"/>
+  <circle cx="36" cy="32" r="12" fill="#087fd2"/>
+  <text x="56" y="38" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">AIMANTRA</text>
+  <rect x="210" y="16" width="118" height="32" rx="8" fill="#e8f3fc"/>
+  <text x="232" y="37" fill="#087fd2" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">Dashboard</text>
+  <text x="348" y="37" fill="#475569" font-family="Segoe UI, sans-serif" font-size="13">Search Tender</text>
+  <text x="468" y="37" fill="#475569" font-family="Segoe UI, sans-serif" font-size="13">Tender</text>
+  <text x="548" y="37" fill="#475569" font-family="Segoe UI, sans-serif" font-size="13">Task Planner</text>
+  <text x="668" y="37" fill="#475569" font-family="Segoe UI, sans-serif" font-size="13">EMD Details</text>
+  <text x="790" y="37" fill="#475569" font-family="Segoe UI, sans-serif" font-size="13">Partners</text>
+  <text x="888" y="37" fill="#475569" font-family="Segoe UI, sans-serif" font-size="13">Certifications</text>
+  <circle cx="1520" cy="32" r="16" fill="#0e6ba8"/>
+  <text x="1513" y="37" fill="#fff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">A</text>
+  <text x="32" y="104" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">Tender Dashboard</text>
+  <text x="1288" y="100" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="13">Today   Week   Month   All</text>
+  <rect x="32" y="128" width="1536" height="92" rx="12" fill="#0e6ba8"/>
+  <text x="56" y="164" fill="#dbeafe" font-family="Segoe UI, sans-serif" font-size="13">New Tenders</text>
+  <text x="56" y="196" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="28" font-weight="700">24</text>
+  <text x="220" y="164" fill="#dbeafe" font-family="Segoe UI, sans-serif" font-size="13">Shortlisted</text>
+  <text x="220" y="196" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="28" font-weight="700">11</text>
+  <text x="420" y="164" fill="#dbeafe" font-family="Segoe UI, sans-serif" font-size="13">Bid prep</text>
+  <text x="420" y="196" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="28" font-weight="700">8</text>
+  <text x="600" y="164" fill="#dbeafe" font-family="Segoe UI, sans-serif" font-size="13">Submitted</text>
+  <text x="600" y="196" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="28" font-weight="700">5</text>
+  <text x="800" y="164" fill="#dbeafe" font-family="Segoe UI, sans-serif" font-size="13">Tech open</text>
+  <text x="800" y="196" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="28" font-weight="700">2</text>
+  <text x="980" y="164" fill="#dbeafe" font-family="Segoe UI, sans-serif" font-size="13">Financial</text>
+  <text x="980" y="196" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="28" font-weight="700">1</text>
+  <rect x="1280" y="148" width="250" height="48" rx="24" fill="#f59e0b"/>
+  <text x="1336" y="178" fill="#fff" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Sample tracker</text>
+  <rect x="32" y="240" width="1536" height="56" rx="10" fill="#ffffff"/>
+  <text x="52" y="274" fill="#334155" font-family="Segoe UI, sans-serif" font-size="14">Pipeline snapshot    24 in view    18 eligible    6 in review    4.2 days avg</text>
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="32" y="316" width="240" height="110" rx="14" fill="#fff"/>
+    <text x="52" y="360" fill="#0b1224" font-size="28" font-weight="700">24</text>
+    <text x="52" y="392" fill="#64748b" font-size="14">Tenders in tab</text>
+    <rect x="288" y="316" width="240" height="110" rx="14" fill="#fff"/>
+    <text x="308" y="360" fill="#0b1224" font-size="28" font-weight="700">4</text>
+    <text x="308" y="392" fill="#64748b" font-size="14">Special</text>
+    <rect x="544" y="316" width="240" height="110" rx="14" fill="#fff"/>
+    <text x="564" y="360" fill="#0b1224" font-size="28" font-weight="700">18</text>
+    <text x="564" y="392" fill="#64748b" font-size="14">Standard</text>
+    <rect x="800" y="316" width="240" height="110" rx="14" fill="#fff"/>
+    <text x="820" y="360" fill="#0b1224" font-size="28" font-weight="700">9</text>
+    <text x="820" y="392" fill="#64748b" font-size="14">With sample fees</text>
+    <rect x="1056" y="316" width="240" height="110" rx="14" fill="#fff"/>
+    <text x="1076" y="360" fill="#0b1224" font-size="28" font-weight="700">7</text>
+    <text x="1076" y="392" fill="#64748b" font-size="14">Awaiting review</text>
+    <rect x="1312" y="316" width="256" height="110" rx="14" fill="#fff"/>
+    <text x="1332" y="360" fill="#0b1224" font-size="28" font-weight="700">12.4</text>
+    <text x="1332" y="392" fill="#64748b" font-size="14">Sample value, Cr</text>
+  </g>
+  <rect x="32" y="448" width="480" height="500" rx="16" fill="#fff"/>
+  <text x="52" y="488" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Sector mix</text>
+  <text x="52" y="548" fill="#334155" font-family="Segoe UI, sans-serif" font-size="14">Highway</text>
+  <rect x="160" y="534" width="250" height="12" rx="6" fill="#087fd2"/>
+  <text x="424" y="546" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">12</text>
+  <text x="52" y="608" fill="#334155" font-family="Segoe UI, sans-serif" font-size="14">Metro</text>
+  <rect x="160" y="594" width="140" height="12" rx="6" fill="#38bdf8"/>
+  <text x="314" y="606" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">6</text>
+  <text x="52" y="668" fill="#334155" font-family="Segoe UI, sans-serif" font-size="14">Other</text>
+  <rect x="160" y="654" width="70" height="12" rx="6" fill="#93c5fd"/>
+  <text x="244" y="666" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">3</text>
+  <rect x="532" y="448" width="520" height="500" rx="16" fill="#fff"/>
+  <text x="552" y="488" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Tender type</text>
+  <text x="552" y="548" fill="#334155" font-family="Segoe UI, sans-serif" font-size="14">Study</text>
+  <rect x="700" y="534" width="220" height="12" rx="6" fill="#0e6ba8"/>
+  <text x="934" y="546" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">8</text>
+  <text x="552" y="608" fill="#334155" font-family="Segoe UI, sans-serif" font-size="14">Supervision</text>
+  <rect x="700" y="594" width="140" height="12" rx="6" fill="#38bdf8"/>
+  <text x="854" y="606" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">5</text>
+  <text x="552" y="668" fill="#334155" font-family="Segoe UI, sans-serif" font-size="14">Advisory</text>
+  <rect x="700" y="654" width="100" height="12" rx="6" fill="#93c5fd"/>
+  <text x="814" y="666" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">4</text>
+  <rect x="1072" y="448" width="496" height="500" rx="16" fill="#fff"/>
+  <text x="1092" y="488" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Sample trend</text>
+  <polyline points="1140,820 1220,760 1300,790 1380,700 1460,640 1520,600" fill="none" stroke="#087fd2" stroke-width="4"/>
+  <circle cx="1520" cy="600" r="6" fill="#087fd2"/>
+</svg>

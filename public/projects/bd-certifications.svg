@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Sample certifications preview with placeholder projects">
+  <rect width="1600" height="1000" fill="#f4f7fb"/>
+  <rect width="1600" height="72" fill="#ffffff"/>
+  <text x="32" y="44" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">Certifications</text>
+  <rect x="1188" y="18" width="180" height="38" rx="8" fill="#ffffff" stroke="#0e6ba8"/>
+  <text x="1224" y="42" fill="#0e6ba8" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Upload sample</text>
+  <rect x="1384" y="18" width="180" height="38" rx="8" fill="#0e6ba8"/>
+  <text x="1424" y="42" fill="#fff" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Certification</text>
+  <rect x="24" y="96" width="1552" height="72" rx="12" fill="#fff"/>
+  <text x="48" y="128" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="12">SERVICE</text>
+  <text x="48" y="150" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="14">All services</text>
+  <text x="280" y="128" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="12">PROJECT</text>
+  <text x="280" y="150" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="14">Select sample</text>
+  <text x="520" y="128" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="12">SECTOR</text>
+  <text x="520" y="150" fill="#0b1224" font-family="Segoe UI, sans-serif" font-size="14">Any</text>
+  <text x="1180" y="140" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="13">Showing 5 of 5 samples</text>
+  <rect x="24" y="188" width="1552" height="44" fill="#0e6ba8"/>
+  <text x="40" y="216" fill="#fff" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">NO   SERVICE    PROJECT              CLIENT              START         END           ACTION</text>
+  <g font-family="Segoe UI, sans-serif" font-size="14" fill="#1e293b">
+    <rect x="24" y="232" width="1552" height="64" fill="#fff"/>
+    <text x="44" y="270">1</text>
+    <text x="100" y="270">Study</text>
+    <text x="240" y="270">Demo ridge road upgrade</text>
+    <text x="620" y="270">Sample Works Dept</text>
+    <text x="920" y="270">01 Jan 2024</text>
+    <text x="1100" y="270">30 Jun 2024</text>
+    <text x="1320" y="270" fill="#087fd2">View</text>
+    <rect x="24" y="296" width="1552" height="64" fill="#f8fafc"/>
+    <text x="44" y="334">2</text>
+    <text x="100" y="334">Advisory</text>
+    <text x="240" y="334">Sample river crossing note</text>
+    <text x="620" y="334">Demo Department</text>
+    <text x="920" y="334">12 Mar 2024</text>
+    <text x="1100" y="334">12 Sep 2024</text>
+    <text x="1320" y="334" fill="#087fd2">View</text>
+    <rect x="24" y="360" width="1552" height="64" fill="#fff"/>
+    <text x="44" y="398">3</text>
+    <text x="100" y="398">Review</text>
+    <text x="240" y="398">Example town link</text>
+    <text x="620" y="398">Example Client</text>
+    <text x="920" y="398">04 May 2023</text>
+    <text x="1100" y="398">04 Nov 2023</text>
+    <text x="1320" y="398" fill="#087fd2">View</text>
+    <rect x="24" y="424" width="1552" height="64" fill="#f8fafc"/>
+    <text x="44" y="462">4</text>
+    <text x="100" y="462">Study</text>
+    <text x="240" y="462">Placeholder hill section</text>
+    <text x="620" y="462">Sample Authority</text>
+    <text x="920" y="462">18 Aug 2023</text>
+    <text x="1100" y="462">18 Feb 2024</text>
+    <text x="1320" y="462" fill="#087fd2">View</text>
+    <rect x="24" y="488" width="1552" height="64" fill="#fff"/>
+    <text x="44" y="526">5</text>
+    <text x="100" y="526">Study</text>
+    <text x="240" y="526">Demo station approach</text>
+    <text x="620" y="526">Sample Works Dept</text>
+    <text x="920" y="526">09 Oct 2022</text>
+    <text x="1100" y="526">09 Apr 2023</text>
+    <text x="1320" y="526" fill="#087fd2">View</text>
+  </g>
+  <text x="32" y="600" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="13">Sample certification rows only. No live project names.</text>
+</svg>

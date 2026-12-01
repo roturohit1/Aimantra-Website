@@ -1,10 +1,11 @@
 import { useEffect, useRef } from "react";
 import "./GlobalBackgroundVideo.css";
 
-const POSTER = `${process.env.PUBLIC_URL}/media/cinema-poster.jpg`;
+const VIDEO = `${process.env.PUBLIC_URL}/media/site-ambient.mp4`;
+const POSTER = `${process.env.PUBLIC_URL}/media/site-ambient-poster.jpg`;
 
 export default function GlobalBackgroundVideo() {
-  const trackRef = useRef(null);
+  const videoRef = useRef(null);
 
   useEffect(() => {
     document.documentElement.classList.add("am-has-cinema");
@@ -12,37 +13,44 @@ export default function GlobalBackgroundVideo() {
   }, []);
 
   useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return undefined;
+    const video = videoRef.current;
+    if (!video) return undefined;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const measure = () => {
-      const step = track.children[1] ? track.children[1].offsetLeft : 0;
-      track.style.setProperty("--am-shift", `${step}px`);
-      track.style.animationPlayState = reduce.matches || document.hidden ? "paused" : "running";
+    const sync = () => {
+      if (reduce.matches || document.hidden) {
+        video.pause();
+        return;
+      }
+      const attempt = video.play();
+      if (attempt && typeof attempt.catch === "function") attempt.catch(() => {});
     };
 
-    const onVisibility = () => {
-      track.style.animationPlayState = document.hidden || reduce.matches ? "paused" : "running";
-    };
-
-    measure();
-    window.addEventListener("resize", measure);
-    document.addEventListener("visibilitychange", onVisibility);
-    reduce.addEventListener("change", measure);
+    sync();
+    video.addEventListener("loadeddata", sync);
+    document.addEventListener("visibilitychange", sync);
+    reduce.addEventListener("change", sync);
     return () => {
-      window.removeEventListener("resize", measure);
-      document.removeEventListener("visibilitychange", onVisibility);
-      reduce.removeEventListener("change", measure);
+      video.removeEventListener("loadeddata", sync);
+      document.removeEventListener("visibilitychange", sync);
+      reduce.removeEventListener("change", sync);
     };
   }, []);
 
   return (
-    <div className="am-cinema" aria-hidden="true">
-      <div className="am-cinema-track" ref={trackRef}>
-        <img className="am-cinema-tile" src={POSTER} alt="" />
-        <img className="am-cinema-tile" src={POSTER} alt="" />
-      </div>
+    <div className="am-cinema" style={{ backgroundImage: `url(${POSTER})` }} aria-hidden="true">
+      <video
+        ref={videoRef}
+        className="am-cinema-video"
+        poster={POSTER}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+      >
+        <source src={VIDEO} type="video/mp4" />
+      </video>
       <div className="am-cinema-veil" />
       <div className="am-cinema-grade" />
     </div>

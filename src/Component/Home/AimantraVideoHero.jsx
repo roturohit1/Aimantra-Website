@@ -361,9 +361,7 @@ export default function AimantraVideoHero() {
 
   return (
     <section className="avh-hero" ref={rootRef}>
-      <div className="avh-hero-bg" aria-hidden="true">
-        <img src={`${process.env.PUBLIC_URL}/media/cinema-poster.jpg`} alt="" />
-      </div>
+      <div className="avh-hero-bg" aria-hidden="true" />
       <div className="avh-hero-inner">
         <header className="avh-head">
           <div>

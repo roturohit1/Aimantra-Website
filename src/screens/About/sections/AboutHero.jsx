@@ -3,8 +3,8 @@ import { Link } from "../../../navigation";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
-const VIDEO = `${process.env.PUBLIC_URL}/media/cinema-bg.mp4`;
-const POSTER = `${process.env.PUBLIC_URL}/media/cinema-poster.jpg`;
+const VIDEO = `${process.env.PUBLIC_URL}/media/site-ambient.mp4`;
+const POSTER = `${process.env.PUBLIC_URL}/media/site-ambient-poster.jpg`;
 
 const LINES = [
   "We start with",

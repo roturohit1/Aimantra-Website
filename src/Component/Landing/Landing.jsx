@@ -25,7 +25,7 @@ const Landing = () => {
         <TechOrbit />
       </SectionWrapper>
 
-      <Projects />
+      <Projects expandOnScroll={false} />
 
       <WhyChooseus />
     </>

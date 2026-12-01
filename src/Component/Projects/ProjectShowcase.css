@@ -63,6 +63,31 @@
   position: relative;
 }
 
+/* Homepage: the same card row, without the scroll that opens a product. */
+.psc-wrap.is-browse .psc-sticky {
+  position: relative;
+  top: auto;
+  height: auto;
+}
+
+.psc-wrap.is-browse .psc-stage {
+  flex: none;
+  height: min(520px, 58vh);
+  min-height: 360px;
+}
+
+.psc-chapter.is-browse .psc-chapter-sticky {
+  position: relative;
+  top: auto;
+  height: auto;
+  overflow: visible;
+  padding-bottom: 24px;
+}
+
+.psc-chapter.is-browse .psc-mcard {
+  height: min(420px, 72vw);
+}
+
 .psc-sticky {
   position: sticky;
   top: var(--am-nav-h, 72px);

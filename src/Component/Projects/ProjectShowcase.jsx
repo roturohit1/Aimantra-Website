@@ -406,12 +406,13 @@ function DesktopCard({ project, index, progress, tick, layoutRef, carousel, acti
   );
 }
 
-function DesktopShowcase({ livePreview = false }) {
+function DesktopShowcase({ livePreview = false, expandOnScroll = true }) {
   const wrapRef = useRef(null);
   const stageRef = useRef(null);
   const layoutRef = useRef(readLayout(1184, 560));
   const tick = useMotionValue(0);
   const carousel = useMotionValue(0);
+  const still = useMotionValue(0);
   const [spot, setSpot] = useState(0);
   const pausedRef = useRef(false);
   const engagedRef = useRef(false);
@@ -420,15 +421,17 @@ function DesktopShowcase({ livePreview = false }) {
     target: wrapRef,
     offset: ["start start", "end end"],
   });
+  const progress = expandOnScroll ? scrollYProgress : still;
   const [active, setActive] = useState(-1);
   const activeRef = useRef(-1);
   const [height, setHeight] = useState(2400);
-  const leadOpacity = useTransform(scrollYProgress, [0, INTRO * 0.45, INTRO], [1, 1, 0]);
-  const leadMax = useTransform(scrollYProgress, [0, INTRO], [120, 0]);
-  const hintOpacity = useTransform(scrollYProgress, [0, INTRO * 0.7, INTRO], [1, 1, 0]);
-  const glowX = useTransform(scrollYProgress, [0, 1], ["0%", "72%"]);
+  const leadOpacity = useTransform(progress, [0, INTRO * 0.45, INTRO], [1, 1, 0]);
+  const leadMax = useTransform(progress, [0, INTRO], [120, 0]);
+  const hintOpacity = useTransform(progress, [0, INTRO * 0.7, INTRO], [1, 1, 0]);
+  const glowX = useTransform(progress, [0, 1], ["0%", "72%"]);
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
+    if (!expandOnScroll) return;
     const next = p <= INTRO ? -1 : winnerAt(p, PROJECTS.length).winner;
     const engaged = p <= INTRO ? -1 : winnerAt(p, PROJECTS.length).winnerF > 0.05 ? next : -1;
     engagedRef.current = p > INTRO;
@@ -530,7 +533,7 @@ function DesktopShowcase({ livePreview = false }) {
 
   useEffect(() => {
     const el = wrapRef.current;
-    if (!el) return undefined;
+    if (!el || !expandOnScroll) return undefined;
     let gestureUsed = false;
     let idleTimer = 0;
     let animating = false;
@@ -579,7 +582,7 @@ function DesktopShowcase({ livePreview = false }) {
       window.removeEventListener("wheel", onWheel);
       window.clearTimeout(idleTimer);
     };
-  }, []);
+  }, [expandOnScroll]);
 
   const jumpTo = (event, id, fallback) => {
     event.preventDefault();
@@ -594,7 +597,7 @@ function DesktopShowcase({ livePreview = false }) {
   };
 
   return (
-    <div ref={wrapRef} className="psc-wrap" style={{ height }}>
+    <div ref={wrapRef} className={`psc-wrap${expandOnScroll ? "" : " is-browse"}`} style={expandOnScroll ? { height } : undefined}>
       <div className="psc-sticky">
         <motion.div className="psc-glow" aria-hidden="true" style={{ left: glowX }} />
         <div className="psc-head">
@@ -608,7 +611,7 @@ function DesktopShowcase({ livePreview = false }) {
                 active={active < 0 ? spot : active}
                 loop={active < 0}
                 onSelect={(index) => {
-                  if (activeRef.current < 0) stepCarousel(index);
+                  if (!expandOnScroll || activeRef.current < 0) stepCarousel(index);
                   else scrollToProject(wrapRef.current, index);
                 }}
               />
@@ -645,21 +648,26 @@ function DesktopShowcase({ livePreview = false }) {
               key={project.id}
               project={project}
               index={index}
-              progress={scrollYProgress}
+              progress={progress}
               tick={tick}
               layoutRef={layoutRef}
               carousel={carousel}
               active={active}
               livePreview={livePreview}
-              onSelect={() => scrollToProject(wrapRef.current, index)}
+              onSelect={() => {
+                if (expandOnScroll) scrollToProject(wrapRef.current, index);
+                else stepCarousel(index);
+              }}
             />
           ))}
         </div>
 
         <div className="psc-foot">
-          <motion.p className="psc-hint" style={{ opacity: hintOpacity }}>
-            Scroll to enter each product
-          </motion.p>
+          {expandOnScroll && (
+            <motion.p className="psc-hint" style={{ opacity: hintOpacity }}>
+              Scroll to enter each product
+            </motion.p>
+          )}
           <div className="psc-foot-row">
             <ProjectRail active={active} />
             <div className="psc-jumps">
@@ -685,9 +693,11 @@ function DesktopShowcase({ livePreview = false }) {
               </a>
             </div>
           </div>
-          <div className="psc-track" aria-hidden="true">
-            <motion.span className="psc-track-fill" style={{ scaleX: scrollYProgress, transformOrigin: "left center" }} />
-          </div>
+          {expandOnScroll && (
+            <div className="psc-track" aria-hidden="true">
+              <motion.span className="psc-track-fill" style={{ scaleX: scrollYProgress, transformOrigin: "left center" }} />
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -703,7 +713,7 @@ function mobileFrame() {
   return { restH, openH };
 }
 
-function MobileChapter({ project, index, lead = false, chapterRefs, livePreview = false }) {
+function MobileChapter({ project, index, lead = false, chapterRefs, livePreview = false, expandOnScroll = true }) {
   const ref = useRef(null);
   const layoutRef = useRef({ restH: 360, openH: 720 });
   const tick = useMotionValue(0);
@@ -752,8 +762,8 @@ function MobileChapter({ project, index, lead = false, chapterRefs, livePreview 
   return (
     <article
       ref={ref}
-      className="psc-chapter"
-      style={{ height: "138vh" }}
+      className={`psc-chapter${expandOnScroll ? "" : " is-browse"}`}
+      style={expandOnScroll ? { height: "138vh" } : undefined}
       aria-labelledby={`psc-name-${project.id}`}
     >
       <div className="psc-chapter-sticky">
@@ -762,8 +772,8 @@ function MobileChapter({ project, index, lead = false, chapterRefs, livePreview 
           {pad(index + 1)} / {pad(PROJECTS.length)}
         </p>
         <motion.div
-          className={`psc-mcard${open ? " is-active" : ""}${livePreview && project.id === "ayurmuni" ? " is-live-home" : ""}`}
-          style={{ height, borderRadius: radius, y: lift, opacity: presence }}
+          className={`psc-mcard${open && expandOnScroll ? " is-active" : ""}${livePreview && project.id === "ayurmuni" ? " is-live-home" : ""}`}
+          style={expandOnScroll ? { height, borderRadius: radius, y: lift, opacity: presence } : undefined}
         >
           <div className="psc-card-inner">
             <CardMedia project={project} index={index} home={livePreview && project.id === "ayurmuni"} />
@@ -786,7 +796,7 @@ function scrollToChapter(el) {
   });
 }
 
-function MobileShowcase({ livePreview = false }) {
+function MobileShowcase({ livePreview = false, expandOnScroll = true }) {
   const rootRef = useRef(null);
   const chapterRefs = useRef([]);
   const [active, setActive] = useState(0);
@@ -841,6 +851,7 @@ function MobileShowcase({ livePreview = false }) {
           lead={index === 0}
           chapterRefs={chapterRefs}
           livePreview={livePreview}
+          expandOnScroll={expandOnScroll}
         />
       ))}
       <div className={`psc-mobile-dock${docked ? " is-on" : ""}`}>
@@ -875,7 +886,7 @@ function StaticShowcase({ livePreview = false }) {
   );
 }
 
-export default function ProjectShowcase({ livePreview = false }) {
+export default function ProjectShowcase({ livePreview = false, expandOnScroll = true }) {
   const reduce = useReducedMotion();
   const compact = useMaxWidth(899);
   return (
@@ -883,9 +894,9 @@ export default function ProjectShowcase({ livePreview = false }) {
       {reduce ? (
         <StaticShowcase livePreview={livePreview} />
       ) : compact ? (
-        <MobileShowcase livePreview={livePreview} />
+        <MobileShowcase livePreview={livePreview} expandOnScroll={expandOnScroll} />
       ) : (
-        <DesktopShowcase livePreview={livePreview} />
+        <DesktopShowcase livePreview={livePreview} expandOnScroll={expandOnScroll} />
       )}
     </section>
   );

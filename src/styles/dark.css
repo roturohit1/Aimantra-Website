@@ -212,12 +212,12 @@ html[data-theme="dark"] .am-cinema {
   background-color: #061830;
 }
 
-html[data-theme="dark"] .am-cinema-tile {
-  filter: saturate(0.8) brightness(0.58) contrast(1.06);
+html[data-theme="dark"] .am-cinema-video {
+  filter: saturate(0.95) brightness(0.82) contrast(1.04);
 }
 
 html[data-theme="dark"] .am-cinema-veil {
-  background: linear-gradient(180deg, rgba(6, 28, 56, 0.72) 0%, rgba(8, 36, 72, 0.5) 46%, rgba(18, 16, 40, 0.7) 100%);
+  background: linear-gradient(180deg, rgba(6, 28, 56, 0.48) 0%, rgba(8, 36, 72, 0.28) 46%, rgba(18, 16, 40, 0.5) 100%);
 }
 
 html[data-theme="dark"] .am-cinema-grade {
@@ -444,9 +444,8 @@ html[data-theme="dark"] .avh-hero-bg img {
 
 html[data-theme="dark"] .avh-hero-bg::after {
   background:
-    linear-gradient(90deg, rgba(7, 9, 14, 0.82) 0%, rgba(7, 9, 14, 0.46) 30%, rgba(7, 9, 14, 0.12) 56%, rgba(7, 9, 14, 0.28) 100%),
-    radial-gradient(ellipse at 76% 40%, transparent 0%, rgba(5, 7, 12, 0.42) 74%),
-    linear-gradient(180deg, rgba(7, 9, 14, 0.4) 0%, transparent 18%, rgba(7, 9, 14, 0.55) 100%);
+    linear-gradient(90deg, rgba(7, 9, 14, 0.62) 0%, rgba(7, 9, 14, 0.28) 34%, rgba(7, 9, 14, 0.08) 62%, rgba(7, 9, 14, 0.22) 100%),
+    linear-gradient(180deg, rgba(7, 9, 14, 0.28) 0%, transparent 22%, rgba(7, 9, 14, 0.36) 100%);
 }
 
 html[data-theme="dark"] .avh-dashboard {

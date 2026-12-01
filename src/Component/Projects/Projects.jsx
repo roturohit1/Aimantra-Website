@@ -335,7 +335,7 @@ function Counter({ target, suffix = "", active = false }) {
 }
 
 /* ─── MAIN ──────────────────────────────────────────────────────────────────── */
-const Projects = ({ livePreview = false }) => {
+const Projects = ({ livePreview = false, expandOnScroll = true }) => {
   const features = [
       { icon: Brain,  title: 'AI-Powered Intelligence',    desc: 'Intelligent automation baked into every layer of your product.',  delay: 0.1 },
       { icon: Layers, title: 'Scalable SaaS Architecture', desc: 'From MVP to enterprise — built to grow without breaking.',         delay: 0.2 },
@@ -369,7 +369,7 @@ const Projects = ({ livePreview = false }) => {
         />
       </div>
 
-      <ProjectShowcase livePreview={livePreview} />
+      <ProjectShowcase livePreview={livePreview} expandOnScroll={expandOnScroll} />
 
       <div id="after-products" className="relative scroll-mt-24">
         <motion.div

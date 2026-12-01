@@ -159,9 +159,7 @@ export default function Footer() {
 
   return (
     <footer id="contact" className="relative overflow-hidden border-t border-slate-200/70 text-slate-900">
-      <div className="ft-bg" aria-hidden="true">
-        <img src={`${process.env.PUBLIC_URL}/media/cinema-poster.jpg`} alt="" />
-      </div>
+      <div className="ft-bg" aria-hidden="true" />
 
       {/* Top separator */}
       <div

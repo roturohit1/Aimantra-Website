@@ -356,21 +356,21 @@ export default function Contact() {
         }
 
         /* Responsive layout (was fixed two-column grids that broke on phones) */
-        .ct-hero { position: relative; z-index: 10; max-width: none; margin: 0 auto; padding: 72px var(--am-gutter, clamp(18px, 4vw, 56px)) 56px; }
-        .ct-bento { position: relative; z-index: 10; max-width: none; margin: 0 auto; padding: 0 var(--am-gutter, clamp(18px, 4vw, 56px)) 100px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start; }
+        .ct-hero { position: relative; z-index: 10; max-width: none; margin: 0 auto; padding: 48px var(--am-gutter, clamp(18px, 4vw, 56px)) 36px; }
+        .ct-bento { position: relative; z-index: 10; max-width: none; margin: 0 auto; padding: 0 var(--am-gutter, clamp(18px, 4vw, 56px)) 64px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start; }
         .ct-form-card { padding: 40px; grid-row: 1 / 3; }
         .ct-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
         .ct-stats { display: flex; gap: 48px; flex-wrap: wrap; margin-bottom: 24px; }
         .contact-input:focus-visible { outline: none; }
         .contact-email-card:focus-visible { outline: 2px solid #0876BD; outline-offset: 3px; border-radius: 20px; }
         @media (max-width: 960px) {
-          .ct-bento { grid-template-columns: 1fr; padding: 0 var(--am-gutter, 18px) 80px; }
+          .ct-bento { grid-template-columns: 1fr; padding: 0 var(--am-gutter, 18px) 48px; }
           .ct-form-card { grid-row: auto; }
-          .ct-hero { padding: 48px var(--am-gutter, 18px) 40px; }
+          .ct-hero { padding: 32px var(--am-gutter, 18px) 28px; }
         }
         @media (max-width: 560px) {
-          .ct-hero { padding: 32px var(--am-gutter, 18px) 32px; }
-          .ct-bento { padding: 0 var(--am-gutter, 18px) 64px; gap: 16px; }
+          .ct-hero { padding: 24px var(--am-gutter, 18px) 20px; }
+          .ct-bento { padding: 0 var(--am-gutter, 18px) 40px; gap: 16px; }
           .ct-form-card { padding: 24px 18px; }
           .ct-row2 { grid-template-columns: 1fr; }
           .ct-stats { gap: 28px; }
@@ -378,7 +378,7 @@ export default function Contact() {
       `}</style>
 
       {/* ── Background ── */}
-      <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0, overflow: "hidden" }}>
+      <div className="ct-wash" style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0, overflow: "hidden" }}>
         {/* Dot grid */}
         <div style={{
           position: "absolute", inset: 0,

@@ -4,31 +4,31 @@
    ========================================================================== */
 
 .ab {
-  --ab-ink: #0d1526;
-  --ab-ink-2: #2b3447;
-  --ab-mute: #5f687b;
-  --ab-faint: #8b93a3;
-  --ab-paper: #faf8f4;
-  --ab-paper-2: #f4f1ea;
-  --ab-white: #ffffff;
-  --ab-line: rgba(13, 21, 38, 0.1);
-  --ab-line-2: rgba(13, 21, 38, 0.16);
-  --ab-blue: #087fe8;
-  --ab-blue-deep: #0a5cc7;
-  --ab-red: #f21e2b;
-  --ab-violet: #5b2be9;
-  --ab-grad: linear-gradient(105deg, #00a2f2, #0869e8 52%, #6a1fe6);
-  --ab-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ab-ink: #0b1224;
+  --ab-ink-2: #1e293b;
+  --ab-mute: #475569;
+  --ab-faint: #64748b;
+  --ab-paper: transparent;
+  --ab-paper-2: rgba(247,248,251,0.6);
+  --ab-white: rgba(255,255,255,0.92);
+  --ab-line: rgba(15,23,42,0.08);
+  --ab-line-2: rgba(15,23,42,0.1);
+  --ab-blue: #0876bd;
+  --ab-blue-deep: #06639a;
+  --ab-red: #ef202b;
+  --ab-violet: #7c3aed;
+  --ab-grad: linear-gradient(105deg, #087fd2 0%, #0876bd 52%, #ef202b 100%);
+  --ab-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ab-pad: var(--am-gutter, clamp(18px, 4vw, 56px));
   --ab-radius: 16px;
-  --ab-shadow: 0 1px 2px rgba(13, 21, 38, 0.04), 0 18px 48px -18px rgba(13, 21, 38, 0.18);
-  --ab-shadow-lg: 0 2px 4px rgba(13, 21, 38, 0.04), 0 40px 90px -30px rgba(13, 21, 38, 0.32);
+  --ab-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 18px 48px -18px rgba(15,23,42,0.12);
+  --ab-shadow-lg: 0 2px 4px rgba(15,23,42,0.04), 0 40px 90px -30px rgba(15,23,42,0.22);
 
   position: relative;
   display: block;
   overflow-x: clip;
   color: var(--ab-ink);
-  background: var(--ab-paper);
+  background: transparent;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -126,13 +126,13 @@
   font-weight: 650;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ab-mute);
+  color: #0876bd;
 }
 .ab-eyebrow span {
   width: 28px;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--ab-red), var(--ab-blue));
+  background: linear-gradient(90deg, #ef202b, #0876bd);
 }
 .ab-kicker span {
   display: inline-grid;
@@ -141,11 +141,11 @@
   height: 24px;
   padding: 0 8px;
   border-radius: 999px;
-  border: 1px solid var(--ab-line-2);
-  color: var(--ab-ink);
+  border: 1px solid rgba(8,118,189,0.2);
+  color: #0876bd;
   letter-spacing: 0.04em;
   font-size: 11px;
-  background: var(--ab-white);
+  background: rgba(8,118,189,0.07);
 }
 
 .ab-h2 {
@@ -162,13 +162,13 @@
 
 .ab-section {
   position: relative;
-  padding-block: clamp(88px, 11vw, 160px);
+  padding-block: clamp(56px, 7vw, 100px);
 }
 .ab-section-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   max-width: 880px;
-  margin-bottom: clamp(48px, 6vw, 84px);
+  margin-bottom: clamp(32px, 4vw, 56px);
 }
 .ab-section-intro {
   margin-top: 22px;
@@ -208,8 +208,8 @@
 }
 .ab-btn-primary {
   color: #fff !important;
-  background: var(--ab-grad);
-  box-shadow: 0 12px 28px -8px rgba(8, 105, 232, 0.45);
+  background: linear-gradient(105deg, #087fd2 0%, #0876bd 52%, #ef202b 100%);
+  box-shadow: 0 12px 28px -8px rgba(8, 118, 189, 0.45);
   overflow: hidden;
 }
 .ab-btn-primary::after {
@@ -278,9 +278,10 @@
 .ab-browser {
   overflow: hidden;
   border-radius: var(--ab-radius);
-  background: var(--ab-white);
+  background: rgba(255,255,255,0.9);
   border: 1px solid var(--ab-line);
   box-shadow: var(--ab-shadow-lg);
+  backdrop-filter: blur(8px);
 }
 .ab-browser-bar {
   display: flex;
@@ -432,8 +433,8 @@
 .ab-film-copy {
   position: relative;
   z-index: 2;
-  width: min(1440px, 100%);
-  margin-inline: auto;
+  width: 100%;
+  margin-inline: 0;
   padding: calc(var(--am-nav-h, 72px) + 48px) var(--ab-pad) clamp(88px, 12vh, 140px);
 }
 .ab-film-top {
@@ -525,8 +526,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: min(1440px, 100%);
-  margin-inline: auto;
+  width: 100%;
+  margin-inline: 0;
   padding-inline: var(--ab-pad);
   color: rgba(245, 247, 251, 0.72);
   font-size: 12px;
@@ -708,13 +709,13 @@
   gap: 10px;
   padding: 10px 16px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.82);
   border: 1px solid var(--ab-line);
   box-shadow: var(--ab-shadow);
   font-size: 13px;
   font-weight: 600;
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 .ab-live {
   position: relative;
@@ -747,7 +748,9 @@
   position: relative;
   margin-top: clamp(56px, 7vw, 96px);
   border-block: 1px solid var(--ab-line);
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255,255,255,0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -792,7 +795,7 @@
    02 Story
    ========================================================================== */
 .ab-story {
-  background: var(--ab-white);
+  background: transparent;
 }
 .ab-story-grid {
   display: grid;
@@ -801,6 +804,7 @@
 }
 .ab-side {
   position: relative;
+  padding-top: clamp(8px, 1.5vw, 20px);
 }
 .ab-side .ab-kicker {
   position: sticky;
@@ -881,7 +885,7 @@
    03 Philosophy
    ========================================================================== */
 .ab-philo {
-  background: linear-gradient(180deg, var(--ab-white) 0%, var(--ab-paper) 40%);
+  background: transparent;
 }
 .ab-philo-grid {
   display: grid;
@@ -980,7 +984,7 @@
    04 Services
    ========================================================================== */
 .ab-services {
-  background: var(--ab-paper);
+  background: transparent;
   border-top: 1px solid var(--ab-line);
 }
 .ab-svc-grid {
@@ -1084,7 +1088,7 @@
   padding: 8px 14px;
   border-radius: 999px;
   border: 1px solid var(--ab-line-2);
-  background: var(--ab-white);
+  background: rgba(255,255,255,0.7);
   font-size: 13px;
   font-weight: 550;
   color: var(--ab-ink-2);
@@ -1115,11 +1119,14 @@
 }
 .ab-svc-stage-in {
   position: relative;
+  max-height: calc(100vh - 140px);
+  overflow: hidden;
   padding: clamp(20px, 2.4vw, 36px);
   border-radius: 24px;
   border: 1px solid var(--ab-line);
-  background: radial-gradient(600px 300px at 80% 0%, rgba(8, 127, 232, 0.1), transparent 70%),
-    radial-gradient(500px 300px at 0% 100%, rgba(242, 30, 43, 0.06), transparent 70%), var(--ab-white);
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: var(--ab-shadow);
 }
 .ab-svc-visual {
@@ -1169,7 +1176,7 @@
    05 Work
    ========================================================================== */
 .ab-work {
-  background: var(--ab-white);
+  background: transparent;
 }
 .ab-feature {
   display: grid;
@@ -1186,7 +1193,7 @@
 }
 .ab-feature-media {
   position: relative;
-  padding-bottom: 12%;
+  padding-bottom: min(12%, 80px);
 }
 .ab-feature-main {
   position: relative;
@@ -1318,13 +1325,18 @@
 .ab-ent-item:nth-child(2) {
   margin-top: 56px;
 }
+@media (max-width: 1080px) {
+  .ab-ent-item:nth-child(2) {
+    margin-top: 0;
+  }
+}
 .ab-ent-shot {
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 10;
   border-radius: var(--ab-radius);
   border: 1px solid var(--ab-line);
-  background: var(--ab-paper-2);
+  background: rgba(247,248,251,0.7);
   box-shadow: var(--ab-shadow);
   transition: box-shadow 0.6s var(--ab-ease), transform 0.6s var(--ab-ease);
 }
@@ -1390,7 +1402,7 @@
    06 Process
    ========================================================================== */
 .ab-process {
-  background: var(--ab-paper);
+  background: transparent;
   border-top: 1px solid var(--ab-line);
 }
 .ab-steps {
@@ -1402,17 +1414,20 @@
   z-index: 8;
   margin-inline: calc(var(--ab-pad) * -1);
   padding: 14px var(--ab-pad) 18px;
-  background: var(--ab-paper);
+  background: rgba(245, 247, 251, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 .ab-steps-rail {
   position: absolute;
-  top: 36px;
-  left: calc(var(--ab-pad) + 22px);
-  right: calc(var(--ab-pad) + 22px);
+  top: 37px;
+  left: calc(var(--ab-pad) + 23px);
+  right: calc(var(--ab-pad) + 23px);
   height: 2px;
   background: var(--ab-line-2);
   border-radius: 2px;
   overflow: hidden;
+  pointer-events: none;
 }
 .ab-steps-rail i {
   position: absolute;
@@ -1423,21 +1438,27 @@
 }
 .ab-steps-tabs {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: flex;
+  justify-content: space-between;
+  gap: 0;
 }
 .ab-step {
-  display: grid;
-  justify-items: start;
-  gap: 14px;
-  padding: 0 8px 8px 0;
-  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px 8px;
+  text-align: center;
   min-height: 44px;
+  flex: 1;
+}
+.ab-step:first-child {
+  align-items: flex-start;
+  text-align: left;
 }
 .ab-step:last-child {
-  justify-items: end;
+  align-items: flex-end;
   text-align: right;
-  padding-right: 0;
 }
 .ab-step-dot {
   display: grid;
@@ -1454,11 +1475,12 @@
     box-shadow 0.5s var(--ab-ease);
 }
 .ab-step-name {
-  font-size: clamp(15px, 1.4vw, 19px);
+  font-size: clamp(11px, 1.1vw, 15px);
   font-weight: 620;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   color: var(--ab-ink-2);
   transition: color 0.3s ease;
+  white-space: nowrap;
 }
 .ab-step:hover .ab-step-dot {
   border-color: var(--ab-ink);
@@ -1488,9 +1510,12 @@
   padding: clamp(28px, 4vw, 56px);
   border-radius: 24px;
   border: 1px solid var(--ab-line);
-  background: var(--ab-white);
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   box-shadow: var(--ab-shadow);
   overflow: hidden;
+  min-height: 320px;
 }
 .ab-step-panel-in {
   position: relative;
@@ -1590,7 +1615,7 @@
    07 Why
    ========================================================================== */
 .ab-why {
-  background: var(--ab-white);
+  background: transparent;
 }
 .ab-why-grid {
   display: grid;
@@ -1616,7 +1641,8 @@
   padding: clamp(28px, 3vw, 44px);
   border-right: 1px solid var(--ab-line-2);
   border-bottom: 1px solid var(--ab-line-2);
-  background: var(--ab-white);
+  background: rgba(255,255,255,0.55);
+  backdrop-filter: blur(8px);
   transition: background-color 0.5s ease;
 }
 .ab-why-item::before {
@@ -1632,7 +1658,7 @@
   transition: transform 0.7s var(--ab-ease);
 }
 .ab-why-item:hover {
-  background: var(--ab-paper);
+  background: rgba(255,255,255,0.78);
 }
 .ab-why-item:hover::before {
   transform: scaleX(1);
@@ -1643,7 +1669,7 @@
   color: var(--ab-red);
 }
 .ab-why-title {
-  margin-top: 40px;
+  margin-top: 20px;
   font-size: clamp(22px, 2vw, 28px);
   line-height: 1.15;
   letter-spacing: -0.035em;
@@ -1679,8 +1705,8 @@
 .ab-closing {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(100px, 13vw, 190px) clamp(88px, 10vw, 150px);
-  background: var(--ab-paper);
+  padding-block: clamp(64px, 8vw, 120px) clamp(56px, 7vw, 100px);
+  background: transparent;
   border-top: 1px solid var(--ab-line);
   isolation: isolate;
 }
@@ -1708,6 +1734,7 @@
   border-radius: 50%;
   filter: blur(40px);
   opacity: 0.55;
+  will-change: transform;
 }
 .ab-orb-blue {
   top: -30%;
@@ -1839,6 +1866,7 @@
   .ab-feature-media {
     margin-inline: 2% 4%;
     margin-bottom: 64px;
+    padding-bottom: 8%;
   }
   .ab-ent-head {
     grid-template-columns: minmax(0, 1fr);
@@ -2015,22 +2043,26 @@
     right: calc(var(--ab-pad) + 19px);
   }
   .ab-step {
-    justify-items: center;
+    align-items: center;
     text-align: center;
-    gap: 10px;
-    padding: 0;
+    gap: 8px;
+    padding: 0 2px;
   }
   .ab-step:first-child {
-    justify-items: start;
+    align-items: flex-start;
     text-align: left;
   }
+  .ab-step:last-child {
+    align-items: flex-end;
+    text-align: right;
+  }
   .ab-step-dot {
-    width: 40px;
-    height: 40px;
-    font-size: 12px;
+    width: 36px;
+    height: 36px;
+    font-size: 11px;
   }
   .ab-step-name {
-    font-size: 12px;
+    font-size: 10px;
   }
   .ab-step-panel {
     padding: 24px 20px;

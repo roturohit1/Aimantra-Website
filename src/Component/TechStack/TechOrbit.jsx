@@ -262,7 +262,7 @@ export default function TechStack() {
   const active = categories[index];
 
   return (
-    <section id="tech-stack" className="relative scroll-mt-24 overflow-hidden pb-16 pt-8 text-slate-900 sm:pb-20 sm:pt-10">
+    <section id="tech-stack" className="relative scroll-mt-24 overflow-hidden pb-10 pt-6 text-slate-900 sm:pb-12 sm:pt-8">
       <div className="tech-field" aria-hidden="true">
         <span className="tech-glow tech-glow-a" />
         <span className="tech-glow tech-glow-b" />
@@ -276,7 +276,7 @@ export default function TechStack() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-6 text-center sm:mb-8"
+          className="mb-4 text-center sm:mb-6"
         >
           <span className="eyebrow mb-5">
             <span className="eyebrow-dot" aria-hidden="true" />
@@ -405,25 +405,9 @@ export default function TechStack() {
       />
 
       <style>{`
-        #tech-stack { background: #eef3fb; }
-        .tech-field {
-          position: absolute;
-          inset: 0;
-          background:
-            radial-gradient(820px 380px at 8% 8%, rgba(190, 216, 255, 0.7), transparent 62%),
-            radial-gradient(680px 460px at 96% 88%, rgba(214, 196, 255, 0.45), transparent 58%),
-            linear-gradient(180deg, #f7f9fd 0%, #e7eef8 52%, #f4f1fa 100%);
-        }
-        .tech-glow, .tech-shard { position: absolute; pointer-events: none; }
-        .tech-glow { border-radius: 999px; filter: blur(40px); }
-        .tech-glow-a { width: 280px; height: 180px; left: 6%; top: 18%; background: rgba(120, 176, 240, 0.28); }
-        .tech-glow-b { width: 240px; height: 200px; right: 8%; bottom: 12%; background: rgba(198, 176, 240, 0.26); }
-        .tech-shard {
-          background: linear-gradient(160deg, rgba(255,255,255,0.9), rgba(168, 198, 242, 0.28));
-          clip-path: polygon(50% 0, 100% 36%, 80% 100%, 18% 100%, 0 40%);
-        }
-        .tech-shard-a { width: 150px; height: 190px; left: -36px; bottom: 28px; opacity: 0.55; transform: rotate(16deg); }
-        .tech-shard-b { width: 110px; height: 146px; right: 3%; top: 18px; opacity: 0.4; transform: rotate(-14deg); }
+        #tech-stack { background: transparent; }
+        .tech-field { position: absolute; inset: 0; background: transparent; }
+        .tech-glow, .tech-shard { display: none; }
         .tech-stage-shell { position: relative; overflow: hidden; border-radius: 32px; }
         .tech-panel {
           position: relative;

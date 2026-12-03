@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { Link, useLocation } from "../../navigation";
+import { Link, useLocation, useNavigate } from "../../navigation";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "../../theme/ThemeToggle";
 import DarkModeNudge from "../../theme/DarkModeNudge";
@@ -24,7 +23,7 @@ function isActive(pathname, to) {
 
 export function Navbar() {
   const { pathname } = useLocation();
-  const router = useRouter();
+  const navigate = useNavigate();
   const { theme } = useTheme();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -35,7 +34,7 @@ export function Navbar() {
     setPending(null);
   }, [pathname]);
 
-  const warm = (href) => router.prefetch(href);
+  const warm = (_href) => {};
 
   const go = (event, href) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -52,7 +51,7 @@ export function Navbar() {
     setPending(href);
     beginInstant(href);
     window.scrollTo({ top: 0, behavior: "auto" });
-    router.push(href);
+    navigate(href);
   };
 
   // Close the mobile menu whenever the route changes.

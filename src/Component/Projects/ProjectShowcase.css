@@ -3,7 +3,7 @@
 
 .psc {
   position: relative;
-  background: #f7f8fb;
+  background: transparent;
   color: #0b1224;
 }
 
@@ -71,7 +71,7 @@
   flex-direction: column;
   height: calc(100dvh - var(--am-nav-h, 72px));
   overflow: hidden;
-  background: #f7f8fb;
+  background: transparent;
 }
 
 .psc-glow {
@@ -94,7 +94,7 @@
 
 .psc-head,
 .psc-static {
-  padding: 28px var(--am-gutter, clamp(18px, 4vw, 56px)) 0;
+  padding: 16px var(--am-gutter, clamp(18px, 4vw, 56px)) 0;
 }
 
 .psc-head-top {
@@ -656,7 +656,7 @@
 }
 
 .psc-foot {
-  padding: 6px var(--am-gutter, clamp(18px, 4vw, 56px)) 16px;
+  padding: 4px var(--am-gutter, clamp(18px, 4vw, 56px)) 10px;
 }
 
 .psc-hint {
@@ -825,7 +825,7 @@
   height: calc(100dvh - var(--am-nav-h, 72px));
   padding: 16px 16px 92px;
   overflow: hidden;
-  background: #f7f8fb;
+  background: transparent;
 }
 
 .psc-mobile-dock {

@@ -171,13 +171,13 @@ export default function Footer() {
 
       {/* ── MAIN CONTENT ── */}
       <motion.div
-        className="am-frame relative flex min-h-[620px] flex-col pt-24 pb-12 sm:min-h-[680px] sm:pt-28 sm:pb-14"
+        className="am-frame relative flex min-h-[480px] flex-col pt-14 pb-8 sm:min-h-[520px] sm:pt-16 sm:pb-10"
         initial="hidden"
         whileInView="show"
         viewport={{ once: true }}
         variants={container}
       >
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.3fr] gap-x-10 gap-y-14 lg:gap-x-12 lg:gap-y-16">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1.3fr] gap-x-8 gap-y-10 lg:gap-x-10 lg:gap-y-12">
 
           {/* ── COL 1: Brand ── */}
           <motion.div variants={item} className="col-span-2 sm:col-span-3 lg:col-span-1 space-y-6 max-w-sm">
@@ -204,10 +204,10 @@ export default function Footer() {
           {/* ── COL 2–4: Nav Groups ── */}
           {navGroups.map((group) => (
             <motion.div key={group.label} variants={item}>
-              <h2 className="text-[12px] font-semibold tracking-[0.2em] uppercase mb-6 text-slate-900">
+              <h2 className="text-[12px] font-semibold tracking-[0.2em] uppercase mb-4 text-slate-900">
                 {group.label}
               </h2>
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-3">
                 {group.links.map(link => <NavLink key={link.label} label={link.label} to={link.to} />)}
               </div>
             </motion.div>
@@ -215,10 +215,10 @@ export default function Footer() {
 
           {/* ── COL 5: Contact + Form ── */}
           <motion.div variants={item} className="col-span-2 sm:col-span-3 lg:col-span-1">
-            <h2 className="text-[12px] font-semibold tracking-[0.2em] uppercase mb-6 text-slate-900">
+            <h2 className="text-[12px] font-semibold tracking-[0.2em] uppercase mb-4 text-slate-900">
               Get In Touch
             </h2>
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-4">
               <ContactRow icon={Mail} href={`mailto:${SITE.email}`} color="#0E6BA8">
                 {SITE.email}
               </ContactRow>
@@ -235,7 +235,7 @@ export default function Footer() {
 
         {/* ── BOTTOM BAR ── */}
         <div
-          className="mt-auto pt-12 flex flex-col md:flex-row items-center justify-between gap-5 border-t border-slate-200 text-center md:text-left"
+          className="mt-auto pt-8 flex flex-col md:flex-row items-center justify-between gap-4 border-t border-slate-200 text-center md:text-left"
         >
           <p
             className="text-xs text-slate-500"

@@ -335,7 +335,7 @@ const Career = () => {
   const fieldClass = "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#0E6BA8] focus:ring-2 focus:ring-[#0E6BA8]/20";
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-[#F7F8FB] text-slate-900">
+    <section className="cr-page relative min-h-screen overflow-hidden text-slate-900">
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.04]"
         style={{
@@ -346,12 +346,12 @@ const Career = () => {
       <div className="pointer-events-none absolute left-1/4 top-0 h-72 w-[28rem] rounded-full bg-[#38BDF8] opacity-[0.08] blur-[120px]" />
       <div className="pointer-events-none absolute bottom-0 right-0 h-72 w-[28rem] rounded-full bg-[#A78BFA] opacity-[0.08] blur-[120px]" />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 pb-24 pt-16">
+      <div className="am-frame relative z-10 pb-14 pt-10">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="mx-auto max-w-3xl text-center"
+          className="max-w-3xl"
         >
           <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#0E6BA8]/20 bg-[#0E6BA8]/8 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0E6BA8]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
@@ -362,12 +362,12 @@ const Career = () => {
             <br />
             <span className="text-[#0E6BA8]">people rely on.</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
             Engineers, designers, and product people shipping AI platforms from Gurugram — remote welcome.
           </p>
         </motion.div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {[
             { Icon: Sparkles, title: "Real products", text: "HRMS, analytics, and AI tools that are already in production." },
             { Icon: Users, title: "Small team", text: "You sit close to the work. No layers between you and the user." },
@@ -505,7 +505,7 @@ const Career = () => {
           </motion.div>
         )}
 
-        <div className="mt-20">
+        <div className="mt-12">
           <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0E6BA8]">Open roles</p>

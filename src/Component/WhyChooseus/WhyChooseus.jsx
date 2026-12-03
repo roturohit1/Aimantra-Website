@@ -95,7 +95,7 @@ const lift = { y: -6, transition: { duration: 0.35, ease } }
 
 export default function WhyChooseUs() {
   return (
-    <section id="why-us" className="why-us relative scroll-mt-24 overflow-hidden py-16 text-[#0B1224]">
+    <section id="why-us" className="why-us relative scroll-mt-24 overflow-hidden py-8 text-[#0B1224]">
       <div className="why-glow pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full blur-3xl" aria-hidden="true" />
 
       <div className="am-frame relative">
@@ -104,7 +104,7 @@ export default function WhyChooseUs() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between"
+          className="mb-5 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between"
         >
           <div className="max-w-2xl">
             <p className="eyebrow">Why AiMantra</p>
@@ -118,7 +118,7 @@ export default function WhyChooseUs() {
           </p>
         </motion.div>
 
-        <div className="mx-auto grid w-full max-w-[1100px] grid-cols-1 justify-center gap-x-6 gap-y-6 md:grid-cols-3">
+        <div className="grid w-full grid-cols-1 gap-x-4 gap-y-4 md:grid-cols-3">
           {reasons.map((reason, index) => (
             <ReasonCard key={reason.number} reason={reason} index={index} />
           ))}

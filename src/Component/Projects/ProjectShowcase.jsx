@@ -101,35 +101,6 @@ function CardMedia({ project, index, home = false }) {
   );
 }
 
-function activation(p, i, n) {
-  const usable = 1 - INTRO;
-  const slot = usable / n;
-  const enter = slot * 0.36;
-  const a = INTRO + i * slot;
-  const b = a + enter;
-  const c = i === n - 1 ? 1 : a + slot;
-  const d = i === n - 1 ? 1 : Math.min(1, c + enter);
-  if (p <= a) return 0;
-  if (p < b) return ease((p - a) / (b - a));
-  if (p <= c) return 1;
-  if (d <= c || p >= d) return i === n - 1 ? 1 : 0;
-  return 1 - ease((p - c) / (d - c));
-}
-
-function winnerAt(p, n) {
-  let winner = 0;
-  let winnerF = -1;
-  for (let i = 0; i < n; i += 1) {
-    const f = activation(p, i, n);
-    const tie = Math.abs(f - winnerF) <= 0.0001;
-    if (f > winnerF + 0.0001 || (tie && f > 0 && i > winner)) {
-      winner = i;
-      winnerF = f;
-    }
-  }
-  return { winner, winnerF };
-}
-
 function readLayout(width, height) {
   const gap = width < 1280 ? 20 : 24;
   let baseW = width >= 1180 ? Math.round(clamp(width * 0.38, 420, 560)) : Math.round(clamp(width * 0.58, 300, 460));
@@ -158,59 +129,35 @@ function wrapDelta(index, focus, count) {
 
 function computeCard(p, i, layout, focus = 0) {
   const n = PROJECTS.length;
-  const f = activation(p, i, n);
-  const { winnerF } = winnerAt(p, n);
-  const mid = (n - 1) / 2;
-  const sign = Math.sign(i - mid) || -1;
+  const open = ease(clamp((p - 0.08) / 0.42, 0, 1));
+  const focusIndex = ((Math.round(focus) % n) + n) % n;
+  const mine = i === focusIndex;
+  const f = mine ? open : 0;
   const restingX = wrapDelta(i, focus, n) * layout.stepX;
-  const behind = clamp(winnerF - f, 0, 1);
-  const w = p <= INTRO ? layout.baseW : lerp(layout.baseW, layout.expandedW, f);
+  const w = lerp(layout.baseW, layout.expandedW, f);
   const xFocus = w / 2 - (layout.stageW || 0) / 2;
-  const x = p <= INTRO ? restingX : lerp(restingX, xFocus, f) + sign * behind * layout.stepX * 1.2;
+  const x = lerp(restingX, xFocus, f);
   const restY = Math.max(0, (layout.stageH - layout.baseH) * 0.42);
   const openY = Math.max(0, (layout.stageH - layout.expandedH) * 0.5);
-  const y = p <= INTRO ? restY : lerp(restY, openY, f);
-  const opacity = p <= INTRO ? 1 : clamp(1 - Math.pow(behind, 0.55) * 1.15, 0, 1);
+  const y = lerp(restY, openY, f);
   return {
     x,
     y,
     width: w,
-    height: p <= INTRO ? layout.baseH : lerp(layout.baseH, layout.expandedH, f),
+    height: lerp(layout.baseH, layout.expandedH, f),
     radius: 22,
-    opacity,
+    opacity: mine ? 1 : clamp(1 - open * 1.2, 0, 1),
     z: Math.round(8 + f * 40 + i),
-    pointerEvents: opacity < 0.18 ? "none" : "auto",
+    pointerEvents: !mine && open > 0.35 ? "none" : "auto",
     scale: 1,
     rotate: 0,
-    blur: p <= INTRO ? 0 : behind * 2.2,
+    blur: mine ? 0 : open * 2.2,
   };
 }
 
 function sectionHeight() {
   const vh = window.innerHeight || 800;
-  return Math.round((1 + INTRO_SCREENS + PROJECTS.length * PROJECT_SCREENS) * vh);
-}
-
-function projectHold(index) {
-  const usable = 1 - INTRO;
-  const slot = usable / PROJECTS.length;
-  const enter = slot * 0.36;
-  const a = INTRO + index * slot;
-  if (index === PROJECTS.length - 1) {
-    return Math.min(0.98, a + enter + (1 - (a + enter)) * 0.4);
-  }
-  return a + enter + (slot - enter) * 0.45;
-}
-
-function scrollToProject(el, index) {
-  if (!el) return;
-  const start = window.scrollY + el.getBoundingClientRect().top;
-  const scrollable = Math.max(0, el.offsetHeight - window.innerHeight);
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({
-    top: start + scrollable * projectHold(index),
-    behavior: reduce ? "auto" : "smooth",
-  });
+  return Math.round(1.35 * vh);
 }
 
 function useMaxWidth(px) {
@@ -425,16 +372,17 @@ function DesktopShowcase({ livePreview = false }) {
   const [height, setHeight] = useState(2400);
   const leadOpacity = useTransform(scrollYProgress, [0, INTRO * 0.45, INTRO], [1, 1, 0]);
   const leadMax = useTransform(scrollYProgress, [0, INTRO], [120, 0]);
-  const hintOpacity = useTransform(scrollYProgress, [0, INTRO * 0.7, INTRO], [1, 1, 0]);
   const glowX = useTransform(scrollYProgress, [0, 1], ["0%", "72%"]);
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const next = p <= INTRO ? -1 : winnerAt(p, PROJECTS.length).winner;
-    const engaged = p <= INTRO ? -1 : winnerAt(p, PROJECTS.length).winnerF > 0.05 ? next : -1;
-    engagedRef.current = p > INTRO;
-    if (engaged !== activeRef.current) {
-      activeRef.current = engaged;
-      setActive(engaged);
+    const count = PROJECTS.length;
+    const focus = ((Math.round(carousel.get()) % count) + count) % count;
+    const opened = p > 0.2;
+    const next = opened ? focus : -1;
+    engagedRef.current = p > 0.04;
+    if (next !== activeRef.current) {
+      activeRef.current = next;
+      setActive(next);
     }
   });
 
@@ -450,6 +398,10 @@ function DesktopShowcase({ livePreview = false }) {
     window.clearTimeout(resumeRef.current);
     animate(carousel, current + delta, { duration: 0.7, ease: [0.22, 1, 0.36, 1] });
     setSpot(next);
+    if (activeRef.current >= 0) {
+      activeRef.current = next;
+      setActive(next);
+    }
     resumeRef.current = window.setTimeout(() => {
       pausedRef.current = false;
     }, 7000);
@@ -528,59 +480,6 @@ function DesktopShowcase({ livePreview = false }) {
     };
   }, [tick]);
 
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el) return undefined;
-    let gestureUsed = false;
-    let idleTimer = 0;
-    let animating = false;
-
-    const go = (top) => {
-      animating = true;
-      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
-      window.setTimeout(() => {
-        animating = false;
-      }, reduce ? 0 : 880);
-    };
-
-    const onWheel = (event) => {
-      if (event.ctrlKey || event.deltaY === 0) return;
-      const dir = event.deltaY > 0 ? 1 : -1;
-      const rect = el.getBoundingClientRect();
-      const pinned = rect.top <= 4 && rect.bottom >= window.innerHeight - 4;
-      if (!pinned) return;
-
-      const index = activeRef.current;
-      const last = PROJECTS.length - 1;
-      if (dir < 0 && index < 0) return;
-      if (dir > 0 && index >= last) return;
-
-      event.preventDefault();
-      window.clearTimeout(idleTimer);
-      idleTimer = window.setTimeout(() => {
-        gestureUsed = false;
-      }, 260);
-      if (gestureUsed || animating) return;
-      gestureUsed = true;
-
-      const start = window.scrollY + rect.top;
-      const next = index < 0 ? 0 : index + dir;
-      if (next < 0) {
-        go(Math.max(0, start - 2));
-        return;
-      }
-      const scrollable = Math.max(0, el.offsetHeight - window.innerHeight);
-      go(start + scrollable * projectHold(next));
-    };
-
-    window.addEventListener("wheel", onWheel, { passive: false });
-    return () => {
-      window.removeEventListener("wheel", onWheel);
-      window.clearTimeout(idleTimer);
-    };
-  }, []);
-
   const jumpTo = (event, id, fallback) => {
     event.preventDefault();
     const target = document.getElementById(id);
@@ -607,10 +506,7 @@ function DesktopShowcase({ livePreview = false }) {
               <ProjectPager
                 active={active < 0 ? spot : active}
                 loop={active < 0}
-                onSelect={(index) => {
-                  if (activeRef.current < 0) stepCarousel(index);
-                  else scrollToProject(wrapRef.current, index);
-                }}
+                onSelect={(index) => stepCarousel(index)}
               />
               <AnimatePresence mode="wait" initial={false}>
                 <motion.p
@@ -651,15 +547,12 @@ function DesktopShowcase({ livePreview = false }) {
               carousel={carousel}
               active={active}
               livePreview={livePreview}
-              onSelect={() => scrollToProject(wrapRef.current, index)}
+              onSelect={() => stepCarousel(index)}
             />
           ))}
         </div>
 
         <div className="psc-foot">
-          <motion.p className="psc-hint" style={{ opacity: hintOpacity }}>
-            Scroll to enter each product
-          </motion.p>
           <div className="psc-foot-row">
             <ProjectRail active={active} />
             <div className="psc-jumps">
@@ -694,161 +587,28 @@ function DesktopShowcase({ livePreview = false }) {
   );
 }
 
-function mobileFrame() {
-  const width = Math.max(280, window.innerWidth - 32);
-  const vh = window.innerHeight || 800;
-  const restH = Math.round(clamp(width * 0.7, 300, 420));
-  const fullH = Math.round(width * 0.625 + 168);
-  const openH = Math.round(clamp(Math.max(fullH, vh * 0.82), restH + 120, Math.min(920, vh * 0.92)));
-  return { restH, openH };
-}
-
-function MobileChapter({ project, index, lead = false, chapterRefs, livePreview = false }) {
-  const ref = useRef(null);
-  const layoutRef = useRef({ restH: 360, openH: 720 });
-  const tick = useMotionValue(0);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end end"],
-  });
-
-  useEffect(() => {
-    const measure = () => {
-      layoutRef.current = mobileFrame();
-      tick.set(tick.get() + 1);
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [tick]);
-
-  useEffect(() => {
-    if (!chapterRefs) return undefined;
-    const nodes = chapterRefs.current;
-    nodes[index] = ref.current;
-    return () => {
-      nodes[index] = null;
-    };
-  }, [chapterRefs, index]);
-
-  const height = useTransform([scrollYProgress, tick], ([p]) => {
-    const { restH, openH } = layoutRef.current;
-    return lerp(restH, openH, ease(clamp(p / 0.42, 0, 1)));
-  });
-  const radius = useTransform(scrollYProgress, [0, 0.42], [22, 22]);
-  const lift = useTransform(scrollYProgress, [0, 0.4], [28, 0]);
-  const presence = useTransform(scrollYProgress, [0, 0.16, 0.78, 1], [0.9, 1, 1, 0.55]);
-  const [open, setOpen] = useState(false);
-  const openRef = useRef(false);
-
-  useMotionValueEvent(scrollYProgress, "change", (p) => {
-    const next = p > 0.16 && p < 0.92;
-    if (next !== openRef.current) {
-      openRef.current = next;
-      setOpen(next);
-    }
-  });
-
-  return (
-    <article
-      ref={ref}
-      className="psc-chapter"
-      style={{ height: "138vh" }}
-      aria-labelledby={`psc-name-${project.id}`}
-    >
-      <div className="psc-chapter-sticky">
-        {lead && <ShowcaseHeading compact />}
-        <p className="psc-count psc-chapter-count">
-          {pad(index + 1)} / {pad(PROJECTS.length)}
-        </p>
-        <motion.div
-          className={`psc-mcard${open ? " is-active" : ""}${livePreview && project.id === "ayurmuni" ? " is-live-home" : ""}`}
-          style={{ height, borderRadius: radius, y: lift, opacity: presence }}
-        >
-          <div className="psc-card-inner">
-            <CardMedia project={project} index={index} home={livePreview && project.id === "ayurmuni"} />
-            <CardInfo project={project} index={index} tabIndex={0} />
-          </div>
-        </motion.div>
-      </div>
-    </article>
-  );
-}
-
-function scrollToChapter(el) {
-  if (!el) return;
-  const top = window.scrollY + el.getBoundingClientRect().top;
-  const range = Math.max(0, el.offsetHeight - window.innerHeight);
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({
-    top: top + range * 0.45,
-    behavior: reduce ? "auto" : "smooth",
-  });
-}
-
 function MobileShowcase({ livePreview = false }) {
-  const rootRef = useRef(null);
-  const chapterRefs = useRef([]);
   const [active, setActive] = useState(0);
-  const [docked, setDocked] = useState(false);
-
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const root = rootRef.current;
-      if (!root) return;
-      const rootRect = root.getBoundingClientRect();
-      const mark = window.innerHeight * 0.42;
-      let best = 0;
-      let bestDist = Infinity;
-      let chapterOnScreen = false;
-      chapterRefs.current.forEach((el, index) => {
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.bottom > 180 && rect.top < window.innerHeight - 140) chapterOnScreen = true;
-        const dist = Math.abs(rect.top + rect.height * 0.4 - mark);
-        if (dist < bestDist) {
-          bestDist = dist;
-          best = index;
-        }
-      });
-      const inView = chapterOnScreen && rootRect.bottom > 180 && rootRect.top < window.innerHeight - 140;
-      setDocked((prev) => (prev === inView ? prev : inView));
-      setActive((prev) => (prev === best ? prev : best));
-    };
-    const onScroll = () => {
-      if (frame) return;
-      frame = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
+  const project = PROJECTS[active];
 
   return (
-    <div className="psc-mobile" ref={rootRef}>
-      {PROJECTS.map((project, index) => (
-        <MobileChapter
-          key={project.id}
-          project={project}
-          index={index}
-          lead={index === 0}
-          chapterRefs={chapterRefs}
-          livePreview={livePreview}
-        />
-      ))}
-      <div className={`psc-mobile-dock${docked ? " is-on" : ""}`}>
-        <ProjectPager
-          active={active}
-          onSelect={(index) => scrollToChapter(chapterRefs.current[index])}
-        />
-        <ProjectRail active={active} />
+    <div className="psc-mobile">
+      <ShowcaseHeading compact />
+      <p className="psc-count psc-chapter-count">
+        {pad(active + 1)} / {pad(PROJECTS.length)}
+      </p>
+      <article
+        className={`psc-mcard is-active${livePreview && project.id === "ayurmuni" ? " is-live-home" : ""}`}
+        style={{ height: "min(72vh, 640px)" }}
+        aria-labelledby={`psc-name-${project.id}`}
+      >
+        <div className="psc-card-inner">
+          <CardMedia project={project} index={active} home={livePreview && project.id === "ayurmuni"} />
+          <CardInfo project={project} index={active} tabIndex={0} />
+        </div>
+      </article>
+      <div className="psc-foot">
+        <ProjectPager active={active} loop onSelect={setActive} />
       </div>
     </div>
   );

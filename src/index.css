@@ -133,7 +133,7 @@ body samp {
     padding-right: var(--am-gutter);
   }
   .section {
-    @apply relative py-16 sm:py-20 lg:py-24;
+    @apply relative py-10 sm:py-12 lg:py-16;
   }
 
   /* Section header kit */
@@ -213,7 +213,7 @@ body samp {
   box-sizing: border-box;
   width: 100%;
   max-width: none;
-  margin-top: 36px;
+  margin-top: 20px;
   padding-left: clamp(18px, 4vw, 56px);
   padding-right: clamp(18px, 4vw, 56px);
 }
@@ -326,9 +326,7 @@ footer .relative {
 }
 
 .why-us {
-  background:
-    radial-gradient(900px 420px at 8% -10%, rgba(14, 107, 168, 0.08), transparent 60%),
-    #f6f8fb;
+  background: transparent;
 }
 
 .why-glow {
@@ -339,8 +337,6 @@ footer .relative {
 .why-card {
   box-sizing: border-box;
   width: 100%;
-  max-width: 320px;
-  margin-inline: auto;
   height: auto;
   border: 1.5px solid var(--am-line);
   border-radius: 18px;

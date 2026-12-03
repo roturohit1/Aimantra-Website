@@ -6,7 +6,7 @@ import { Home as HomeIcon, ArrowLeft } from "lucide-react";
 export default function NotFound() {
   const navigate = useNavigate();
   return (
-    <main className="relative min-h-[80vh] flex items-center justify-center overflow-hidden px-6 py-24 bg-surface text-ink">
+    <main className="am-not-found relative min-h-[80vh] flex items-center justify-center overflow-hidden px-6 py-24 text-ink">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/10 blur-[120px]"

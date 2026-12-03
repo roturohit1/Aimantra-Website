@@ -2,6 +2,6 @@
 
 import { Providers } from "./SiteShell";
 
-export default function App({ children }) {
-  return <Providers>{children}</Providers>;
+export default function App() {
+  return <Providers />;
 }

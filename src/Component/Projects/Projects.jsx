@@ -351,7 +351,7 @@ const Projects = ({ livePreview = false }) => {
   return (
     <section
       id="projects"
-      className="relative scroll-mt-24 bg-[#F7F8FB] pb-16 text-slate-900"
+      className="relative scroll-mt-24 pb-8 text-slate-900"
     >
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
@@ -391,7 +391,7 @@ const Projects = ({ livePreview = false }) => {
       </div>
 
       {/* ── SERVICES SECTION ─────────────────────────────────────────────────────── */}
-      <div id="services" className="relative mt-16 scroll-mt-24">
+      <div id="services" className="relative mt-8 scroll-mt-24">
 
         {/* Section separator */}
         <div
@@ -410,7 +410,7 @@ const Projects = ({ livePreview = false }) => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            className="text-center mb-6"
           >
             <span className="eyebrow mb-5">
               <span className="eyebrow-dot" aria-hidden="true" />
@@ -471,7 +471,7 @@ const Projects = ({ livePreview = false }) => {
         className="absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-px pointer-events-none"
         style={{ background: 'linear-gradient(90deg,transparent,rgba(124,58,237,0.3),transparent)' }}
       />
-         <section className="am-numbers py-20 bg-[#F7F8FB] text-slate-900 relative overflow-hidden">
+         <section className="am-numbers py-10 text-slate-900 relative overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-80 h-px bg-gradient-to-r from-transparent via-[#0E6BA8] to-transparent" />
         
         <div className="am-frame relative">

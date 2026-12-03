@@ -36,7 +36,7 @@
 /* Matches the homepage sections: transparent film, editorial header, quiet white chips. */
 .avh-hero{
   isolation: auto;
-  background: #f4f6fb;
+  background: transparent;
   min-height: 100vh;
   align-items: flex-start;
   justify-content: center;
@@ -127,31 +127,7 @@
   -webkit-backdrop-filter:none;
 }
 .avh-hero-bg{
-  position:absolute;
-  inset:0;
-  z-index:0;
-  overflow:hidden;
-  pointer-events:none;
-}
-.avh-hero-bg img{
-  position:absolute;
-  inset:0;
-  display:block;
-  width:100%;
-  height:100%;
-  max-width:none;
-  margin:0;
-  object-fit:cover;
-  object-position:72% 42%;
-  filter:contrast(1.04) saturate(1.06);
-}
-.avh-hero-bg::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:
-    linear-gradient(90deg, rgba(247,248,251,.82) 0%, rgba(247,248,251,.4) 26%, rgba(247,248,251,.12) 48%, rgba(247,248,251,.34) 100%),
-    linear-gradient(180deg, rgba(247,248,251,.2) 0%, transparent 18%, rgba(247,248,251,.28) 100%);
+  display: none;
 }
 .avh-dashboard{
   background:#fff;
@@ -161,12 +137,12 @@
 }
 .avh-dashboard-shadow{background:rgba(40, 70, 120, .16);opacity:.3;filter:blur(36px)}
 .avh-pill{
-  border:1px solid #e6eaf1;
-  background:#fff;
+  border:1px solid rgba(8,118,189,0.18);
+  background:rgba(255,255,255,0.82);
   color:#0b1224;
-  backdrop-filter:none;
-  -webkit-backdrop-filter:none;
-  box-shadow:0 8px 24px rgba(16,40,90,.08);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  box-shadow:0 8px 24px rgba(16,40,90,.07), inset 0 1px 0 rgba(255,255,255,0.9);
 }
 .avh-pill-icon,
 .feature-speed .avh-pill-icon,
@@ -174,7 +150,7 @@
 .feature-cloud .avh-pill-icon,
 .feature-scale .avh-pill-icon,
 .feature-insight .avh-pill-icon{color:#0E6BA8;background:rgba(14,107,168,.1)}
-.avh-pill:hover{border-color:rgba(14,107,168,.35);box-shadow:0 12px 28px rgba(16,40,90,.12)}
+.avh-pill:hover{border-color:rgba(14,107,168,.35);box-shadow:0 12px 28px rgba(16,40,90,.12), inset 0 1px 0 rgba(255,255,255,0.95)}
 @media(max-width:760px){
   .avh-hero{padding:calc(var(--am-nav-h, 64px) + 28px) 16px 12px}
   .avh-head{flex-direction:column;align-items:flex-start;gap:14px;padding-bottom:20px}

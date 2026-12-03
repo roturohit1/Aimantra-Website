@@ -298,9 +298,8 @@ const About2 = () => {
       played = true;
       const frame = root.querySelector(".ac-frame");
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.to(root.querySelector(".ac-orbit"), { opacity: 1, duration: 1.2 }, 0)
-        .to(root.querySelectorAll(".ac-title"), { opacity: 1, y: 0, duration: 0.85, stagger: 0.08 }, 0.1)
-        .to(frame, { opacity: 1, y: 0, rotationX: 6, rotationY: -10, rotationZ: -2, scale: 1, duration: 1.25, ease: "power3.inOut" }, 0.35)
+      tl.to(root.querySelectorAll(".ac-title"), { opacity: 1, y: 0, duration: 0.85, stagger: 0.08 }, 0.1)
+        .to(frame, { opacity: 1, y: 0, rotationX: 2, rotationY: -5, rotationZ: 0, scale: 1, duration: 1.25, ease: "power3.inOut" }, 0.35)
         .to(root.querySelectorAll(".ac-copy"), { opacity: 1, y: 0, duration: 0.7 }, 0.45)
         .to(root.querySelectorAll(".ac-card"), { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.6, stagger: 0.12 }, 0.95)
         .to(root.querySelectorAll(".ac-stat"), { opacity: 1, y: 0, duration: 0.45, stagger: 0.1 }, 1.15);
@@ -320,8 +319,8 @@ const About2 = () => {
       const x = (event.clientX - bounds.left) / bounds.width - 0.5;
       const y = (event.clientY - bounds.top) / bounds.height - 0.5;
       gsap.to(root.querySelector(".ac-frame"), {
-        rotationY: -10 + x * 8,
-        rotationX: 6 - y * 6,
+        rotationY: -5 + x * 4,
+        rotationX: 2 - y * 3,
         duration: 0.7,
         ease: "power2.out",
         overwrite: "auto",
@@ -391,21 +390,20 @@ const About2 = () => {
 
           <div className="ac-grid">
             <div className="ac-stage">
-              <div className="ac-orbit ac-reveal" />
               <div className="ac-frame ac-reveal">
                 <FrameCarousel />
-                <div className="ac-stats">
-                  {[
-                    ["50+", "Projects shipped"],
-                    ["25+", "Specialists"],
-                    ["98%", "Client satisfaction"],
-                  ].map(([value, label]) => (
-                    <div className="ac-stat ac-reveal" key={label}>
-                      <strong>{value}</strong>
-                      <small>{label}</small>
-                    </div>
-                  ))}
-                </div>
+              </div>
+              <div className="ac-stats">
+                {[
+                  ["50+", "Projects shipped"],
+                  ["25+", "Specialists"],
+                  ["98%", "Client satisfaction"],
+                ].map(([value, label]) => (
+                  <div className="ac-stat ac-reveal" key={label}>
+                    <strong>{value}</strong>
+                    <small>{label}</small>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -435,18 +433,18 @@ const About2 = () => {
         </div>
       </section>
       <style>{`
-        .ac-section{position:relative;overflow:hidden;color:#101828;padding:72px var(--am-gutter, clamp(18px, 4vw, 56px)) 28px;background:#f7f8fb;scroll-margin-top:96px}
+        .ac-section{position:relative;overflow:hidden;color:#101828;padding:88px var(--am-gutter, clamp(18px, 4vw, 56px)) 48px;background:#f7f8fb;scroll-margin-top:96px}
+        .ac-section::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(105deg, rgba(247,248,251,.94) 0%, rgba(247,248,251,.8) 42%, rgba(247,248,251,.46) 100%)}
         .ac-inner{position:relative;z-index:2;width:100%;margin:0 auto}
-        .ac-head{display:flex;justify-content:space-between;gap:32px;align-items:flex-end;border-bottom:1px solid #e6eaf1;padding-bottom:28px}
-        .ac-kicker{margin:0 0 14px;color:#0E6BA8;font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
-        .ac-head h2{margin:0;font-family:'Syne',sans-serif;font-size:clamp(42px,5vw,68px);line-height:.95;letter-spacing:-.045em;font-weight:800;color:#0b1224}
-        .ac-head h2 span{color:#0084ff}
-        .ac-aside{max-width:240px;margin:0;color:#64748b;font-size:14px;line-height:1.7}
-        .ac-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center;margin-top:28px}
-        .ac-stage{position:relative;min-height:0;perspective:1200px}
-        .ac-orbit{position:absolute;left:50%;top:46%;width:92%;height:280px;border:1px solid rgba(14,107,168,.22);border-radius:50%;transform:translate(-50%,-50%) rotate(-16deg);opacity:0}
-        .ac-frame{position:relative;border-radius:28px;padding:10px;background:#0c1a33;border:1px solid #0c1a33;box-shadow:0 28px 60px rgba(15,23,42,.16);transform:rotateX(6deg) rotateY(-10deg) rotateZ(-2deg);transform-style:preserve-3d}
-        .ac-slides{position:relative;height:380px;border-radius:18px;overflow:hidden}
+        .ac-head{display:flex;justify-content:space-between;gap:40px;align-items:flex-end;border-bottom:1px solid rgba(15,23,42,.08);padding-bottom:32px}
+        .ac-kicker{margin:0 0 16px;color:#0E6BA8;font-size:11px;font-weight:650;letter-spacing:.32em;text-transform:uppercase}
+        .ac-head h2{margin:0;font-family:'Syne',sans-serif;font-size:clamp(42px,5vw,68px);line-height:.92;letter-spacing:-.055em;font-weight:750;color:#0b1224}
+        .ac-head h2 span{color:#0E6BA8}
+        .ac-aside{max-width:260px;margin:0 0 6px;color:#475569;font-size:15px;line-height:1.7}
+        .ac-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;margin-top:40px}
+        .ac-stage{position:relative;min-height:0;perspective:1400px}
+        .ac-frame{position:relative;border-radius:22px;padding:8px;background:linear-gradient(180deg,#fff,#f3f6fb);border:1px solid rgba(255,255,255,.85);box-shadow:0 36px 70px -40px rgba(15,23,42,.45);transform:rotateX(2deg) rotateY(-5deg);transform-style:preserve-3d}
+        .ac-slides{position:relative;height:400px;border-radius:16px;overflow:hidden}
         .ac-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s ease, transform 5.4s ease}
         .ac-slides img.is-active{opacity:1;transform:scale(1)}
         .ac-progress{position:absolute;top:16px;left:18px;right:18px;z-index:2;height:2px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden}
@@ -454,25 +452,27 @@ const About2 = () => {
         .ac-dots{position:absolute;top:28px;right:18px;z-index:2;display:flex;gap:6px}
         .ac-dots button{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:rgba(255,255,255,.55);cursor:pointer}
         .ac-dots button.is-active{width:22px;background:#fff}
-        .ac-stats{position:absolute;left:22px;right:22px;bottom:22px;z-index:3;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-        .ac-stat{padding:12px 10px;border-radius:12px;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.8);color:#18213b;box-shadow:0 10px 24px rgba(15,23,42,.12)}
-        .ac-stat strong{display:block;font-family:'Syne',sans-serif;font-size:22px;color:#0b1224}
-        .ac-stat small{display:block;margin-top:3px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#64748b}
-        .ac-lead{margin:0;color:#334155;font-size:16px;line-height:1.7}
-        .ac-sub{margin:12px 0 0;color:#64748b;font-size:14px;line-height:1.7}
-        .ac-cards{display:grid;gap:10px;margin-top:26px}
-        .ac-card{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:14px;border:1px solid #e6eaf1;background:#fff;color:#0b1224;box-shadow:0 8px 24px rgba(16,40,90,.05)}
-        .ac-card>span{color:#0E6BA8;font-size:12px;font-weight:800;letter-spacing:.12em;padding-top:2px}
-        .ac-card b{display:block;font-size:13px}
-        .ac-card small{display:block;margin-top:3px;color:#64748b;font-size:12px;line-height:1.45}
-        .ac-more{margin-top:22px;border:0;border-radius:999px;padding:13px 22px;color:#fff;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#087dc4,#27b6e9);box-shadow:0 10px 24px rgba(21,153,213,.35)}
+        .ac-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px}
+        .ac-stat{padding:0 18px;border:0;border-left:1px solid rgba(15,23,42,.1);border-radius:0;background:transparent;box-shadow:none;color:#18213b}
+        .ac-stat:first-child{padding-left:2px;border-left:0}
+        .ac-stat strong{display:block;font-family:'Syne',sans-serif;font-size:26px;letter-spacing:-.04em;color:#0b1224}
+        .ac-stat small{display:block;margin-top:4px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#64748b}
+        .ac-lead{margin:0;max-width:46ch;color:#1e293b;font-size:17px;line-height:1.65}
+        .ac-sub{margin:14px 0 0;max-width:48ch;color:#64748b;font-size:14.5px;line-height:1.7}
+        .ac-cards{display:grid;gap:0;margin-top:28px;border-top:1px solid rgba(15,23,42,.08)}
+        .ac-card{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;padding:16px 0;border:0;border-bottom:1px solid rgba(15,23,42,.08);border-radius:0;background:transparent;box-shadow:none;color:#0b1224}
+        .ac-card>span{color:#0E6BA8;font-size:12px;font-weight:700;letter-spacing:.14em;padding-top:3px}
+        .ac-card b{display:block;font-size:15px;letter-spacing:-.02em}
+        .ac-card small{display:block;margin-top:4px;color:#64748b;font-size:13px;line-height:1.5}
+        .ac-more{margin-top:26px;border:1px solid rgba(15,23,42,.16);border-radius:999px;padding:12px 20px;color:#0b1224;font-weight:650;letter-spacing:.01em;cursor:pointer;background:transparent;box-shadow:none;transition:background-color .25s ease,color .25s ease}
+        .ac-more:hover{background:#0b1224;color:#fff}
         .ac-reveal{opacity:0}
         .ac-title{transform:translateY(18px)}
         .ac-frame{opacity:0;transform:translateY(28px) scale(.92)}
         .ac-card{transform:translate(18px,12px) scale(.96)}
         .ac-stat{transform:translateY(12px)}
         @keyframes ac-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-        @media(max-width:900px){.ac-section{padding:56px var(--am-gutter, 18px) 24px}.ac-head,.ac-grid{display:block}.ac-aside{margin-top:16px}.ac-stage{min-height:0;margin-top:28px}.ac-slides{height:280px}.ac-orbit{display:none}}
+        @media(max-width:900px){.ac-section{padding:56px var(--am-gutter, 18px) 32px}.ac-head,.ac-grid{display:block}.ac-aside{margin-top:16px}.ac-stage{min-height:0;margin:32px 0}.ac-slides{height:260px}.ac-frame{transform:none}.ac-stat{padding:0 12px}}
         @media(prefers-reduced-motion:reduce){.ac-reveal,.ac-frame,.ac-card,.ac-stat,.ac-title{opacity:1!important;transform:none!important}.ac-slides img{transition:none}.ac-progress{display:none}}
       `}</style>
     </>

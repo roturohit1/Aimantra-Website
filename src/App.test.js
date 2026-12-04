@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
-import { usePathname } from "next/navigation";
+import { BrowserRouter, useLocation } from "react-router-dom";
 import { Providers } from "./SiteShell";
+import { ThemeProvider } from "./theme/ThemeContext";
 import Landing from "./Component/Landing/Landing";
 import About from "./Component/About/About";
 import Projects from "./Component/Projects/Projects";
@@ -14,7 +15,7 @@ import Admin from "./screens/Admin";
 import userEvent from "@testing-library/user-event";
 
 function Routed() {
-  const pathname = usePathname();
+  const { pathname } = useLocation();
   if (pathname === "/about") return <About />;
   if (pathname === "/projects") return <Projects />;
   if (pathname === "/projects/hrms") return <HRMSPage />;
@@ -29,19 +30,30 @@ function Routed() {
   return <NotFound />;
 }
 
+// The app now routes with react-router (BrowserRouter is added in index.js),
+// so pages are rendered inside a router here. Routed maps paths to pages
+// directly so each page renders synchronously, without the lazy route split.
 const renderAt = (path) => {
   window.history.pushState({}, "", path);
   return render(
-    <Providers>
-      <Routed />
-    </Providers>
+    <ThemeProvider>
+      <BrowserRouter>
+        <Routed />
+      </BrowserRouter>
+    </ThemeProvider>
   );
 };
 
 describe("app shell", () => {
-  test("renders without crashing", () => {
-    renderAt("/");
+  test("renders without crashing", async () => {
+    window.history.pushState({}, "", "/");
+    render(
+      <BrowserRouter>
+        <Providers />
+      </BrowserRouter>
+    );
     expect(document.body).toBeInTheDocument();
+    expect(await screen.findByRole("navigation", { name: /main navigation/i })).toBeInTheDocument();
   });
 });
 

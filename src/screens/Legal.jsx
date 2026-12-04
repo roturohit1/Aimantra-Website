@@ -1,4 +1,7 @@
 import { SITE } from "../config";
+import { Link } from "../navigation";
+import { Eyebrow, usePageMeta } from "../ui/kit";
+import "./pages.css";
 
 // Starter legal copy. Have it reviewed by counsel and adapt it to how the
 // business actually collects and uses data before relying on it.
@@ -34,25 +37,54 @@ const PAGES = {
   },
 };
 
+const NAV = [
+  ["privacy", "/privacy", "Privacy Policy"],
+  ["terms", "/terms", "Terms of Service"],
+  ["cookies", "/cookies", "Cookie Policy"],
+];
+
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
 export default function Legal({ kind = "privacy" }) {
   const page = PAGES[kind] || PAGES.privacy;
+  usePageMeta(page.title, `${page.title} for the AiMantra website.`);
   return (
-    <main className="am-frame min-h-screen pt-16 sm:pt-20 pb-24 bg-surface text-ink-muted">
-      <article className="w-full">
-        <header className="mb-10 border-b border-surface-line pb-8" data-rise>
-          <p className="eyebrow mb-5">Legal</p>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-ink mb-3">{page.title}</h1>
-          <p className="text-sm text-ink-subtle">Last updated: {new Date().getFullYear()}</p>
-        </header>
-        <div className="card p-6 sm:p-10 space-y-8">
-          {page.sections.map(([heading, body], index) => (
-            <section key={heading} data-rise data-rise-delay={String((index % 4) + 1)}>
-              <h2 className="text-xl font-semibold text-ink mb-2">{heading}</h2>
-              <p className="text-[17px] leading-relaxed">{body}</p>
+    <main id="main" className="legal page-top">
+      <div className="wrap legal__grid">
+        <aside className="legal__side">
+          <Eyebrow>Legal</Eyebrow>
+          <nav aria-label="Legal pages" className="legal__nav">
+            {NAV.map(([k, to, label]) => (
+              <Link key={k} to={to} aria-current={k === kind ? "page" : undefined}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <nav aria-label="On this page" className="legal__toc">
+            <p>On this page</p>
+            {page.sections.map(([heading]) => (
+              <a key={heading} href={`#${slug(heading)}`}>
+                {heading}
+              </a>
+            ))}
+          </nav>
+        </aside>
+        <article className="legal__doc">
+          <header className="legal__head">
+            <h1 className="t-h1">{page.title}</h1>
+            <p className="legal__date">Last updated: {new Date().getFullYear()}</p>
+          </header>
+          {page.sections.map(([heading, text], i) => (
+            <section key={heading} id={slug(heading)} className="legal__sec">
+              <span className="legal__n">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                <h2>{heading}</h2>
+                <p>{text}</p>
+              </div>
             </section>
           ))}
-        </div>
-      </article>
+        </article>
+      </div>
     </main>
   );
 }

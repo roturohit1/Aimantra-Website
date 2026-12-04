@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, lazy, Suspense } from "react";
+import { useEffect, useRef, lazy, Suspense } from "react";
+import { scrollToElement } from "./ui/observe";
+import { startMotion } from "./ui/motion";
 import { Routes, Route, useLocation as useRRLocation } from "react-router-dom";
-import { MotionConfig } from "framer-motion";
 import { Navbar } from "./Component/NavBar/Navbar";
 import Footer from "./Component/Footer/footer";
 import StickyCTA from "./Component/StickyCTA/StickyCTA";
-import PremiumBackground from "./Component/Background/PremiumBackground";
-import PageMotion from "./Component/Animations/PageMotion";
 import { ThemeProvider } from "./theme/ThemeContext";
 
 const Landing      = lazy(() => import("./Component/Landing/Landing"));
@@ -23,38 +22,58 @@ const Legal        = lazy(() => import("./screens/Legal"));
 const HRMSPage     = lazy(() => import("./Component/Projects/HRMS/hrms"));
 
 function ScrollToTop() {
-  const { pathname } = useRRLocation();
+  const { pathname, hash } = useRRLocation();
+  const lastPath = useRef(pathname);
   useEffect(() => {
-    const hash = window.location.hash;
+    const samePage = lastPath.current === pathname;
+    lastPath.current = pathname;
     if (hash) {
-      const el = document.querySelector(hash);
-      if (el) {
-        const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-        const timer = window.setTimeout(
-          () => el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }),
-          80
-        );
-        return () => window.clearTimeout(timer);
-      }
+      // Lazy routes paint a moment later, so look for the target for up to ~2s.
+      let tries = 0;
+      let timer = 0;
+      let undo = () => {};
+      const seek = () => {
+        let el = null;
+        try {
+          el = document.querySelector(decodeURIComponent(hash));
+        } catch (e) {
+          el = null;
+        }
+        if (el) {
+          undo = scrollToElement(el, samePage);
+        } else if (tries++ < 25) {
+          timer = window.setTimeout(seek, 80);
+        }
+      };
+      timer = window.setTimeout(seek, 60);
+      return () => {
+        window.clearTimeout(timer);
+        undo();
+      };
     }
-    window.scrollTo({ top: 0, behavior: "auto" });
+    window.scrollTo({ top: 0, behavior: "instant" });
     return undefined;
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 }
 
 function Shell() {
   const { pathname } = useRRLocation();
   const hideLayout = pathname === "/admin" || pathname === "/admin-login";
+  useEffect(() => startMotion(), []);
+  // Project detail pages swap in place; only animate when the top-level page changes.
+  const routeKey = pathname.startsWith("/projects/") && pathname !== "/projects/hrms" ? "/projects" : pathname;
 
   return (
     <>
-      <PremiumBackground />
-      <div className={`relative z-[1] min-h-screen${pathname === "/" ? " am-home" : ""}${!hideLayout && pathname !== "/" ? " site-offset" : ""}`}>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <div className="site">
         <ScrollToTop />
-        <PageMotion />
         {!hideLayout && <Navbar />}
-        <Suspense fallback={null}>
+        <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
+          <div className="route-fx" key={routeKey}>
           <Routes>
             <Route path="/"             element={<Landing />} />
             <Route path="/about"        element={<AboutPage />} />
@@ -71,6 +90,7 @@ function Shell() {
             <Route path="/admin"        element={<Admin />} />
             <Route path="*"             element={<NotFound />} />
           </Routes>
+          </div>
         </Suspense>
         {!hideLayout && <Footer />}
         <StickyCTA />
@@ -82,9 +102,7 @@ function Shell() {
 export function Providers({ children }) {
   return (
     <ThemeProvider>
-      <MotionConfig reducedMotion="user">
-        <Shell />
-      </MotionConfig>
+      <Shell />
     </ThemeProvider>
   );
 }

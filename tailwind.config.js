@@ -1,99 +1,104 @@
+/**
+ * AiMantra design tokens for Tailwind, built from the official logo.
+ * The same values live as CSS variables in src/styles/tokens.css (the source of
+ * truth), so hand-written CSS and Tailwind utilities always agree.
+ *   Mantra Blue #0C74D3 (primary) · Ai Crimson #9A0002 (secondary/accent) · Tagline #922D30
+ */
 /** @type {import('tailwindcss').Config} */
+const v = (name) => `var(--${name})`;
+
 module.exports = {
   content: ["./src/**/*.{js,jsx,ts,tsx}", "./app/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
-        serif: ['"Plus Jakarta Sans"', "ui-sans-serif", "system-ui", "sans-serif"],
+        // Poppins everywhere; `display` is kept as an alias so no component can pick another face.
+        sans: ["Poppins", "ui-sans-serif", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+        display: ["Poppins", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
       },
-      // Brand palette (additive). Use these instead of one-off hex values.
+      fontWeight: { normal: "400", medium: "500", semibold: "600", bold: "700" },
       colors: {
         brand: {
-          50: "#EEF6FC",
-          100: "#D6EAF7",
-          200: "#ADD4EF",
-          300: "#7BB9E3",
-          400: "#3F95CF",
-          500: "#0876BD",
-          600: "#06639A",
-          700: "#0A4B77",
-          800: "#083A5C",
-          900: "#062A43",
-          sky: "#087FD2",
-          violet: "#EF202B",
-          DEFAULT: "#0876BD",
+          DEFAULT: v("blue-500"),
+          ink: v("blue-600"),
+          bright: v("blue-300"),
+          50: v("blue-50"),
+          100: v("blue-100"),
+          200: v("blue-200"),
+          300: v("blue-300"),
+          400: v("blue-400"),
+          500: v("blue-500"),
+          600: v("blue-600"),
+          700: v("blue-700"),
+          800: v("blue-800"),
+          900: v("blue-900"),
         },
-        accent: {
-          50: "#FEF2F2",
-          500: "#EF202B",
-          600: "#C81A23",
-          700: "#A0151C",
-          DEFAULT: "#EF202B",
+        crimson: {
+          DEFAULT: v("crimson-500"),
+          50: v("crimson-50"),
+          100: v("crimson-100"),
+          200: v("crimson-200"),
+          300: v("crimson-300"),
+          400: v("crimson-400"),
+          500: v("crimson-500"),
+          600: v("crimson-600"),
+          700: v("crimson-700"),
+          tagline: v("tagline"),
         },
-        ink: {
-          DEFAULT: "#0B1224",
-          soft: "#1E293B",
-          muted: "#475569",
-          subtle: "#64748B",
+        primary: v("primary"),
+        secondary: v("secondary"),
+        accent: { DEFAULT: v("accent"), soft: v("accent-soft") },
+        signal: { DEFAULT: v("signal") },
+        paper: { DEFAULT: v("paper"), 2: v("paper-2") },
+        surface: { DEFAULT: v("surface") },
+        offwhite: v("offwhite"),
+        charcoal: { DEFAULT: v("charcoal"), 2: v("charcoal-2") },
+        ink: { DEFAULT: v("ink"), 2: v("ink-2"), muted: v("muted"), subtle: v("subtle") },
+        night: {
+          DEFAULT: v("night"),
+          2: v("night-2"),
+          3: v("night-3"),
+          text: v("night-text"),
+          muted: v("night-muted"),
         },
-        surface: {
-          DEFAULT: "#F7F8FB",
-          card: "#FFFFFF",
-          line: "#E6EAF1",
-        },
+        line: { DEFAULT: v("line"), strong: v("line-strong") },
       },
-      maxWidth: {
-        site: "1200px",
+      backgroundImage: {
+        "grad-brand": v("grad-brand"),
+        "grad-signature": v("grad-signature"),
+        "grad-stage": v("grad-stage"),
+      },
+      maxWidth: { site: "1280px", prose: "68ch" },
+      spacing: {
+        "s-1": v("space-1"),
+        "s-2": v("space-2"),
+        "s-3": v("space-3"),
+        "s-4": v("space-4"),
+        "s-5": v("space-5"),
+        "s-6": v("space-6"),
+        "s-7": v("space-7"),
+        "s-8": v("space-8"),
+        "s-9": v("space-9"),
+        "s-10": v("space-10"),
       },
       borderRadius: {
-        card: "1.25rem",
+        sm: v("radius-sm"),
+        md: v("radius-md"),
+        frame: v("radius-frame"),
+        card: v("radius"),
+        lg: v("radius-lg"),
+        pill: v("radius-pill"),
       },
       boxShadow: {
-        soft: "0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.05)",
-        card: "0 1px 2px rgba(15,23,42,0.04), 0 12px 32px rgba(15,23,42,0.07)",
-        lift: "0 2px 4px rgba(15,23,42,0.05), 0 24px 48px rgba(15,23,42,0.10)",
-        glow: "0 10px 28px -8px rgba(14,107,168,0.55)",
+        xs: v("shadow-xs"),
+        soft: v("shadow-soft"),
+        lift: v("shadow-lift"),
+        brand: v("shadow-brand"),
+        frame: v("shadow-frame"),
       },
-      keyframes: {
-        "fade-in-up": {
-          "0%": { opacity: "0", transform: "translateY(24px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        "slide-in-left": {
-          "0%": { opacity: "0", transform: "translateX(-40px)" },
-          "100%": { opacity: "1", transform: "translateX(0)" },
-        },
-        "slide-in-right": {
-          "0%": { opacity: "0", transform: "translateX(40px)" },
-          "100%": { opacity: "1", transform: "translateX(0)" },
-        },
-        "rotate-slow": {
-          from: { transform: "rotate(0deg)" },
-          to: { transform: "rotate(360deg)" },
-        },
-        "pulse-glow": {
-          "0%, 100%": { opacity: "0.6", transform: "scale(1)" },
-          "50%": { opacity: "1", transform: "scale(1.06)" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-12px)" },
-        },
-        "bounce-slow": {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-8px)" },
-        },
-      },
-      animation: {
-        "fade-in-up": "fade-in-up 0.8s cubic-bezier(0.16,1,0.3,1) both",
-        "slide-in-left": "slide-in-left 0.8s cubic-bezier(0.16,1,0.3,1) both",
-        "slide-in-right": "slide-in-right 0.8s cubic-bezier(0.16,1,0.3,1) both",
-        "rotate-slow": "rotate-slow 40s linear infinite",
-        "pulse-glow": "pulse-glow 3s ease-in-out infinite",
-        float: "float 6s ease-in-out infinite",
-        "bounce-slow": "bounce-slow 3s ease-in-out infinite",
-      },
+      transitionTimingFunction: { out: v("ease-out"), emph: v("ease-emph"), inout: v("ease-inout") },
+      transitionDuration: { 1: "180ms", 2: "350ms", 3: "700ms", 4: "1100ms" },
     },
   },
   plugins: [require("tailwindcss-animate")],

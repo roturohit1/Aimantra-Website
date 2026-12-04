@@ -1,70 +1,53 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useNavigate, useLocation } from "../../navigation";
-import { MessageCircle, X, ArrowRight } from "lucide-react";
+import { X } from "lucide-react";
+import { Link, useLocation } from "../../navigation";
+import { Arrow } from "../../ui/kit";
+import "./sticky-cta.css";
 
 /**
- * StickyCTA
- * Small floating "Let's talk" button that appears once the user has
- * scrolled past the hero, so the ask is always one click away without
- * being on-screen from the very first second (which reads as pushy).
- * Hidden on /admin and /admin-login.
+ * A quiet "start a project" capsule that appears once the visitor has read
+ * past the first screen, and steps aside near the footer. Dismissible.
+ * Hidden on /contact and the admin pages.
  */
 export default function StickyCTA() {
+  const { pathname } = useLocation();
   const [show, setShow] = useState(false);
   const [dismissed, setDismissed] = useState(false);
-  const navigate = useNavigate();
-  const location = useLocation();
 
-  const hide =
-    location.pathname === "/admin" ||
-    location.pathname === "/admin-login" ||
-    location.pathname === "/contact"; // already on the contact page
+  const hidden = pathname === "/contact" || pathname === "/admin" || pathname === "/admin-login";
 
   useEffect(() => {
-    const onScroll = () => {
-      setShow(window.scrollY > window.innerHeight * 0.6);
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const past = window.scrollY > window.innerHeight * 0.8;
+      const footer = document.querySelector(".footer");
+      const nearEnd = footer ? footer.getBoundingClientRect().top < window.innerHeight - 40 : false;
+      setShow(past && !nearEnd);
     };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(read);
+    };
+    read();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
 
-  if (hide || dismissed) return null;
+  if (hidden || dismissed) return null;
 
   return (
-    <AnimatePresence>
-      {show && (
-        <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.9 }}
-          transition={{ type: "spring", stiffness: 260, damping: 22 }}
-          className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[80] flex items-center gap-1.5"
-          style={{ marginBottom: "env(safe-area-inset-bottom)" }}
-        >
-          <button
-            onClick={() => setDismissed(true)}
-            type="button"
-            className="hidden sm:flex items-center justify-center w-7 h-7 rounded-full bg-white/95 border border-slate-200 text-slate-500 shadow-soft transition hover:text-slate-900 hover:border-slate-300"
-            aria-label="Dismiss"
-          >
-            <X size={13} />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => navigate("/contact")}
-            className="group btn-gradient px-3 py-2 text-[13px]"
-          >
-            <MessageCircle size={14} />
-            Let's talk
-            <ArrowRight
-              size={13}
-              className="group-hover:translate-x-1 transition-transform"
-            />
-          </button>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <div className={`scta${show ? " is-shown" : ""}`} aria-hidden={!show}>
+      <Link className="scta__go" to="/contact" tabIndex={show ? 0 : -1}>
+        <span className="scta__dot" aria-hidden="true" />
+        Let's talk about your project
+        <Arrow size={15} />
+      </Link>
+      <button type="button" className="scta__x" onClick={() => setDismissed(true)} aria-label="Dismiss" tabIndex={show ? 0 : -1}>
+        <X size={14} />
+      </button>
+    </div>
   );
 }

@@ -1,0 +1,195 @@
+/** Company content shared across pages. Drawn from AiMantra's own copy. */
+
+export const SERVICES = [
+  {
+    id: "sv-web",
+    num: "01",
+    title: "Website Development",
+    line: "Websites that explain you in seconds, then ask for the next step.",
+    text: "Fast, search-friendly, mobile-first websites with a clear story and a clear next step. Built on modern frameworks so your team can keep the content current after launch.",
+    points: ["Company and brand websites", "Product and landing pages", "Content you can update yourself", "Performance and SEO foundations"],
+    proof: "ayurmuni",
+    image: "/work/ayurmuni-desktop.webp",
+    url: "ayurmuni.com",
+  },
+  {
+    id: "sv-apps",
+    num: "02",
+    title: "Web Application Development",
+    line: "The platforms your team and customers sign into every day.",
+    text: "Browser products with accounts, roles, workflows and dashboards. The data model and the screens are designed together, so the system matches how decisions are actually made.",
+    points: ["Role-based portals", "Dashboards and reporting", "Workflows and approvals", "APIs and integrations"],
+    proof: "consultai",
+    image: "/work/consultai-desktop.webp",
+    url: "civilmantra.consult-ai.in",
+  },
+  {
+    id: "sv-mobile",
+    num: "03",
+    title: "Mobile App Development",
+    line: "Your service, sized for a hand and a moving connection.",
+    text: "Android and iOS experiences designed for thumbs, short sessions and uneven networks. Native or cross-platform (Flutter, React Native), chosen for the product rather than the trend.",
+    points: ["Customer-facing apps", "Field and employee apps", "Booking and consultation flows", "Notifications and offline support"],
+    proof: "ayurmuni",
+    image: "/work/ayurmuni-mobile.webp",
+    phone: true,
+  },
+  {
+    id: "sv-software",
+    num: "04",
+    title: "Custom Software Development",
+    line: "When nothing off the shelf fits, we build the thing that does.",
+    text: "HR, operations, reporting and internal tools shaped around how your team already works. Secure by default, with access controls and audit trails where the work needs them.",
+    points: ["HR, attendance and payroll", "Bid and pipeline management", "Project and progress reporting", "Data migration and integration"],
+    proof: "bd",
+    image: "/work/bd-desktop.webp",
+    url: "businessdevelopment.aimantra.co",
+  },
+];
+
+/** Industries, only where a live AiMantra product is the evidence. */
+export const INDUSTRIES = [
+  {
+    id: "health",
+    name: "Healthcare & wellness",
+    text: "Online consultations, Prakriti assessments and care plans for an Ayurveda platform.",
+    evidence: "AyurMuni",
+    projectId: "ayurmuni",
+    image: "/work/ayurmuni-mobile.webp",
+    position: "center 18%",
+  },
+  {
+    id: "infra",
+    name: "Infrastructure & civil engineering",
+    text: "Tender intelligence for contractors and consultants, and daily project reporting.",
+    evidence: "Consult AI · DPR Portal",
+    projectId: "consultai",
+    image: "/work/consultai-mobile.webp",
+    position: "center 10%",
+  },
+  {
+    id: "hr",
+    name: "HR & workforce",
+    text: "Employee records, attendance, leave and payroll for an enterprise team.",
+    evidence: "CIPL HRMS",
+    projectId: "hrms",
+    image: "/work/hrms-mobile.webp",
+    position: "center 30%",
+  },
+  {
+    id: "bd",
+    name: "Business development & bidding",
+    text: "Every bid tracked from tender notice to final submission.",
+    evidence: "BD Portal",
+    projectId: "bd",
+    image: "/work/bd-mobile.webp",
+    position: "center 0%",
+  },
+];
+
+export const PROCESS = [
+  {
+    id: "understand",
+    num: "01",
+    title: "Understand",
+    verb: "We listen first.",
+    text: "We sit with the people who will use the software, map how the work happens today, and agree on what success looks like in terms your business already measures.",
+    outputs: ["Requirement map", "Scope and priorities", "Estimate and timeline"],
+  },
+  {
+    id: "design",
+    num: "02",
+    title: "Design",
+    verb: "Flows first, then screens.",
+    text: "You click through realistic prototypes before production code is written, so changes are cheap and decisions are visible.",
+    outputs: ["User flows", "Wireframes", "Clickable prototype"],
+  },
+  {
+    id: "develop",
+    num: "03",
+    title: "Develop",
+    verb: "Short, visible cycles.",
+    text: "Regular demos on a staging environment. You watch the product take shape and steer it while it is still easy to steer.",
+    outputs: ["Iteration demos", "Staging environment", "Clean, documented code"],
+  },
+  {
+    id: "test",
+    num: "04",
+    title: "Test",
+    verb: "Proven before it's public.",
+    text: "Functional, device and edge-case testing, plus acceptance testing where your own team runs real scenarios.",
+    outputs: ["QA across devices", "User acceptance testing", "Performance and security checks"],
+  },
+  {
+    id: "deliver",
+    num: "05",
+    title: "Deliver",
+    verb: "Launch is the beginning.",
+    text: "Deployment, handover and onboarding, then improvements guided by how people actually use the product.",
+    outputs: ["Deployment", "Team onboarding", "Support and improvements"],
+  },
+];
+
+export const PRINCIPLES = [
+  {
+    num: "01",
+    title: "Problem before pixels.",
+    text: "We don't open a design tool until we can explain your problem in your own words. The conversation with the people doing the work is the real specification.",
+  },
+  {
+    num: "02",
+    title: "Simple is engineered.",
+    text: "Clean interfaces take more work, not less. We remove steps, not capability, so the software feels obvious from the first day someone signs in.",
+  },
+  {
+    num: "03",
+    title: "Technology earns its place.",
+    text: "AI, automation and new frameworks go in where they save someone real time, like pulling eligibility criteria out of a long tender document. Never as decoration.",
+  },
+  {
+    num: "04",
+    title: "Built to be lived with.",
+    text: "Readable code, sensible architecture and tested releases, because the real life of a product starts the day after launch.",
+  },
+];
+
+export const STRENGTHS = [
+  {
+    title: "Quality-focused development",
+    text: "Code that is reviewed, tested and structured to be maintained, not just to survive a demo.",
+    proof: "Our internal portals ship with role-based access.",
+  },
+  {
+    title: "Modern technology, chosen for the problem",
+    text: "React, Node.js, Python, Flutter, cloud and applied AI, picked for the job rather than the trend.",
+    proof: "Consult AI uses AI to extract eligibility criteria from tender documents.",
+  },
+  {
+    title: "Creative problem-solving",
+    text: "When a process doesn't fit a template, we design software that fits the process.",
+    proof: "AyurMuni turns Ayurveda's Prakriti framework into a guided online assessment.",
+  },
+  {
+    title: "Business-oriented thinking",
+    text: "We judge our work by hours saved, decisions made faster and customers served better.",
+    proof: "The BD Portal mirrors the real bid lifecycle: Discover, Evaluate, Prepare, Submit.",
+  },
+];
+
+export const CAPABILITIES = [
+  { name: "Interfaces", detail: "Considered interface systems that stay clear as the product grows.", stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Figma"] },
+  { name: "Applications", detail: "Services and data models designed before the screens harden.", stack: ["Node.js", "Python", "Django", "PostgreSQL", "MongoDB"] },
+  { name: "Mobile", detail: "One codebase when it serves the product, native when the platform demands it.", stack: ["Flutter", "React Native", "Android", "Swift"] },
+  { name: "Applied AI", detail: "Used where it removes a real task, such as reading criteria out of a tender.", stack: ["LangChain", "PyTorch", "TensorFlow", "Hugging Face", "OpenCV"] },
+  { name: "Cloud & delivery", detail: "Environments and releases arranged so a launch is repeatable, not a one-night event.", stack: ["Docker", "Git", "Cloud hosting", "Firebase"] },
+];
+
+export const CEO = {
+  name: "Susheel Bhardwaj",
+  role: "Founder & CMD",
+  image: "/leadership/ceo.jpg",
+  quote: "Intelligent platforms, automation systems and scalable products, designed with care and built to scale.",
+  body: "From Gurugram, AiMantra helps startups and enterprises turn ambitious ideas into products that ship: HRMS, analytics platforms and AI-powered enterprise tools built for real use, not demos.",
+};
+
+export const TAGLINE = "Unleashing innovation, beyond imagination.";

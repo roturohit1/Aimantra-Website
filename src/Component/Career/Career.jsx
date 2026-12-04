@@ -1,9 +1,14 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { MapPin, Briefcase, Clock, Wallet, ArrowRight, X, Sparkles, Users, Rocket } from "lucide-react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { MapPin, Briefcase, Clock, Laptop, X } from "lucide-react";
 import { ENDPOINTS } from "../../axios";
+import { SITE } from "../../config";
+import { Arrow, Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
+import Reveal from "../../ui/Reveal";
+import { pub } from "../../ui/Media";
+import { byId } from "../../data/work";
+import "./career.css";
 import { isAdmin as checkAdmin } from "../../utils/auth";
 
 // API Endpoints
@@ -79,7 +84,136 @@ const FALLBACK_JOBS = [
   }
 ];
 
+const ADMIN_FIELDS = [
+  { name: "designation", label: "Job title", required: true },
+  { name: "department", label: "Department" },
+  { name: "employment_type", label: "Employment type", placeholder: "Full-time / Part-time" },
+  { name: "work_mode", label: "Work mode", placeholder: "Remote, Hybrid, Onsite" },
+  { name: "location", label: "Location" },
+  { name: "salary", label: "Salary range" },
+  { name: "experience_required", label: "Experience required" },
+  { name: "vacancies", label: "Vacancies", type: "number", min: 1 },
+];
+
+const REASONS = [
+  { title: "Real products", text: "HRMS, analytics and AI tools that are already in production, used by real teams." },
+  { title: "Small team", text: "You sit close to the work. No layers between you and the people who use it." },
+  { title: "Room to grow", text: "Own a surface, ship it, and take the next one." },
+];
+
+function ApplyDialog({ job, form, onChange, onSubmit, onClose, submitting, usingFallback }) {
+  const panel = useRef(null);
+  useEffect(() => {
+    const prev = document.activeElement;
+    const html = document.documentElement;
+    const before = html.style.overflow;
+    html.style.overflow = "hidden";
+    const first = panel.current?.querySelector("input, textarea, button");
+    first?.focus();
+    const onKey = (e) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "Tab" && panel.current) {
+        const items = panel.current.querySelectorAll("button, input, textarea, a[href]");
+        const list = Array.from(items).filter((el) => !el.disabled);
+        if (!list.length) return;
+        const a = list[0];
+        const z = list[list.length - 1];
+        if (e.shiftKey && document.activeElement === a) {
+          e.preventDefault();
+          z.focus();
+        } else if (!e.shiftKey && document.activeElement === z) {
+          e.preventDefault();
+          a.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      html.style.overflow = before;
+      if (prev && prev.focus) prev.focus();
+    };
+  }, [onClose]);
+
+  return (
+    <div className="cr-modal" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="cr-modal__panel" role="dialog" aria-modal="true" aria-labelledby="cr-apply-title" ref={panel}>
+        <div className="cr-modal__head">
+          <div>
+            <p className="eyebrow">Application</p>
+            <h2 id="cr-apply-title" className="t-h3">
+              {job.designation}
+            </h2>
+          </div>
+          <button type="button" className="cr-modal__close" onClick={onClose} aria-label="Close">
+            <X size={18} />
+          </button>
+        </div>
+        <form onSubmit={onSubmit} className="cr-form">
+          <div className="cr-form__row">
+            <label className="field">
+              <span className="field__label">Full name *</span>
+              <input className="input" type="text" name="full_name" value={form.full_name} onChange={onChange} required autoComplete="name" />
+            </label>
+            <label className="field">
+              <span className="field__label">Email *</span>
+              <input className="input" type="email" name="email" value={form.email} onChange={onChange} required autoComplete="email" />
+            </label>
+          </div>
+          <div className="cr-form__row">
+            <label className="field">
+              <span className="field__label">Phone *</span>
+              <input className="input" type="tel" name="phone" value={form.phone} onChange={onChange} required autoComplete="tel" />
+            </label>
+            <label className="field">
+              <span className="field__label">Experience</span>
+              <input className="input" type="text" name="experience" value={form.experience} onChange={onChange} placeholder="e.g., 3-5 years" />
+            </label>
+          </div>
+          <label className="field">
+            <span className="field__label">Resume (PDF, DOC, DOCX){usingFallback ? "" : " *"}</span>
+            <input className="input" type="file" name="resume" onChange={onChange} accept=".pdf,.doc,.docx" required={!usingFallback} />
+          </label>
+          <label className="field">
+            <span className="field__label">Cover letter</span>
+            <textarea
+              className="input"
+              name="cover_letter"
+              value={form.cover_letter}
+              onChange={onChange}
+              rows={4}
+              placeholder="Tell us why you're interested in this position..."
+            />
+          </label>
+          {usingFallback && (
+            <p className="cr-form__note">
+              You can also email your CV to <a href={`mailto:${SITE.email}?subject=${encodeURIComponent(`Application: ${job.designation}`)}`}>{SITE.email}</a>.
+            </p>
+          )}
+          <div className="cr-form__actions">
+            <button type="button" className="btn btn--ghost" onClick={onClose}>
+              Cancel
+            </button>
+            <button type="submit" className="btn btn--brand" disabled={submitting}>
+              {submitting ? (
+                <>
+                  <span className="spinner" aria-hidden="true" /> Submitting…
+                </>
+              ) : (
+                <>
+                  Submit application <Arrow />
+                </>
+              )}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
 const Career = () => {
+  usePageMeta("Career", "Careers at AiMantra, Gurugram: engineers, designers and product people building software that is already in production.");
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -325,6 +459,8 @@ const Career = () => {
     }
   };
 
+  const closeDialog = React.useCallback(() => setSelectedJob(null), []);
+
   const activeJobs = jobs.filter((job) => job.is_active);
   const departments = useMemo(() => {
     const names = jobs.filter((job) => job.is_active).map((job) => job.department).filter(Boolean);
@@ -332,394 +468,209 @@ const Career = () => {
   }, [jobs]);
   const visibleJobs = activeJobs.filter((job) => department === "All" || job.department === department);
 
-  const fieldClass = "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-[#0E6BA8] focus:ring-2 focus:ring-[#0E6BA8]/20";
-
   return (
-    <section className="cr-page relative min-h-screen overflow-hidden text-slate-900">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage: "linear-gradient(rgba(14,107,168,1) 1px, transparent 1px), linear-gradient(90deg, rgba(124,58,237,1) 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
-        }}
-      />
-      <div className="pointer-events-none absolute left-1/4 top-0 h-72 w-[28rem] rounded-full bg-[#38BDF8] opacity-[0.08] blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 right-0 h-72 w-[28rem] rounded-full bg-[#A78BFA] opacity-[0.08] blur-[120px]" />
-
-      <div className="am-frame relative z-10 pb-14 pt-10">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl"
-        >
-          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#0E6BA8]/20 bg-[#0E6BA8]/8 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0E6BA8]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#38BDF8]" />
-            Careers
-          </span>
-          <h1 className="text-4xl font-semibold leading-[1.05] tracking-tight text-[#0b1224] sm:text-6xl">
-            Come build the systems
-            <br />
-            <span className="text-[#0E6BA8]">people rely on.</span>
-          </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
-            Engineers, designers, and product people shipping AI platforms from Gurugram — remote welcome.
-          </p>
-        </motion.div>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {[
-            { Icon: Sparkles, title: "Real products", text: "HRMS, analytics, and AI tools that are already in production." },
-            { Icon: Users, title: "Small team", text: "You sit close to the work. No layers between you and the user." },
-            { Icon: Rocket, title: "Room to grow", text: "Own a surface, ship it, and take the next one." },
-          ].map(({ Icon, title, text }) => (
-            <div key={title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_10px_30px_rgba(15,23,42,0.04)]">
-              <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#0E6BA8]/10 text-[#0E6BA8]">
-                <Icon size={18} />
-              </span>
-              <h2 className="text-lg font-semibold text-[#0b1224]">{title}</h2>
-              <p className="mt-1.5 text-sm leading-relaxed text-slate-500">{text}</p>
-            </div>
-          ))}
+    <main id="main" className="career">
+      <section className="cr-hero page-top" aria-labelledby="cr-title">
+        <div className="wrap cr-hero__grid">
+          <div>
+            <Reveal>
+              <Eyebrow>Careers</Eyebrow>
+            </Reveal>
+            <Reveal delay={1}>
+              <h1 id="cr-title" className="t-h1">
+                Come build the systems <span className="t-soft">people rely on.</span>
+              </h1>
+            </Reveal>
+            <Reveal delay={2}>
+              <p className="t-lead cr-hero__lead">
+                Engineers, designers and product people shipping real platforms from Gurugram. Remote welcome.
+              </p>
+            </Reveal>
+            <Reveal delay={3} className="cr-hero__cta">
+              <a href="#roles" className="btn btn--brand">
+                See open roles <Arrow />
+              </a>
+            </Reveal>
+          </div>
+          <Reveal mask delay={2} className="cr-hero__visual" aria-hidden="true">
+            <figure className="cr-collage">
+              <img className="cr-collage__a" src={pub(byId.consultai.desktop)} alt="" loading="eager" decoding="async" />
+              <img className="cr-collage__b" src={pub(byId.ayurmuni.mobile)} alt="" loading="eager" decoding="async" />
+              <figcaption>What you'd work on: Consult AI and AyurMuni, both live.</figcaption>
+            </figure>
+          </Reveal>
         </div>
+        <div className="wrap">
+          <ul className="cr-reasons">
+            {REASONS.map((r, i) => (
+              <Reveal as="li" key={r.title} delay={i} className="cr-reason">
+                <span className="cr-reason__n">{String(i + 1).padStart(2, "0")}</span>
+                <h2>{r.title}</h2>
+                <p>{r.text}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-        {/* Demo Mode Banner */}
-        {/* {usingFallback && (
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-yellow-500/20 backdrop-blur-lg border border-yellow-500/50 rounded-lg p-4 mb-8 text-center"
-          >
-            <p className="text-yellow-400">
-              ⚠️ Demo Mode - Using sample job data. The application will work normally with demo data until API connection is established.
-            </p>
-          </motion.div>
-        )} */}
-
-        {/* Error Banner */}
-        {error && !usingFallback && (
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-red-500/20 backdrop-blur-lg border border-red-500/50 rounded-lg p-4 mb-8 text-center"
-          >
-            <p className="text-red-400">{error}</p>
-            <button 
-              onClick={fetchJobs}
-              className="mt-2 text-sm font-semibold text-[#0E6BA8] underline"
-            >
-              Retry Connection
+      {error && !usingFallback && (
+        <div className="wrap">
+          <div className="form-error" role="alert">
+            <p>{error}</p>
+            <button type="button" className="tlink" onClick={fetchJobs}>
+              Retry connection
             </button>
-          </motion.div>
-        )}
+          </div>
+        </div>
+      )}
 
-        {/* Admin Panel */}
-        {isAdmin && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-          >
-            <form onSubmit={handleSubmit} className="mb-16 space-y-6 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-              <h3 className="flex items-center gap-2 text-2xl font-semibold text-[#0b1224]">
-                Add a role
-                {usingFallback && <span className="text-sm font-normal text-amber-600">(Demo mode)</span>}
-              </h3>
-
-              <div className="grid md:grid-cols-3 gap-4">
-                <input
-                  name="designation"
-                  value={form.designation}
-                  onChange={handleChange}
-                  placeholder="Job Title *"
-                  required
-                  className="p-3 bg-white border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#0E6BA8] focus:outline-none"
-                />
-                <input
-                  name="department"
-                  value={form.department}
-                  onChange={handleChange}
-                  placeholder="Department"
-                  className="p-3 bg-white border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#0E6BA8] focus:outline-none"
-                />
-                <input
-                  name="employment_type"
-                  value={form.employment_type}
-                  onChange={handleChange}
-                  placeholder="Employment Type (Full-time/Part-time)"
-                  className="p-3 bg-white border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#0E6BA8] focus:outline-none"
-                />
-                <input
-                  name="work_mode"
-                  value={form.work_mode}
-                  onChange={handleChange}
-                  placeholder="Work Mode (Remote, Hybrid, Onsite)"
-                  className="p-3 bg-white border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#0E6BA8] focus:outline-none"
-                />
-                <input
-                  name="location"
-                  value={form.location}
-                  onChange={handleChange}
-                  placeholder="Location"
-                  className="p-3 bg-white border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#0E6BA8] focus:outline-none"
-                />
-                <input
-                  name="salary"
-                  value={form.salary}
-                  onChange={handleChange}
-                  placeholder="Salary Range"
-                  className="p-3 bg-white border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#0E6BA8] focus:outline-none"
-                />
-                <input
-                  name="experience_required"
-                  value={form.experience_required}
-                  onChange={handleChange}
-                  placeholder="Experience Required"
-                  className="p-3 bg-white border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#0E6BA8] focus:outline-none"
-                />
-                <input
-                  name="vacancies"
-                  value={form.vacancies}
-                  onChange={handleChange}
-                  type="number"
-                  placeholder="Number of Vacancies"
-                  className="p-3 bg-white border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#0E6BA8] focus:outline-none"
-                />
-                <textarea
-                  name="description"
-                  value={form.description}
-                  onChange={handleChange}
-                  placeholder="Job Description"
-                  rows="1"
-                  className="p-3 bg-white border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#0E6BA8] focus:outline-none"
-                />
+      {isAdmin && (
+        <section className="section cr-admin" aria-labelledby="cr-admin-title">
+          <div className="wrap">
+            <form onSubmit={handleSubmit} className="cr-admin__form">
+              <h2 id="cr-admin-title" className="t-h3">
+                Add a role {usingFallback && <span className="cr-admin__demo">(Demo mode)</span>}
+              </h2>
+              <div className="cr-admin__grid">
+                {ADMIN_FIELDS.map((f) => (
+                  <label className="field" key={f.name}>
+                    <span className="field__label">
+                      {f.label}
+                      {f.required ? " *" : ""}
+                    </span>
+                    <input
+                      className="input"
+                      type={f.type || "text"}
+                      name={f.name}
+                      value={form[f.name]}
+                      onChange={handleChange}
+                      placeholder={f.placeholder}
+                      required={f.required}
+                      min={f.min}
+                    />
+                  </label>
+                ))}
               </div>
-
-              <button 
-                type="submit"
-                className="rounded-full bg-[#0E6BA8] px-8 py-3 font-semibold text-white transition hover:bg-[#0b1224]"
-              >
-                + Add Job Posting
+              <label className="field">
+                <span className="field__label">Job description</span>
+                <textarea className="input" name="description" value={form.description} onChange={handleChange} rows={4} />
+              </label>
+              <button type="submit" className="btn btn--brand">
+                + Add job posting
               </button>
             </form>
-          </motion.div>
-        )}
+          </div>
+        </section>
+      )}
 
-        <div className="mt-12">
-          <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <section id="roles" className="section cr-roles tone-paper2" aria-labelledby="cr-roles-title">
+        <div className="wrap">
+          <header className="cr-roles__head">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#0E6BA8]">Open roles</p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#0b1224] sm:text-4xl">
+              <Eyebrow index="01">Open roles</Eyebrow>
+              <h2 id="cr-roles-title" className="t-h2" aria-live="polite">
                 {loading ? "Looking for open roles" : `${activeJobs.length} role${activeJobs.length === 1 ? "" : "s"} open`}
               </h2>
             </div>
             {!loading && departments.length > 1 && (
-              <div className="flex flex-wrap gap-2">
+              <div className="cr-filter" role="group" aria-label="Filter by department">
                 {departments.map((name) => (
-                  <button
-                    key={name}
-                    type="button"
-                    onClick={() => setDepartment(name)}
-                    className={`rounded-full px-4 py-1.5 text-sm transition ${department === name ? "bg-[#0c1730] text-white" : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300"}`}
-                  >
+                  <button key={name} type="button" onClick={() => setDepartment(name)} aria-pressed={department === name} className="cr-filter__btn">
                     {name}
                   </button>
                 ))}
               </div>
             )}
-          </div>
+          </header>
 
-        {loading ? (
-          <div className="grid gap-4">
-            {[0, 1, 2].map((n) => (
-              <div key={n} className="h-40 animate-pulse rounded-3xl border border-slate-200 bg-white" />
-            ))}
-          </div>
-        ) : activeJobs.length === 0 ? (
-          <motion.div 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-center py-20"
-          >
-            <p className="text-lg text-slate-600">No open roles right now.</p>
-            <p className="mt-2 text-slate-500">Send a note anyway — we read every one.</p>
-          </motion.div>
-        ) : visibleJobs.length === 0 ? (
-          <p className="py-16 text-center text-slate-500">Nothing in {department} at the moment.</p>
-        ) : (
-          <div className="grid gap-4">
-            {visibleJobs.map((job, index) => (
-              <motion.article
-                key={job.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: index * 0.05 }}
-                viewport={{ once: true }}
-                className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_12px_32px_rgba(15,23,42,0.04)] sm:p-7"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-4">
-                  <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0E6BA8]">
-                      {job.department || "General"}
-                    </p>
-                    <h3 className="mt-1 text-2xl font-semibold tracking-tight text-[#0b1224]">{job.designation}</h3>
+          {loading ? (
+            <div className="cr-list" aria-hidden="true">
+              {[0, 1, 2].map((n) => (
+                <div key={n} className="cr-skel" />
+              ))}
+            </div>
+          ) : activeJobs.length === 0 ? (
+            <div className="cr-empty">
+              <p className="t-lead">No open roles right now.</p>
+              <p>
+                Send a note anyway, we read every one: <TextLink href={`mailto:${SITE.email}`}>{SITE.email}</TextLink>
+              </p>
+            </div>
+          ) : visibleJobs.length === 0 ? (
+            <p className="cr-empty">Nothing in {department} at the moment.</p>
+          ) : (
+            <ul className="cr-list">
+              {visibleJobs.map((job) => (
+                <li key={job.id} className="cr-job row-fx">
+                  <div className="cr-job__main">
+                    <p className="cr-job__dept">{job.department || "General"}</p>
+                    <h3 className="cr-job__title">{job.designation}</h3>
+                    <ul className="cr-job__meta">
+                      {job.location && (
+                        <li>
+                          <MapPin size={14} aria-hidden="true" /> {job.location}
+                        </li>
+                      )}
+                      {job.employment_type && (
+                        <li>
+                          <Briefcase size={14} aria-hidden="true" /> {job.employment_type}
+                        </li>
+                      )}
+                      {job.experience_required && (
+                        <li>
+                          <Clock size={14} aria-hidden="true" /> {job.experience_required}
+                        </li>
+                      )}
+                      {job.work_mode && job.work_mode.length > 0 && (
+                        <li>
+                          <Laptop size={14} aria-hidden="true" /> {Array.isArray(job.work_mode) ? job.work_mode.join(", ") : job.work_mode}
+                        </li>
+                      )}
+                    </ul>
+                    {job.description && <p className="cr-job__desc">{job.description}</p>}
                   </div>
-                  <div className="text-right">
-                    <p className="text-sm font-semibold text-[#0b1224]">{job.salary || "Salary on request"}</p>
-                    {job.vacancies ? (
-                      <p className="mt-1 text-xs text-slate-500">{`${job.vacancies} opening${job.vacancies > 1 ? "s" : ""}`}</p>
-                    ) : null}
+                  <div className="cr-job__side">
+                    <p className="cr-job__salary">{job.salary || "Salary on request"}</p>
+                    {job.vacancies ? <p className="cr-job__open">{`${job.vacancies} opening${job.vacancies > 1 ? "s" : ""}`}</p> : null}
+                    <button type="button" className="btn btn--brand btn--sm" onClick={() => setSelectedJob(job)} aria-label={`Apply for ${job.designation}`}>
+                      Apply <Arrow />
+                    </button>
                   </div>
-                </div>
-
-                <div className="mt-4 flex flex-wrap gap-2 text-sm text-slate-600">
-                  {job.location && <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 px-3 py-1"><MapPin size={13} /> {job.location}</span>}
-                  {job.employment_type && <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 px-3 py-1"><Briefcase size={13} /> {job.employment_type}</span>}
-                  {job.experience_required && <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 px-3 py-1"><Clock size={13} /> {job.experience_required}</span>}
-                  {job.work_mode && job.work_mode.length > 0 && (
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 px-3 py-1">
-                      <Wallet size={13} /> {Array.isArray(job.work_mode) ? job.work_mode.join(", ") : job.work_mode}
-                    </span>
-                  )}
-                </div>
-
-                <p className="mt-4 max-w-3xl text-sm leading-relaxed text-slate-600">{job.description}</p>
-
-                <button
-                  type="button"
-                  onClick={() => setSelectedJob(job)}
-                  className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#0c1730] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0E6BA8]"
-                >
-                  Apply
-                  <ArrowRight size={15} />
-                </button>
-              </motion.article>
-            ))}
-          </div>
-        )}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
+      </section>
 
-        {/* Application Modal */}
-        <AnimatePresence>
-        {selectedJob && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0c1730]/60 p-6 backdrop-blur-sm">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 12 }}
-              className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-slate-200 bg-white p-7 shadow-2xl"
-            >
-              <div className="mb-6 flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0E6BA8]">Application</p>
-                  <h2 className="mt-1 text-2xl font-semibold text-[#0b1224]">{selectedJob.designation}</h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setSelectedJob(null)}
-                  aria-label="Close"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 text-slate-500 hover:text-slate-900"
-                >
-                  <X size={16} />
-                </button>
-              </div>
-
-              {/* {usingFallback && (
-                <div className="bg-yellow-500/20 backdrop-blur-sm border border-yellow-500/50 rounded-lg p-4 mb-6">
-                  <p className="text-yellow-400 text-sm">
-                    ℹ️ Demo Mode: Your application will be simulated. In production, this will be sent to our recruitment team.
-                  </p>
-                </div>
-              )} */}
-
-              <form onSubmit={handleApplicationSubmit} className="space-y-5">
-                <div>
-                  <label className="block text-sm font-medium text-slate-600 mb-2">Full Name *</label>
-                  <input
-                    type="text"
-                    name="full_name"
-                    value={applicationForm.full_name}
-                    onChange={handleApplicationChange}
-                    required
-                    className={fieldClass}
-                  />
-                </div>
-                
-                <div>
-                  <label className="block text-sm font-medium text-slate-600 mb-2">Email Address *</label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={applicationForm.email}
-                    onChange={handleApplicationChange}
-                    required
-                    className={fieldClass}
-                  />
-                </div>
-                
-                <div>
-                  <label className="block text-sm font-medium text-slate-600 mb-2">Phone Number *</label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={applicationForm.phone}
-                    onChange={handleApplicationChange}
-                    required
-                    className={fieldClass}
-                  />
-                </div>
-                
-                <div>
-                  <label className="block text-sm font-medium text-slate-600 mb-2">Years of Experience</label>
-                  <input
-                    type="text"
-                    name="experience"
-                    value={applicationForm.experience}
-                    onChange={handleApplicationChange}
-                    placeholder="e.g., 3-5 years"
-                    className={fieldClass}
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-slate-600 mb-2">Resume/CV *</label>
-                  <input
-                    type="file"
-                    name="resume"
-                    onChange={handleApplicationChange}
-                    accept=".pdf,.doc,.docx"
-                    required={!usingFallback}
-                    className="w-full cursor-pointer rounded-xl border border-slate-200 bg-white p-3 text-sm text-slate-900 file:mr-4 file:rounded-full file:border-0 file:bg-[#0c1730] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
-                  />
-                  <p className="text-gray-500 text-xs mt-1">Accepted formats: PDF, DOC, DOCX (Max 5MB)</p>
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-slate-600 mb-2">Cover Letter</label>
-                  <textarea
-                    name="cover_letter"
-                    value={applicationForm.cover_letter}
-                    onChange={handleApplicationChange}
-                    placeholder="Tell us why you're interested in this position..."
-                    rows="4"
-                    className={fieldClass}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full rounded-full bg-[#0c1730] py-3 font-semibold text-white transition hover:bg-[#0E6BA8] disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  {submitting ? "Submitting..." : "Submit Application →"}
-                </button>
-              </form>
-            </motion.div>
+      <section className="section cr-note tone-crimson grain" data-tone="dark" aria-labelledby="cr-note-title">
+        <div className="wrap cr-note__grid">
+          <h2 id="cr-note-title" className="t-h2">
+            Don't see your role? <span className="t-soft">Write to us anyway.</span>
+          </h2>
+          <div>
+            <p className="t-lead">Tell us what you'd like to build and send a CV or portfolio. We read every note.</p>
+            <p className="cr-note__cta">
+              <a className="btn" href={`mailto:${SITE.email}?subject=${encodeURIComponent("Careers at AiMantra")}`}>
+                {SITE.email} <Arrow />
+              </a>
+            </p>
           </div>
-        )}
-        </AnimatePresence>
-      </div>
-    </section>
+        </div>
+      </section>
+
+      {selectedJob && (
+        <ApplyDialog
+          job={selectedJob}
+          form={applicationForm}
+          onChange={handleApplicationChange}
+          onSubmit={handleApplicationSubmit}
+          onClose={closeDialog}
+          submitting={submitting}
+          usingFallback={usingFallback}
+        />
+      )}
+    </main>
   );
 };
 

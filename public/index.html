@@ -2,13 +2,36 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%PUBLIC_URL%/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="%PUBLIC_URL%/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="%PUBLIC_URL%/favicon-48.png" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0876BD" />
-    <meta name="description" content="AiMantra — AI-powered software development company building websites, web apps, mobile apps and custom software." />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/favicon.png" />
+    <meta name="theme-color" content="#F6F7F9" />
+    <meta name="description" content="AiMantra is a software studio in Gurugram that designs and builds websites, web applications, mobile apps and custom software, including AyurMuni, Consult AI and enterprise HR, bid and reporting portals." />
+    <meta property="og:title" content="AiMantra | Software shaped around the way your business works" />
+    <meta property="og:description" content="Websites, web apps, mobile apps and custom software from Gurugram. See the products we have in production." />
+    <meta property="og:type" content="website" />
+    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/apple-touch-icon.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <title>AiMantra</title>
+    <!-- Poppins is self-hosted (public/fonts, SIL OFL); the two most used weights are preloaded. -->
+    <link rel="preload" href="%PUBLIC_URL%/fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%PUBLIC_URL%/fonts/poppins-600-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="%PUBLIC_URL%/fonts/poppins.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("am-theme");
+          var theme = saved === "dark" || saved === "light" ? saved : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+          document.documentElement.style.colorScheme = theme;
+          document.documentElement.classList.add("js");
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+    <title>AiMantra | Websites, Apps & Custom Software, Gurugram</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

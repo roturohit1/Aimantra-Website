@@ -23,7 +23,7 @@ export function ThemeProvider({ children }) {
     document.documentElement.setAttribute("data-theme", theme);
     document.documentElement.style.colorScheme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "dark" ? "#071e38" : "#F7F8FB");
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#08101A" : "#F6F7F9");
     const frame = requestAnimationFrame(() => {
       document.documentElement.classList.add("am-theme-ready");
     });

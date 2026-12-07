@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { Link, useLocation } from "../../navigation";
 import ThemeToggle from "../../theme/ThemeToggle";
 import { useTheme } from "../../theme/ThemeContext";
@@ -16,6 +17,8 @@ const NAV = [
 ];
 
 const pub = process.env.PUBLIC_URL || "";
+const DESKTOP_MQ = "(min-width: 1081px)";
+const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 function isActive(pathname, to) {
   if (to === "/") return pathname === "/";
@@ -23,42 +26,66 @@ function isActive(pathname, to) {
 }
 
 /**
- * Navigation uses the horizontal lockup (mark left of wordmark), no tagline,
- * with no crop or recolor and no plate. Fitted to the bar. Over the home hero
- * the bar is fully transparent; past the hero (and on inner pages) it becomes
- * a frosted surface. Tone follows the hero probe in light mode so links stay
- * readable.
+ * Official full-colour horizontal lockup on every surface (light and dark).
+ * Avoids the washed-out pastel "ondark" mark/wordmark that looked muddy on the hero.
+ */
+function Logo() {
+  return (
+    <picture className="nav__logo">
+      <source type="image/webp" srcSet={`${pub}/logo-horizontal.webp`} />
+      <img src={`${pub}/logo-horizontal.png`} alt="AiMantra" width="1037" height="193" decoding="async" />
+    </picture>
+  );
+}
+
+/**
+ * Site header. Fixed, full width. At the top of the page the bar is tall and
+ * clear (transparent over the home hero film); once the page scrolls it
+ * condenses into a frosted glass bar with a hairline, a soft shadow and a thin
+ * reading-progress rule. Desktop links share one sliding pill that rests on
+ * the active page and follows hover/focus. Below 1081px a full-screen sheet
+ * replaces the links (focus-trapped, scroll-locked, closes on Escape, route
+ * change and resize to desktop).
  */
 export function Navbar() {
   const { pathname } = useLocation();
   const { theme } = useTheme();
   const [open, setOpen] = useState(false);
   const [overHero, setOverHero] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef(null);
+  const sheetRef = useRef(null);
   const menuBtn = useRef(null);
   const linksRef = useRef(null);
   const pillRef = useRef(null);
-  const indRef = useRef(null);
+  const progressRef = useRef(null);
 
-  // Animated indicators: a two-tone rule under the active page, and a soft pill
-  // that follows the pointer across the links and returns to the active one.
-  const place = (marker, link) => {
-    if (!marker) return;
+  /* ---------- Sliding pill (rests on the active link, follows hover/focus) ---------- */
+  const place = useCallback((link, instant) => {
+    const pill = pillRef.current;
+    if (!pill) return;
     if (!link) {
-      marker.style.opacity = "0";
+      pill.style.opacity = "0";
       return;
     }
-    marker.style.opacity = "1";
-    marker.style.transform = `translateX(${link.offsetLeft}px)`;
-    marker.style.width = `${link.offsetWidth}px`;
-  };
+    if (instant) pill.style.transition = "none";
+    pill.style.opacity = "1";
+    pill.style.width = `${link.offsetWidth}px`;
+    pill.style.transform = `translateX(${link.offsetLeft}px)`;
+    pill.classList.toggle("is-resting", link.classList.contains("is-active"));
+    if (instant) {
+      // Force a reflow so the next move animates again.
+      void pill.offsetWidth;
+      pill.style.transition = "";
+    }
+  }, []);
   const activeLink = () => linksRef.current?.querySelector("a.is-active") || null;
-  useEffect(() => {
-    const sync = () => {
-      place(indRef.current, activeLink());
-      place(pillRef.current, null);
-    };
-    sync();
-    // Fonts can change link widths after first paint.
+  const rest = useCallback(() => place(activeLink()), [place]);
+
+  useIsoLayoutEffect(() => {
+    const first = !pillRef.current?.style.width;
+    place(activeLink(), first);
+    const sync = () => place(activeLink(), true);
     const t = window.setTimeout(sync, 400);
     document.fonts?.ready?.then(sync);
     window.addEventListener("resize", sync);
@@ -66,25 +93,27 @@ export function Navbar() {
       window.clearTimeout(t);
       window.removeEventListener("resize", sync);
     };
-  }, [pathname]);
-  const onLinkEnter = (e) => place(pillRef.current, e.currentTarget);
-  const onLinksLeave = () => place(pillRef.current, null);
+  }, [pathname, place]);
 
-  useEffect(() => setOpen(false), [pathname]);
-
+  /* ---------- Scroll state: hero probe, condensed bar, reading progress ---------- */
   useEffect(() => {
     let frame = 0;
     const read = () => {
       frame = 0;
-      // Probe the top of the bar: only the home hero film should keep the nav
-      // transparent. Once that section has scrolled away, the frosted bar returns.
-      const probe = 48;
+      const y = window.scrollY || 0;
+      setScrolled(y > 12);
+      // Only the home hero film keeps the bar transparent.
+      const probe = 40;
       let over = false;
       document.querySelectorAll('.hero[data-tone="dark"]').forEach((el) => {
         const r = el.getBoundingClientRect();
         if (r.top <= probe && r.bottom >= probe) over = true;
       });
       setOverHero(over);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+      }
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(read);
@@ -103,130 +132,190 @@ export function Navbar() {
     };
   }, [pathname]);
 
+  /* ---------- Mobile sheet ---------- */
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP_MQ);
+    const onChange = (e) => e.matches && setOpen(false);
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, []);
+
   useEffect(() => {
     if (!open) return undefined;
+    const html = document.documentElement;
+    const body = document.body;
+    const gap = window.innerWidth - html.clientWidth;
+    const prev = { o: body.style.overflow, p: body.style.paddingRight, h: html.style.overflow };
+    body.style.overflow = "hidden";
+    html.style.overflow = "hidden";
+    if (gap > 0) body.style.paddingRight = `${gap}px`;
+    html.classList.add("nav-locked");
+
+    const focusables = () =>
+      [
+        ...(headerRef.current?.querySelectorAll("a[href], button:not([disabled])") || []),
+        ...(sheetRef.current?.querySelectorAll("a[href], button:not([disabled])") || []),
+      ].filter((el) => el.offsetParent !== null);
+
     const onKey = (e) => {
       if (e.key === "Escape") {
         setOpen(false);
         menuBtn.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const list = focusables();
+      if (!list.length) return;
+      const first = list[0];
+      const last = list[list.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
       }
     };
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
+    const t = window.setTimeout(() => sheetRef.current?.querySelector("a")?.focus({ preventScroll: true }), 120);
     return () => {
-      document.body.style.overflow = prev;
+      window.clearTimeout(t);
+      body.style.overflow = prev.o;
+      body.style.paddingRight = prev.p;
+      html.style.overflow = prev.h;
+      html.classList.remove("nav-locked");
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
   const onNav = (to) => (event) => {
     setOpen(false);
-    if (isActive(pathname, to) && to === pathname) {
+    if (to === pathname) {
       event.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
   const onHero = overHero && !open;
-  const tone = theme === "dark" || onHero ? "dark" : "light";
+  // Keep dark tone over the hero film even after the bar frosts on scroll.
+  const tone = open || onHero || theme === "dark" ? "dark" : "light";
+  // Transparent only at the very top of the hero. Once scrolled, frost the bar
+  // so hero copy never shows through the logo (the "shady" overlap).
+  const state = open
+    ? "is-open"
+    : scrolled
+      ? "is-scrolled"
+      : onHero
+        ? "is-over-hero"
+        : "is-top";
 
   return (
     <>
-      <header
-        className={`nav${onHero ? " is-over-hero" : " is-solid"}${open ? " is-open" : ""}`}
-        data-nav-tone={tone}
-      >
+      <header ref={headerRef} className={`nav ${state}`} data-nav-tone={tone}>
+        <div className="nav__surface" aria-hidden="true" />
         <div className="nav__inner wrap">
-          <div className="nav__bar">
-            <Link className="nav__brand" to="/" aria-label="AiMantra home" onClick={onNav("/")}>
-              <span className="nav__brand-pill">
-                <picture>
-                  <source type="image/webp" srcSet={`${pub}/logo-horizontal.webp`} />
-                  <img
-                    src={`${pub}/logo-horizontal.png`}
-                    alt="AiMantra"
-                    className="nav__logo"
-                    width="1037"
-                    height="193"
-                  />
-                </picture>
+          <Link className="nav__brand" to="/" aria-label="AiMantra, home" onClick={onNav("/")}>
+            <Logo />
+          </Link>
+
+          <nav className="nav__links" aria-label="Main" ref={linksRef} onMouseLeave={rest}>
+            <span className="nav__pill" ref={pillRef} aria-hidden="true" />
+            {NAV.map((item) => {
+              const active = isActive(pathname, item.to);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={active ? "is-active" : undefined}
+                  aria-current={active ? "page" : undefined}
+                  onClick={onNav(item.to)}
+                  onMouseEnter={(e) => place(e.currentTarget)}
+                  onFocus={(e) => place(e.currentTarget)}
+                  onBlur={rest}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="nav__end">
+            <ThemeToggle className="nav__theme" />
+            <Link className="nav__cta" to="/contact" onClick={onNav("/contact")}>
+              <span className="nav__cta-label">Get a free proposal</span>
+              <span className="nav__cta-icon" aria-hidden="true">
+                <Arrow size={14} />
               </span>
             </Link>
+            <button
+              ref={menuBtn}
+              type="button"
+              className="nav__menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen((v) => !v)}
+            >
+              <span className="nav__menu-lines" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </span>
+            </button>
+          </div>
+        </div>
+        <span className="nav__progress" aria-hidden="true">
+          <span ref={progressRef} />
+        </span>
+      </header>
 
-            <nav className="nav__links" aria-label="Main navigation" ref={linksRef} onMouseLeave={onLinksLeave}>
-              <span className="nav__pill" ref={pillRef} aria-hidden="true" />
-              <span className="nav__ind" ref={indRef} aria-hidden="true" />
-              {NAV.map((item) => {
-                const active = isActive(pathname, item.to);
-                return (
+      <div
+        id="mobile-menu"
+        ref={sheetRef}
+        className={`sheet${open ? " is-open" : ""}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        aria-hidden={!open}
+        inert={open ? undefined : ""}
+      >
+        <div className="sheet__glow" aria-hidden="true" />
+        <nav className="sheet__links wrap" aria-label="Mobile">
+          <p className="sheet__label">Menu</p>
+          <ul>
+            {NAV.map((item, i) => {
+              const active = isActive(pathname, item.to);
+              return (
+                <li key={item.to} style={{ "--i": i }}>
                   <Link
-                    key={item.to}
                     to={item.to}
                     className={active ? "is-active" : undefined}
                     aria-current={active ? "page" : undefined}
                     onClick={onNav(item.to)}
-                    onMouseEnter={onLinkEnter}
-                    onFocus={onLinkEnter}
-                    onBlur={onLinksLeave}
+                    tabIndex={open ? 0 : -1}
                   >
-                    {item.label}
+                    <span className="sheet__num">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="sheet__text">{item.label}</span>
+                    <ArrowUpRight className="sheet__arrow" size={22} strokeWidth={1.75} aria-hidden="true" />
                   </Link>
-                );
-              })}
-            </nav>
-
-            <div className="nav__end">
-              <ThemeToggle className="nav__theme" />
-              <Link className="nav__cta" to="/contact" onClick={onNav("/contact")}>
-                <span>Get a free proposal</span>
-                <Arrow size={15} />
-              </Link>
-              <button
-                ref={menuBtn}
-                type="button"
-                className="nav__menu"
-                aria-label={open ? "Close menu" : "Open menu"}
-                aria-expanded={open}
-                aria-controls="mobile-menu"
-                onClick={() => setOpen((v) => !v)}
-              >
-                <span />
-                <span />
-              </button>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <div id="mobile-menu" className={`sheet tone-night${open ? " is-open" : ""}`} aria-hidden={!open} inert={open ? undefined : ""}>
-        <nav className="sheet__links wrap" aria-label="Mobile navigation">
-          {NAV.map((item, i) => {
-            const active = isActive(pathname, item.to);
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={active ? "is-active" : undefined}
-                aria-current={active ? "page" : undefined}
-                onClick={onNav(item.to)}
-                style={{ "--i": i }}
-                tabIndex={open ? 0 : -1}
-              >
-                <small>{String(i + 1).padStart(2, "0")}</small>
-                {item.label}
-              </Link>
-            );
-          })}
+                </li>
+              );
+            })}
+          </ul>
         </nav>
-        <div className="sheet__foot wrap">
-          <Link className="btn btn--block" to="/contact" onClick={onNav("/contact")} tabIndex={open ? 0 : -1}>
-            Get a free proposal <Arrow />
+        <div className="sheet__foot wrap" style={{ "--i": NAV.length }}>
+          <Link className="sheet__cta" to="/contact" onClick={onNav("/contact")} tabIndex={open ? 0 : -1}>
+            Get a free proposal <Arrow size={16} />
           </Link>
           <div className="sheet__meta">
-            <a href={`mailto:${SITE.email}`} tabIndex={open ? 0 : -1}>{SITE.email}</a>
+            <a className="sheet__mail" href={`mailto:${SITE.email}`} tabIndex={open ? 0 : -1}>
+              <Mail size={16} strokeWidth={1.8} aria-hidden="true" />
+              <span>{SITE.email}</span>
+            </a>
             <span className="sheet__theme">
-              Theme <ThemeToggle />
+              <span>Theme</span> <ThemeToggle />
             </span>
           </div>
         </div>

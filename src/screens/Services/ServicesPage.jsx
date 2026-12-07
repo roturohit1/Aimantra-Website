@@ -84,7 +84,7 @@ function ChapterVisual({ service }) {
   }
   return (
     <Reveal mask className="zoom">
-      <BrowserFrame url={p.host} video={p.reel} poster={p.poster} src={p.desktop} alt={p.alt} light />
+      <BrowserFrame url={p.host} video={p.reel} poster={p.poster} src={p.desktop} alt={p.alt} light rate={p.reelRate} ratio={p.reelRatio} />
     </Reveal>
   );
 }

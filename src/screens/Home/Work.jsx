@@ -1,17 +1,36 @@
 import { Eyebrow, TextLink } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
-import { BrowserFrame, PhoneFrame } from "../../ui/Media";
+import { BrowserFrame } from "../../ui/Media";
 import { byId } from "../../data/work";
 
 function Spread({ p, index, reverse = false }) {
+  const screens = p.screens;
+  const useScreens = !p.reel && !!screens?.length;
   return (
-    <article className={`spread${reverse ? " spread--rev" : ""}`} aria-labelledby={`spread-${p.id}`}>
+    <article
+      className={`spread${reverse ? " spread--rev" : ""}${useScreens ? " spread--screens" : ""}`}
+      aria-labelledby={`spread-${p.id}`}
+    >
       <Reveal mask className="spread__media zoom">
-        <BrowserFrame url={p.host} video={p.reel} poster={p.poster} alt={`${p.name}, recorded from the live site`} />
-        {p.mobile && (
-          <div className="spread__phone parallax-self" data-parallax="0.05">
-            <PhoneFrame src={p.mobile} alt={p.mobileAlt} />
+        {p.reel ? (
+          <BrowserFrame
+            url={p.host}
+            video={p.reel}
+            poster={p.poster}
+            src={p.desktop}
+            alt={`${p.name}, recorded from the live site`}
+            light
+            rate={p.reelRate}
+            ratio={p.reelRatio}
+          />
+        ) : screens?.length ? (
+          <div className="bd-screens">
+            {screens.map((s) => (
+              <BrowserFrame key={s.src} url={p.host} src={s.src} alt={s.alt} light ratio={s.ratio} />
+            ))}
           </div>
+        ) : (
+          <BrowserFrame url={p.host} src={p.desktop} alt={p.alt} light />
         )}
       </Reveal>
       <div className="spread__body">
@@ -47,11 +66,15 @@ function Spread({ p, index, reverse = false }) {
 
 function Portal({ p, i }) {
   return (
-    <Reveal as="article" delay={i} className="portal zoom" aria-labelledby={`portal-${p.id}`}>
-      <BrowserFrame url={p.host} src={p.desktop} alt={p.alt} light position={p.cropped ? "center" : "top center"} />
-      <div className="portal__body">
+    <article className="portal" aria-labelledby={`portal-${p.id}`}>
+      <Reveal mask delay={i} className="portal__media zoom">
+        <BrowserFrame url={p.host} src={p.desktop} alt={p.alt} light position={p.cropped ? "center" : "top center"} />
+      </Reveal>
+      <Reveal delay={i + 1} className="portal__body">
         <p className="portal__kind">{p.sector}</p>
-        <h3 id={`portal-${p.id}`}>{p.name}</h3>
+        <h3 id={`portal-${p.id}`} className="portal__title">
+          {p.name}
+        </h3>
         <p className="portal__text">{p.summary}</p>
         <div className="portal__links">
           {p.caseStudy && <TextLink to={p.caseStudy}>Case study</TextLink>}
@@ -59,8 +82,8 @@ function Portal({ p, i }) {
             Portal
           </TextLink>
         </div>
-      </div>
-    </Reveal>
+      </Reveal>
+    </article>
   );
 }
 
@@ -89,14 +112,32 @@ export default function Work() {
         <Spread p={byId.consultai} index={2} reverse />
 
         <div className="portals">
-          <Reveal className="portals__head">
-            <p className="spread__meta">
-              <span>03–05</span>Enterprise portals
-            </p>
-            <h3 className="t-h3">Some of our most important work sits behind a sign-in.</h3>
-          </Reveal>
+          <header className="portals__head">
+            <Reveal className="portals__meta">
+              <p className="spread__meta">
+                <span>03–05</span>Enterprise portals
+              </p>
+            </Reveal>
+            <Reveal delay={1} className="portals__title">
+              <h3 className="t-h3">Some of our most important work sits behind a sign-in.</h3>
+            </Reveal>
+            <Reveal delay={2} className="portals__aside">
+              <p>Only the sign-in screens are shown here — the working product holds client data.</p>
+            </Reveal>
+          </header>
           <div className="portals__grid">
-            {[byId.hrms, byId.bd, byId.dpr].map((p, i) => (
+            {[
+              {
+                ...byId.bd,
+                name: byId.bd.short,
+                desktop: "/work/bd-desktop.webp",
+                alt: "Business Development Portal sign-in",
+                summary:
+                  "A tender-management workspace where the team searches portals, tracks pipeline stages, and manages bids in one place.",
+              },
+              byId.hrms,
+              byId.dpr,
+            ].map((p, i) => (
               <Portal key={p.id} p={p} i={i} />
             ))}
           </div>

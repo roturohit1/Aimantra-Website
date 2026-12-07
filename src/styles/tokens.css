@@ -114,8 +114,9 @@
   --grad-stage: linear-gradient(180deg, var(--navy-850), var(--navy-900));
   --grad-crimson: linear-gradient(115deg, var(--crimson-500) 0%, var(--crimson-600) 55%, var(--crimson-700) 100%);
 
-  /* ---- Type: Poppins everywhere ---- */
+  /* ---- Type: Poppins UI + Instrument Serif for editorial statements ---- */
   --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* code only */
 
   --fs-hero: clamp(2.25rem, 1.35rem + 3.1vw, 3.75rem);
@@ -150,7 +151,7 @@
   --space-8: 64px;
   --space-9: 96px;
   --space-10: 128px;
-  --section-y: clamp(80px, 5rem + 4vw, 152px);
+  --section-y: clamp(52px, 3.25rem + 2.6vw, 98px);
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius: 20px;

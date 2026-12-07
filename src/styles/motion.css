@@ -102,9 +102,13 @@ html.js .eyebrow.is-in::before {
   transition: transform 1.2s var(--ease-emph), filter var(--dur-3) var(--ease-out);
 }
 .zoom:hover img,
-.zoom:hover video,
 .zoom:focus-within img {
   transform: scale(1.045);
+}
+/* Keep product reels unscaled so the full UI stays visible. */
+.zoom:hover video,
+.zoom:focus-within video {
+  transform: none;
 }
 
 /* ---- 4. Interactive cards and rows ----------------------------------- */

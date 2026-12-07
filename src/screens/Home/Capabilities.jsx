@@ -1,36 +1,47 @@
 import { Eyebrow } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
-import { CAPABILITIES } from "../../data/company";
+import { DIFFERENCE } from "../../data/company";
 
 export default function Capabilities({ index = "07", tone = "" }) {
   return (
-    <section id="tech-stack" className={`section caps ${tone}`.trim()} aria-labelledby="caps-title">
+    <section id="difference" className={`section caps ${tone}`.trim()} aria-labelledby="caps-title">
       <div className="wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index={index}>Technology</Eyebrow>
+            <Eyebrow index={index}>Difference</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="caps-title" className="t-h2">
-              A modern stack, chosen for the problem.
+              What the market gives. What we give.
             </h2>
           </Reveal>
+          <Reveal delay={2} className="shead__aside">
+            <p>Same problem space. A different standard for how software should earn its place.</p>
+          </Reveal>
         </header>
-        <ul className="caps__list">
-          {CAPABILITIES.map((c, i) => (
-            <Reveal as="li" key={c.name} delay={i % 3} className="caps__row row-fx">
-              <h3 className="caps__name">{c.name}</h3>
-              <p className="caps__detail">{c.detail}</p>
-              <ul className="caps__stack" aria-label={`${c.name} technologies`}>
-                {c.stack.map((t) => (
-                  <li key={t} className="chip">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          ))}
-        </ul>
+
+        <div className="caps__compare" role="table" aria-label="Market default versus AiMantra">
+          <div className="caps__cols" role="row" aria-hidden="true">
+            <span className="caps__col-label caps__col-label--topic" />
+            <span className="caps__col-label">What the market gives</span>
+            <span className="caps__col-label caps__col-label--ours">What we give</span>
+          </div>
+          <ul className="caps__list">
+            {DIFFERENCE.map((row, i) => (
+              <Reveal as="li" key={row.id} delay={i % 3} className="caps__row row-fx" role="row">
+                <p className="caps__topic" role="rowheader">
+                  {row.topic}
+                </p>
+                <p className="caps__market" role="cell">
+                  {row.market}
+                </p>
+                <p className="caps__ours" role="cell">
+                  {row.ours}
+                </p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -41,13 +41,14 @@ export default function Process({ index = "05", title = "From first conversation
 
   return (
     <section id="process" className="section proc" aria-labelledby="process-title">
+      <div className="proc__atmosphere" aria-hidden="true" />
       <div className="wrap">
-        <header className="shead">
+        <header className="shead proc__head">
           <Reveal className="shead__label">
             <Eyebrow index={index}>Process</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
-            <h2 id="process-title" className="t-h2">
+            <h2 id="process-title" className="t-h2 proc__headline">
               {title}
             </h2>
           </Reveal>
@@ -62,16 +63,19 @@ export default function Process({ index = "05", title = "From first conversation
           </span>
           {PROCESS.map((s) => (
             <li key={s.id} className="proc__step">
-              <span className="proc__node" aria-hidden="true" />
-              <p className="proc__num">{s.num}</p>
-              <h3 className="proc__title">{s.title}</h3>
-              <p className="proc__verb">{s.verb}</p>
-              <p className="proc__text">{s.text}</p>
-              <ul className="proc__out" aria-label={`${s.title} outputs`}>
-                {s.outputs.map((o) => (
-                  <li key={o}>{o}</li>
-                ))}
-              </ul>
+              <span className="proc__node" aria-hidden="true">
+                <span className="proc__num">{s.num}</span>
+              </span>
+              <div className="proc__body">
+                <h3 className="proc__title">{s.title}</h3>
+                <p className="proc__verb">{s.verb}</p>
+                <p className="proc__text">{s.text}</p>
+                <ul className="proc__out" aria-label={`${s.title} outputs`}>
+                  {s.outputs.map((o) => (
+                    <li key={o}>{o}</li>
+                  ))}
+                </ul>
+              </div>
             </li>
           ))}
         </ol>

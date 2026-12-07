@@ -12,10 +12,11 @@ function saveData() {
  * plays only while visible, and falls back to its poster for reduced motion
  * or data-saver visitors.
  */
-export function AutoVideo({ src, poster, alt, className = "", eager = false }) {
+export function AutoVideo({ src, poster, alt, className = "", eager = false, rate = 1 }) {
   const ref = useRef(null);
   const [armed, setArmed] = useState(eager);
   const [still, setStill] = useState(false);
+  const speed = typeof rate === "number" && rate > 0 ? rate : 1;
 
   useEffect(() => {
     if (prefersReducedMotion() || saveData()) {
@@ -28,6 +29,7 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false }) {
       ([entry]) => {
         if (entry.isIntersecting) {
           setArmed(true);
+          el.playbackRate = speed;
           const p = el.play?.();
           if (p && p.catch) p.catch(() => {});
         } else if (!el.paused) {
@@ -38,7 +40,12 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false }) {
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [speed]);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (el) el.playbackRate = speed;
+  }, [speed, armed]);
 
   if (still) {
     return <img src={pub(poster)} alt={alt} className={className} loading={eager ? "eager" : "lazy"} decoding="async" />;
@@ -62,7 +69,7 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false }) {
 }
 
 /** Browser chrome around a real product screen (image or footage). */
-export function BrowserFrame({ url, src, alt, video, poster, light = false, eager = false, className = "", position, ratio }) {
+export function BrowserFrame({ url, src, alt, video, poster, light = false, eager = false, className = "", position, ratio, rate }) {
   return (
     <figure className={`frame ${light ? "frame--light" : ""} ${className}`.trim()} style={{ margin: 0 }}>
       <div className="frame__bar" aria-hidden="true">
@@ -74,9 +81,13 @@ export function BrowserFrame({ url, src, alt, video, poster, light = false, eage
         {url && <span className="frame__url">{url}</span>}
         <span style={{ width: 39 }} />
       </div>
-      <div className="frame__media" style={ratio ? { aspectRatio: ratio } : undefined}>
+      <div
+        className="frame__media"
+        data-fit={ratio ? "contain" : undefined}
+        style={ratio ? { ["--frame-ar"]: ratio } : undefined}
+      >
         {video ? (
-          <AutoVideo src={video} poster={poster || src} alt={alt} eager={eager} />
+          <AutoVideo src={video} poster={poster || src} alt={alt} eager={eager} rate={rate} />
         ) : (
           <img
             src={pub(src)}

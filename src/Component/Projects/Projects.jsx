@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import { ButtonLink, Eyebrow, Arrow, usePageMeta } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import { scrollToElement } from "../../ui/observe";
-import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
+import { BrowserFrame, pub } from "../../ui/Media";
 import { CONCEPTS, PROJECTS, byId } from "../../data/work";
 import "../../screens/Home/home.css";
 import "./projects.css";
@@ -16,33 +16,35 @@ const ALIASES = { "consult-ai": "consultai", "ayur-muni": "ayurmuni", "business-
 function Hero() {
   return (
     <section className="pj-hero page-top" aria-labelledby="pj-title">
+      <div className="pj-hero__atmosphere" aria-hidden="true" />
       <div className="wrap pj-hero__grid">
         <div className="pj-hero__text">
           <Reveal>
             <Eyebrow>Selected work</Eyebrow>
           </Reveal>
           <Reveal delay={1}>
-            <h1 id="pj-title" className="t-h1">
+            <h1 id="pj-title" className="t-h1 pj-hero__title">
               Products in production, <span className="t-soft">not concepts on a slide.</span>
             </h1>
           </Reveal>
           <Reveal delay={2}>
-            <p className="t-lead pj-hero__lead">
-              Every product below was designed and built by AiMantra and is live today. The screens and recordings on
-              this page were captured from the live sites.
+            <p className="pj-hero__lead">
+              Every product below was designed and built by AiMantra and is live today. Screens and recordings were
+              captured from the live sites — not mock-ups.
             </p>
           </Reveal>
         </div>
         <Reveal delay={2} className="pj-hero__index">
           <p className="pj-hero__count">
-            <span>{String(PROJECTS.length).padStart(2, "0")}</span> live products
+            <span>{String(PROJECTS.length).padStart(2, "0")}</span>
+            <em>live products</em>
           </p>
           <ol className="pj-idx">
             {PROJECTS.map((p, i) => (
               <li key={p.id}>
                 <a href={`#${p.id}`} className="pj-idx__row row-fx">
                   <span className="pj-idx__n">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="pj-idx__name">{p.name}</span>
+                  <span className="pj-idx__name">{p.short || p.name}</span>
                   <span className="pj-idx__sector">{p.sector}</span>
                   <Arrow size={14} />
                 </a>
@@ -152,9 +154,6 @@ function AyurMuni({ livePreview }) {
               <BrowserFrame url={p.host} video={p.reel} poster={p.poster} src={p.desktop} alt={p.alt} />
             )}
           </Reveal>
-          <Reveal mask delay={2} className="pj-stage__phone parallax-self" data-parallax="0.05">
-            <PhoneFrame src={p.mobile} alt={p.mobileAlt} />
-          </Reveal>
         </div>
         {livePreview && (
           <div className="pj-live__toggle">
@@ -196,11 +195,6 @@ function ConsultAI() {
         <div className="pj-split">
           <Reveal mask className="pj-split__media zoom">
             <BrowserFrame url={p.host} video={p.reel} poster={p.poster} src={p.desktop} alt={p.alt} light />
-            {p.mobile && (
-              <div className="pj-split__phone parallax-self" data-parallax="0.05">
-                <PhoneFrame src={p.mobile} alt={p.mobileAlt} />
-              </div>
-            )}
           </Reveal>
           <div className="pj-split__side">
             <Reveal>
@@ -259,25 +253,84 @@ function Portal({ project, n, tone, flip }) {
             <Links project={p} />
           </Reveal>
         </div>
-        <div className={`pj-portal__media${p.cropped ? " is-cropped" : ""}`}>
-          <Reveal mask className="zoom">
-            {p.cropped ? (
-              <figure className="pj-crop">
-                <img src={pub(p.desktop)} alt={p.alt} width="750" height="670" loading="lazy" decoding="async" />
-              </figure>
-            ) : (
-              <BrowserFrame url={p.host} src={p.desktop} alt={p.alt} light />
-            )}
-          </Reveal>
-          {p.mobile && (
-            <Reveal mask delay={2} className="pj-portal__phone parallax-self" data-parallax="0.05">
-              <PhoneFrame src={p.mobile} alt={p.mobileAlt} />
-            </Reveal>
+        <div className={`pj-portal__media${p.cropped ? " is-cropped" : ""}${p.screens ? " has-screens" : ""}`}>
+          {p.screens?.length ? (
+            <div className="pj-portal__screens">
+              {p.screens.map((s, i) => (
+                <Reveal key={s.src} mask delay={i} className="zoom">
+                  <BrowserFrame url={p.host} src={s.src} alt={s.alt} light ratio={s.ratio} />
+                </Reveal>
+              ))}
+            </div>
+          ) : (
+            <>
+              <Reveal mask className="zoom">
+                {p.cropped ? (
+                  <figure className="pj-crop">
+                    <img src={pub(p.desktop)} alt={p.alt} width="750" height="670" loading="lazy" decoding="async" />
+                  </figure>
+                ) : (
+                  <BrowserFrame url={p.host} src={p.desktop} alt={p.alt} light />
+                )}
+              </Reveal>
+            </>
           )}
-          <p className="pj-portal__caption">
-            Sign-in screen. The working screens sit behind a login and hold client data, so we don't show them here.
-          </p>
+          {p.screens?.length ? (
+            p.caption && <p className="pj-portal__caption">{p.caption}</p>
+          ) : (
+            <p className="pj-portal__caption">
+              Sign-in screen. The working screens sit behind a login and hold client data, so we don't show them here.
+            </p>
+          )}
         </div>
+      </div>
+    </section>
+  );
+}
+
+
+function LiveScreens({ project, n, tone = "" }) {
+  const p = project;
+  /* When a reel exists it already shows the product — skip duplicate static screens. */
+  const stills = p.reel ? null : p.screens;
+  return (
+    <section id={p.id} className={`section pj-ch pj-ch--screens ${tone}`.trim()} aria-labelledby={`${p.id}-title`}>
+      <div className="wrap">
+        <ChapterHead project={p} n={n} />
+        {p.reel && (
+          <Reveal mask className="pj-screens__reel zoom">
+            <BrowserFrame
+              url={p.host}
+              video={p.reel}
+              poster={p.poster}
+              src={p.desktop}
+              alt={p.alt}
+              light
+              rate={p.reelRate}
+            />
+          </Reveal>
+        )}
+        {stills?.length ? (
+          <div className="pj-screens">
+            {stills.map((s, i) => (
+              <Reveal key={s.src} mask delay={i} className="zoom">
+                <BrowserFrame url={p.host} src={s.src} alt={s.alt} light ratio={s.ratio || "16 / 10"} />
+              </Reveal>
+            ))}
+          </div>
+        ) : null}
+        <div className="pj-ch__body pj-ch__body--two">
+          <Reveal>
+            <Facts project={p} />
+          </Reveal>
+          <Reveal delay={1}>
+            <Built project={p} />
+          </Reveal>
+        </div>
+        <Reveal>
+          <Links project={p} />
+        </Reveal>
+        {p.caption && <p className="pj-screens__caption">{p.caption}</p>}
       </div>
     </section>
   );
@@ -347,7 +400,7 @@ const Projects = ({ livePreview = false }) => {
       <AyurMuni livePreview={livePreview} />
       <ConsultAI />
       <Portal project={byId.hrms} n={3} tone="tone-paper2" />
-      <Portal project={byId.bd} n={4} tone="" flip />
+      <LiveScreens project={byId.bd} n={4} />
       <Portal project={byId.dpr} n={5} tone="tone-blue grain" />
       <Concepts />
     </main>

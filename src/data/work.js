@@ -1,7 +1,7 @@
 /**
- * AiMantra's real work. Every screen and reel under /public/work was captured
- * from the live product on 3 Dec 2026. Nothing here is invented: no client
- * logos, metrics or testimonials. Update this file when a project changes.
+ * AiMantra's real work. Screens and reels under /public/work are from the live
+ * products. Nothing here is invented: no client logos, metrics or testimonials.
+ * Update this file when a project changes.
  */
 
 const w = (name) => `/work/${name}`;
@@ -63,6 +63,7 @@ export const PROJECTS = [
   {
     id: "hrms",
     name: "CIPL HRMS",
+    short: "CIPL HRMS",
     sector: "HR & workforce",
     type: "Enterprise portal · Custom software",
     year: "Live",
@@ -86,19 +87,45 @@ export const PROJECTS = [
     type: "Enterprise portal · Custom software",
     year: "Live",
     summary:
-      "Tracks new RFPs and notices across sectors, states and clients, and follows each bid from Discover to Evaluate, Prepare and Submit.",
-    built: ["Tender register", "Discover → Evaluate → Prepare → Submit pipeline", "EMD tracking", "Certifications register"],
+      "A tender-management workspace. Search Tender gathers central, state and other portal links such as eProcure, Defence and IREPS, and keeps last-opened tracking. ",
+    built: [
+      "Last-opened tender tracking",
+      "Pipeline from New Tenders to Financial",
+      "Conversion stats and trend chart",
+      "Sector and tender-type distribution",
+      "EMD tracker",
+    ],
     services: ["Custom software", "Web application"],
     url: "https://businessdevelopment.aimantra.co/",
     host: "businessdevelopment.aimantra.co",
-    desktop: w("bd-desktop.webp"),
+    desktop: w("bd-tender-dashboard.png"),
     mobile: w("bd-mobile.webp"),
-    alt: "Business Development Portal sign-in: every bid, from tender notice to final submission",
+    reel: w("reel-bd.mp4"),
+    poster: w("reel-bd.webp"),
+    /* Screen recording moves quickly; play slower so the UI is readable. */
+    reelRate: 0.65,
+    screens: [
+      {
+        src: w("bd-tender-dashboard.png"),
+        alt: "Tender Dashboard: pipeline from New Tenders through Finalized, Bid Prep, Submitted, Tech Open and Financial, with conversion stats, sector and tender-type distribution, a trend chart and an EMD tracker",
+        ratio: "1355 / 586",
+        label: "Tender Dashboard",
+      },
+      {
+        src: w("bd-search-tender.png"),
+        alt: "Search Tender page: central, state and other tender portal links including eProcure, Defence and IREPS, with last-opened tracking",
+        ratio: "1358 / 512",
+        label: "Search Tender",
+      },
+    ],
+    alt: "Business Development Portal Tender Dashboard, recorded from the live site",
     mobileAlt: "Business Development Portal sign-in on a phone",
+    caption: "Recorded from the live Business Development Portal Tender Dashboard.",
   },
   {
     id: "dpr",
     name: "DPR Portal",
+    short: "DPR Portal",
     sector: "Project reporting",
     type: "Enterprise portal · Custom software",
     year: "Live",

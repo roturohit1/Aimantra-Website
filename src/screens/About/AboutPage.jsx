@@ -16,20 +16,21 @@ const DESCRIPTION =
 function Hero() {
   return (
     <section className="ab-hero page-top" aria-labelledby="ab-title">
+      <div className="ab-hero__atmosphere" aria-hidden="true" />
       <div className="wrap">
         <div className="ab-hero__head">
           <Reveal className="ab-hero__kicker">
             <Eyebrow>About AiMantra</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="ab-hero__title">
-            <h1 id="ab-title" className="t-h1">
+            <h1 id="ab-title" className="t-h1 ab-hero__h">
               We start with the work <span className="t-soft">already in motion.</span>
             </h1>
           </Reveal>
           <Reveal delay={2} className="ab-hero__lead">
-            <p className="t-lead">
+            <p className="ab-hero__copy">
               AiMantra is a software development company in Gurugram. We build websites, web applications, mobile apps
-              and custom software, but what we really deliver is clarity: the moment a team stops chasing information
+              and custom software — but what we really deliver is clarity: the moment a team stops chasing information
               and starts working with it.
             </p>
           </Reveal>

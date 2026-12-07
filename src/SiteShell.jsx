@@ -6,7 +6,6 @@ import { startMotion } from "./ui/motion";
 import { Routes, Route, useLocation as useRRLocation } from "react-router-dom";
 import { Navbar } from "./Component/NavBar/Navbar";
 import Footer from "./Component/Footer/footer";
-import StickyCTA from "./Component/StickyCTA/StickyCTA";
 import { ThemeProvider } from "./theme/ThemeContext";
 
 const Landing      = lazy(() => import("./Component/Landing/Landing"));
@@ -93,7 +92,6 @@ function Shell() {
           </div>
         </Suspense>
         {!hideLayout && <Footer />}
-        <StickyCTA />
       </div>
     </>
   );

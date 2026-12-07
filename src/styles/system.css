@@ -117,7 +117,7 @@ video {
   padding-block: calc(var(--section-y) * 0.62);
 }
 .page-top {
-  padding-top: calc(var(--nav-h) + clamp(48px, 7vw, 112px));
+  padding-top: calc(var(--nav-h) + clamp(31px, 4.55vw, 73px));
 }
 .grid-12 {
   display: grid;
@@ -334,9 +334,9 @@ html:not([data-theme="dark"]) :is(.tone-night:not(.hero), .tone-blue) .eyebrow::
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: clamp(16px, 2vw, 32px);
-  row-gap: 22px;
+  row-gap: 14px;
   align-items: end;
-  margin-bottom: clamp(40px, 5vw, 72px);
+  margin-bottom: clamp(26px, 3.25vw, 46px);
 }
 .shead__label {
   grid-column: 1 / -1;
@@ -636,7 +636,7 @@ html[data-theme="dark"] .tlink:hover {
 }
 .frame__media {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: var(--frame-ar, 16 / 10);
   background: var(--navy-700);
   overflow: hidden;
 }
@@ -646,6 +646,13 @@ html[data-theme="dark"] .tlink:hover {
   height: 100%;
   object-fit: cover;
   object-position: top center;
+}
+/* Custom-ratio reels (e.g. ultrawide BD capture): never crop the UI. */
+.frame__media[data-fit="contain"] img,
+.frame__media[data-fit="contain"] video {
+  object-fit: contain;
+  object-position: center top;
+  background: var(--white);
 }
 .frame--light .frame__bar {
   background: var(--mist);
@@ -657,6 +664,9 @@ html[data-theme="dark"] .tlink:hover {
 .frame--light .frame__url {
   background: rgb(var(--deep-rgb) / 0.06);
   color: rgb(var(--deep-rgb) / 0.5);
+}
+.frame--light .frame__media {
+  background: var(--white);
 }
 .frame--light::after {
   box-shadow: inset 0 0 0 1px rgb(var(--deep-rgb) / 0.08);

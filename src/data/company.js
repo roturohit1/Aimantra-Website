@@ -176,12 +176,38 @@ export const STRENGTHS = [
   },
 ];
 
-export const CAPABILITIES = [
-  { name: "Interfaces", detail: "Considered interface systems that stay clear as the product grows.", stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Figma"] },
-  { name: "Applications", detail: "Services and data models designed before the screens harden.", stack: ["Node.js", "Python", "Django", "PostgreSQL", "MongoDB"] },
-  { name: "Mobile", detail: "One codebase when it serves the product, native when the platform demands it.", stack: ["Flutter", "React Native", "Android", "Swift"] },
-  { name: "Applied AI", detail: "Used where it removes a real task, such as reading criteria out of a tender.", stack: ["LangChain", "PyTorch", "TensorFlow", "Hugging Face", "OpenCV"] },
-  { name: "Cloud & delivery", detail: "Environments and releases arranged so a launch is repeatable, not a one-night event.", stack: ["Docker", "Git", "Cloud hosting", "Firebase"] },
+/** Market default vs what AiMantra delivers — used on home and services. */
+export const DIFFERENCE = [
+  {
+    id: "process",
+    topic: "The brief",
+    market: "Template software that asks your team to change how the work gets done.",
+    ours: "We learn the people, paperwork and decisions first, then build around that reality.",
+  },
+  {
+    id: "demo",
+    topic: "What you see",
+    market: "Polished demos and feature lists that struggle once real users arrive.",
+    ours: "Live products you can sign into — built to be maintained, extended and lived with.",
+  },
+  {
+    id: "tech",
+    topic: "Technology",
+    market: "A fashionable stack sold as innovation, whether or not it fits the job.",
+    ours: "React, AI and cloud only where they remove a real task — never as decoration.",
+  },
+  {
+    id: "outcome",
+    topic: "How we judge it",
+    market: "Success measured in screens shipped and buzzwords on a slide.",
+    ours: "Hours saved, decisions made faster, customers served better.",
+  },
+  {
+    id: "after",
+    topic: "After launch",
+    market: "Handover, then silence — until the next change request invoice.",
+    ours: "Launch is the beginning: onboarding, support and improvements guided by real use.",
+  },
 ];
 
 export const CEO = {

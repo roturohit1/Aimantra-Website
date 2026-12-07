@@ -1,62 +1,59 @@
 import { useEffect, useRef, useState } from "react";
 import { ButtonLink, Eyebrow, TextLink } from "../../ui/kit";
-import { PhoneFrame, BrowserFrame, pub } from "../../ui/Media";
+import { BrowserFrame, pub } from "../../ui/Media";
 import { prefersReducedMotion } from "../../ui/observe";
 import { PROJECTS, byId } from "../../data/work";
 import HeroFilm from "./HeroFilm";
 import { Link } from "../../navigation";
 
-const REEL = { src: "/work/showreel.mp4", poster: "/work/showreel.webp", cut: 7.6 };
-
-/** Segments inside the combined showreel — phone + URL bar follow the same beat. */
-const REEL_BEATS = [
-  { id: "ayurmuni", until: REEL.cut },
-  { id: "consultai", until: Number.POSITIVE_INFINITY },
+/**
+ * Homepage product stage playlist.
+ * AyurMuni uses the clean desktop still (the mp4 recording captured an open sign-in sheet).
+ * Consult AI keeps its live-site reel.
+ */
+const REEL_PLAYLIST = [
+  { id: "ayurmuni", src: null, poster: "/work/ayurmuni-desktop.webp", holdMs: 5200 },
+  { id: "consultai", src: "/work/reel-consultai.mp4", poster: "/work/reel-consultai.webp" },
 ];
 
-function beatAt(time) {
-  return REEL_BEATS.find((b) => time < b.until)?.id || REEL_BEATS[0].id;
-}
-
-/** Showreel recorded from the live AyurMuni and Consult AI sites. The address bar and phone follow the footage. */
-function HeroReel({ onBeat }) {
+/** Showreel from live AyurMuni + Consult AI. Address bar follows the active clip. */
+function HeroReel() {
   const video = useRef(null);
-  const [host, setHost] = useState(byId.ayurmuni.host);
-  const [still, setStill] = useState(false);
-  const beatRef = useRef("ayurmuni");
+  const [clip, setClip] = useState(0);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const active = REEL_PLAYLIST[clip] || REEL_PLAYLIST[0];
+  const host = byId[active.id]?.host || byId.ayurmuni.host;
+  const showStill = reduceMotion || !active.src;
 
   useEffect(() => {
     if (prefersReducedMotion() || navigator.connection?.saveData) {
-      setStill(true);
-      onBeat?.("ayurmuni");
+      setReduceMotion(true);
       return undefined;
+    }
+    if (!active.src) {
+      const timer = window.setTimeout(() => setClip((i) => (i + 1) % REEL_PLAYLIST.length), active.holdMs || 5000);
+      return () => window.clearTimeout(timer);
     }
     const v = video.current;
     if (!v) return undefined;
-    const sync = (time) => {
-      const id = beatAt(time);
-      setHost(byId[id].host);
-      if (beatRef.current !== id) {
-        beatRef.current = id;
-        onBeat?.(id);
-      }
-    };
-    const onTime = () => sync(v.currentTime || 0);
-    v.addEventListener("timeupdate", onTime);
+    const onEnded = () => setClip((i) => (i + 1) % REEL_PLAYLIST.length);
+    v.addEventListener("ended", onEnded);
     const p = v.play?.();
     if (p && p.catch) p.catch(() => {});
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
         const q = v.play?.();
         if (q && q.catch) q.catch(() => {});
-      } else v.pause();
+      } else if (!v.paused) {
+        v.pause();
+      }
     });
     io.observe(v);
     return () => {
-      v.removeEventListener("timeupdate", onTime);
+      v.removeEventListener("ended", onEnded);
       io.disconnect();
     };
-  }, [onBeat]);
+  }, [active.src, active.holdMs, clip]);
 
   return (
     <figure className="frame hero__reel" style={{ margin: 0 }}>
@@ -70,15 +67,15 @@ function HeroReel({ onBeat }) {
         <span className="hero__rec">Live site</span>
       </div>
       <div className="frame__media">
-        {still ? (
-          <img src={pub(REEL.poster)} alt="AyurMuni home page, recorded from the live site" />
+        {showStill ? (
+          <img src={pub(active.poster)} alt={`${byId[active.id]?.name || "Product"} from the live site`} />
         ) : (
           <video
+            key={active.src}
             ref={video}
-            src={pub(REEL.src)}
-            poster={pub(REEL.poster)}
+            src={pub(active.src)}
+            poster={pub(active.poster)}
             muted
-            loop
             playsInline
             autoPlay
             preload="auto"
@@ -93,8 +90,6 @@ function HeroReel({ onBeat }) {
 export default function HomeHero() {
   const stage = useRef(null);
   const hero = useRef(null);
-  const [reelBeat, setReelBeat] = useState("ayurmuni");
-  const phoneProject = byId[reelBeat] || byId.ayurmuni;
 
   // Scroll-linked: the film dims and drifts as the hero leaves; the product
   // stage straightens out of a slight tilt as it arrives. Transforms only.
@@ -190,13 +185,9 @@ export default function HomeHero() {
           <div className="hero__stage" ref={stage}>
             <div className="hero__rig">
               <div className="hero__main">
-                <HeroReel onBeat={setReelBeat} />
-              </div>
-              <div className="hero__phone" data-project={phoneProject.id}>
-                <PhoneFrame key={phoneProject.id} src={phoneProject.mobile} alt={phoneProject.mobileAlt} eager />
+                <HeroReel />
               </div>
               <div className="hero__aside">
-                <BrowserFrame url="cipl.aimantrahrms.com" src="/work/hrms-desktop.webp" alt="CIPL HRMS sign-in" light />
               </div>
             </div>
           </div>

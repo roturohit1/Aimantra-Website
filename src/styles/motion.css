@@ -284,15 +284,12 @@ html[data-theme="dark"] .row-fx::after {
 .zoom h3,
 .card-fx h3,
 .row-fx h3,
-.portal h3,
-.ind__link h3 {
+.portal h3 {
   transition: color var(--dur-2) var(--ease-out);
 }
 .portal:hover h3,
 .card-fx:hover h3,
-.row-fx:hover h3,
-.ind__link:hover h3,
-.ind__link:focus-visible h3 {
+.row-fx:hover h3 {
   color: var(--brand-ink);
 }
 :is(.tone-night, .tone-blue, .tone-deep, .tone-crimson) .card-fx:hover h3,

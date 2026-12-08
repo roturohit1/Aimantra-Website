@@ -54,5 +54,7 @@ Image, video, preview, and copy requirements for every section that shows produc
 
 ## Deploy notes
 
-- Set the Vercel project **Root Directory** to `client` (or deploy from `client/` with its `vercel.json`).
+- Production Vercel branch: **`main`**. Root `vercel.json` builds the CRA app from `client/` (`npm run build --prefix client` → `client/build`).
+- Alternate: set the Vercel project **Root Directory** to `client` and use `client/vercel.json`.
 - Point production `REACT_APP_API_BASE_URL` at your Django host, ending with `/mantra`.
+- Deploy: from repo root, `npx vercel --prod` (after `npm install --prefix client` works locally).

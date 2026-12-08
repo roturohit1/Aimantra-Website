@@ -6,6 +6,9 @@
     "client": "npm --prefix client start",
     "client:build": "npm --prefix client run build",
     "client:test": "npm --prefix client test",
+    "build": "npm --prefix client run build",
+    "vercel-build": "npm --prefix client run build",
+    "postinstall": "npm install --prefix client",
     "server": "python server/manage.py runserver 8000",
     "server:migrate": "python server/manage.py migrate",
     "server:seed": "python server/manage.py seed_careers && python server/manage.py seed_cms"

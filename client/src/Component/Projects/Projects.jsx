@@ -102,7 +102,7 @@ function Links({ project }) {
     <div className="pj-links">
       {project.caseStudy && (
         <ButtonLink to={project.caseStudy} variant="brand" size="sm">
-          Read the case study
+          View project
         </ButtonLink>
       )}
       <ButtonLink href={project.url} variant={project.caseStudy ? "ghost" : "brand"} size="sm">

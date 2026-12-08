@@ -67,7 +67,7 @@ function Shell() {
   const { pathname } = useRRLocation();
   const hideLayout = pathname.startsWith("/admin");
   useEffect(() => startMotion(), []);
-  // Each page, including every project case study, gets its own entrance.
+  // Each page, including every project detail page, gets its own entrance.
   const routeKey = pathname;
 
   return (

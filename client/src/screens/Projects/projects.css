@@ -483,7 +483,7 @@ html[data-theme="dark"] .pjx-hero__title em {
   background: var(--grad-signature);
 }
 
-/* Screenshot that links to the case study */
+/* Screenshot that links to the project page */
 .pjx-medialink {
   position: relative;
   display: block;
@@ -1010,7 +1010,7 @@ html[data-theme="dark"] .pjx-ind__links a:focus-visible {
 }
 
 /* ==========================================================================
-   Case study pages
+   Project detail pages
    ========================================================================== */
 .pjd-hero {
   padding-bottom: clamp(44px, 5vw, 80px);

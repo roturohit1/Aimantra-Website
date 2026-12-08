@@ -193,7 +193,7 @@ function Principles() {
         </header>
         <ol className="ab-princ__grid">
           {PRINCIPLES.map((p, i) => (
-            <Reveal as="li" key={p.num || i} delay={i % 2} className="ab-princ__item">
+            <Reveal as="li" key={p.num || i} delay={i} className="ab-princ__item">
               <span className="ab-princ__num">{p.num}</span>
               <h3>{p.title}</h3>
               <p>{p.text}</p>

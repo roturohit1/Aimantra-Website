@@ -157,7 +157,7 @@ function CaseText({ p, n, titleId, dark = false }) {
   );
 }
 
-/** Screenshot that is itself a link to the case study, with a hover/focus "View project" reveal. */
+/** Screenshot that is itself a link to the project page, with a hover/focus "View project" reveal. */
 function MediaLink({ p, children, className = "" }) {
   return (
     <Link to={`/projects/${p.id}`} className={`pjx-medialink ${className}`.trim()} aria-label={`View the ${p.name} project`}>

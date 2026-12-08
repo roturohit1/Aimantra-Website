@@ -165,7 +165,7 @@ export function useLightbox(items) {
   return { open, node };
 }
 
-/** Closing call to action shared by the Projects page and every case study. */
+/** Closing call to action shared by the Projects page and project detail pages. */
 export function ProjectsCta() {
   return (
     <section className="section pjx-cta" aria-labelledby="pjx-cta-title">

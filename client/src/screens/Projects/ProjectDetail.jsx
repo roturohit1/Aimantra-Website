@@ -21,11 +21,11 @@ export default function ProjectDetail({ id: fixedId }) {
     if (!fromApi && waiting) return <main id="main" className="pjd pjd--loading page-top" aria-busy="true" />;
     return <NotFound />;
   }
-  return <CaseStudy key={p.id} p={p} cases={cases} />;
+  return <ProjectPage key={p.id} p={p} cases={cases} />;
 }
 
-function CaseStudy({ p, cases }) {
-  usePageMeta(`${p.name} case study`, `${p.name} by AiMantra: ${p.tagline ? `${p.tagline} ` : ""}${p.overview}`.slice(0, 300));
+function ProjectPage({ p, cases }) {
+  usePageMeta(p.name, `${p.name} by AiMantra: ${p.tagline ? `${p.tagline} ` : ""}${p.overview}`.slice(0, 300));
   const at = Math.max(
     0,
     cases.findIndex((x) => x.id === p.id),

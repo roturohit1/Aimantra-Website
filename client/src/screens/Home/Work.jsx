@@ -77,9 +77,9 @@ function Portal({ p, i }) {
         </h3>
         <p className="portal__text">{blurb}</p>
         <div className="portal__links">
-          {p.caseStudy && <TextLink to={p.caseStudy}>Case study</TextLink>}
+          {p.caseStudy && <TextLink to={p.caseStudy}>View project</TextLink>}
           <TextLink href={p.url} muted={!!p.caseStudy}>
-            {p.caseStudy ? "Portal" : `Visit ${p.short || p.name}`}
+            {p.caseStudy ? "Visit live site" : `Visit ${p.short || p.name}`}
           </TextLink>
         </div>
       </Reveal>

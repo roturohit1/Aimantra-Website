@@ -126,7 +126,7 @@ Workflow steps shown on site: Discover tenders → Examine specifications → Ev
 | Desktop | `/work/hrms-desktop.webp` | Public **sign-in only** ~1600×1000 |
 | Mobile | `/work/hrms-mobile.webp` | Sign-in on phone |
 | Reel | — | Not used (privacy) |
-| Note | — | Case study states internal screens are not shown |
+| Note | — | project page states internal screens are not shown |
 
 ### 6.4 Business Development Portal
 
@@ -135,7 +135,7 @@ Workflow steps shown on site: Discover tenders → Examine specifications → Ev
 | Desktop (list) | `/work/bd-tender-dashboard.png` | Ultrawide **~1355×586** |
 | Mobile | `/work/bd-mobile.webp` | Sign-in / phone |
 | Search screen | `/work/bd-search-tender.png` | **~1358×512** |
-| Case WebPs | `/work/cases/bd-dashboard.webp`, `bd-search.webp`, `bd-signin.webp` | Same content, WebP for case study |
+| Case WebPs | `/work/cases/bd-dashboard.webp`, `bd-search.webp`, `bd-signin.webp` | Same content, WebP for project page |
 | Reel + poster | `/work/reel-bd.mp4` + `.webp` | Play slower on site (`reelRate` 0.65) |
 | Ratios | `1355 / 586` (dashboard), `1358 / 512` (search) | Prevents cropping |
 
@@ -147,7 +147,7 @@ Workflow steps shown on site: Discover tenders → Examine specifications → Ev
 | Railways details | `/work/dpr-railways-project-details.png` | **~1513×672** |
 | Letters register | `/work/dpr-letters-register.png` | **~1485×672** |
 | Sign-in | `/work/dpr-signin.webp` | ~750×670 |
-| Case WebPs | `/work/cases/dpr-dashboard.webp`, `dpr-railways.webp`, `dpr-letters.webp` | Case study variants |
+| Case WebPs | `/work/cases/dpr-dashboard.webp`, `dpr-railways.webp`, `dpr-letters.webp` | project page variants |
 | Mobile | optional | Not required today |
 
 ---
@@ -173,7 +173,7 @@ Slow, dense dashboards (BD) may need slower playback — tell engineering so the
 |------|--------|
 | Live URL on site | `/ayurmuni-preview/index.html` |
 | What it is | Sandboxed iframe of the **real** AyurMuni public homepage |
-| Where it appears | Projects showcase / AyurMuni case study “Motion / Try interactive preview” |
+| Where it appears | Projects showcase / AyurMuni project page “Motion / Try interactive preview” |
 | How to update | Rebuild from the AyurMuni website repo — **do not** paste random images into this folder |
 
 ```bash
@@ -229,7 +229,7 @@ Media alone is not enough. Admin / data also need:
 | `services[]` | What AiMantra delivered |
 | `url` / `host` | Live link + browser chrome |
 | `alt` / `mobileAlt` | Accessibility |
-| Case study chapters | Challenge / approach / solution (Projects detail) — factual only |
+| project page chapters | Challenge / approach / solution (Projects detail) — factual only |
 
 **Admin → Projects** edits: desktop, mobile, reel, poster, alt, mobileAlt + text fields.  
 Multi-screen arrays (`screens`), workflow, and ratios may need Django admin / engineering for full fidelity.
@@ -256,7 +256,7 @@ Use this when a product ships or UI changes:
 - [ ] Desktop still (WebP, ~1600×1000 or documented ultrawide size)
 - [ ] Mobile still (if product has a mobile/public phone UI)
 - [ ] Reel MP4 + poster WebP (if motion is needed)
-- [ ] Extra case-study screens (BD/DPR/AyurMuni gallery/workflow as applicable)
+- [ ] Extra project-detail screens (BD/DPR/AyurMuni gallery/workflow as applicable)
 - [ ] Exact pixel width × height noted for ultrawide shots
 - [ ] Suggested filenames matching §6
 - [ ] Alt text for desktop and mobile
@@ -280,7 +280,7 @@ Use this when a product ships or UI changes:
 | Type | Preferred formats | Notes |
 |------|-------------------|-------|
 | Product UI still | WebP (PNG if needed) | Transparent logos separate |
-| Case study stills | WebP under `/work/cases/` | Keep same composition as source PNG |
+| project page stills | WebP under `/work/cases/` | Keep same composition as source PNG |
 | Gallery crops | JPG or WebP | AyurMuni section peeks |
 | Product reel | MP4 + WebP poster | Muted |
 | Hero film | WebM + MP4 + multi posters | See `media/CREDITS.md` |
@@ -298,7 +298,7 @@ Use this when a product ships or UI changes:
 | `ayurmuni-preview-src/README.md` | Preview build pipeline |
 | `REDESIGN-DIRECTIONS.md` | Visual philosophy (real work, no fake proof) |
 | `src/data/work.js` | Current project media paths (source of truth for static fallback) |
-| `src/screens/Projects/projectContent.js` | Case-study galleries & preview URL |
+| `src/screens/Projects/projectContent.js` | project-detail galleries & preview URL |
 
 ---
 
@@ -310,6 +310,6 @@ Use this when a product ships or UI changes:
 4. Live URL  
 5. Alt text  
 6. Optional: reel + poster  
-7. Optional: 2–4 extra screens for a case study  
+7. Optional: 2–4 extra screens for a project page  
 
 Without (1)–(5), the project cannot display correctly across Home Work, About index, Services proof, and Projects.

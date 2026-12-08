@@ -1,5 +1,5 @@
 /**
- * Projects page + case-study copy.
+ * Projects page + project-detail copy.
  *
  * Every statement here comes from one of two places:
  *   - repo data: src/data/work.js (summary, built, services, sector, type, url)
@@ -15,10 +15,10 @@ import { useCmsProjectMap } from "../../data/cms";
 const c = (name) => `/work/cases/${name}`;
 
 /*
- * Case-study layer for the five featured products. Core text (name, sector,
+ * Detail layer for the five featured products. Core text (name, sector,
  * type, summary, built, services, url, host, note) comes from the CMS via
  * useCmsProjectMap(), falling back to work.js, so edits made in the admin
- * show up here. Layout, media and the case-study chapters live below.
+ * show up here. Layout, media and project chapters live below.
  */
 const DEFS = [
   {
@@ -103,7 +103,7 @@ const DEFS = [
       },
     ],
     phone: { src: "/work/bd-mobile.webp", alt: byId.bd.mobileAlt },
-    /* The BD screen recording lives in work.js; the case study uses the still screens instead. */
+    /* The BD screen recording lives in work.js; the detail page uses the still screens instead. */
     reel: null,
     sources: { repo: "work.js summary, built, services, screens", live: "businessdevelopment.aimantra.co sign-in page copy" },
   },
@@ -267,7 +267,7 @@ function merge(base, def) {
     note: b.note || "",
     alt: b.alt || `${b.name || def.id} screen`,
     mobileAlt: b.mobileAlt || "",
-    /* Media comes from the case-study layer only, so CMS placeholders (screens: [], extra: {}, reel: "") are ignored. */
+    /* Media comes from the detail layer only, so CMS placeholders (screens: [], extra: {}, reel: "") are ignored. */
     screens: def.screens || null,
     extra: def.extra || null,
     workflow: def.workflow || null,
@@ -275,7 +275,7 @@ function merge(base, def) {
   };
 }
 
-/** A project added in the admin that has no hand-made case-study layer yet. */
+/** A project added in the admin that has no hand-made detail layer yet. */
 function generic(p) {
   return {
     ...p,
@@ -299,7 +299,7 @@ function generic(p) {
   };
 }
 
-/** Featured cases: CMS text + case-study layer. Extra CMS projects are appended. */
+/** Featured projects: CMS text + detail layer. Extra CMS projects are appended. */
 export function useCases() {
   const { projects, byId: cms, fromApi } = useCmsProjectMap();
   const known = DEFS.filter((d) => !fromApi || cms[d.id]).map((d) => merge(cms[d.id] || byId[d.id], d));

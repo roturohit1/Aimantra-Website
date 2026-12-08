@@ -896,23 +896,30 @@ html.js .svx-shift__row.is-in .svx-shift__after {
 }
 
 /* 03 Mobile: navy stage ---------------------------------------------------- */
-.svx-mobile {
+.svx-mobile.section {
   position: relative;
   overflow: hidden;
   border-top: 0;
   background: linear-gradient(180deg, var(--st-1) 0%, var(--st-2) 100%);
+  padding-block: clamp(32px, 3.6vw, 52px);
 }
 .svx-mobile__glow {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(40% 45% at 50% 58%, rgb(var(--blue-rgb) / 0.35), transparent 70%),
+    radial-gradient(40% 45% at 50% 52%, rgb(var(--blue-rgb) / 0.35), transparent 70%),
     radial-gradient(30% 30% at 82% 12%, rgb(var(--crimson-rgb) / 0.18), transparent 70%);
 }
 .svx-mobile .wrap {
   position: relative;
   z-index: 1;
+}
+.svx-mobile .svx-dhead--center {
+  margin-bottom: clamp(16px, 2vw, 24px);
+}
+.svx-mobile .svx-dhead {
+  gap: 10px;
 }
 .svx-mobile .svx-dhead__intro {
   margin-inline: auto;
@@ -931,8 +938,8 @@ html.js .svx-shift__row.is-in .svx-shift__after {
 .svx-mobile__stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 48px);
-  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  align-items: start;
 }
 .svx-mobile__col--right {
   text-align: left;
@@ -943,7 +950,8 @@ html.js .svx-shift__row.is-in .svx-shift__after {
   grid-template-columns: 1fr 1.18fr 1fr;
   align-items: end;
   gap: 0;
-  padding-bottom: 28px;
+  padding-bottom: 10px;
+  margin-top: 0;
 }
 .svx-mobile__slot {
   position: relative;
@@ -961,7 +969,7 @@ html.js .svx-shift__row.is-in .svx-shift__after {
   margin-right: -22%;
 }
 .svx-mobile__slot--0 .phone {
-  transform: translateY(18px) rotate(-6deg) scale(0.9);
+  transform: translateY(10px) rotate(-6deg) scale(0.9);
 }
 .svx-mobile__slot--1 {
   z-index: 2;
@@ -971,7 +979,7 @@ html.js .svx-shift__row.is-in .svx-shift__after {
   margin-left: -22%;
 }
 .svx-mobile__slot--2 .phone {
-  transform: translateY(18px) rotate(6deg) scale(0.9);
+  transform: translateY(10px) rotate(6deg) scale(0.9);
 }
 .svx-mobile__slot:hover .phone {
   transform: translateY(-6px) rotate(0) scale(1);
@@ -981,7 +989,7 @@ html.js .svx-shift__row.is-in .svx-shift__after {
 }
 .svx-mobile__label {
   position: absolute;
-  bottom: -28px;
+  bottom: -22px;
   left: 50%;
   transform: translateX(-50%);
   padding: 4px 10px;
@@ -1010,11 +1018,11 @@ html.js .svx-shift__row.is-in .svx-shift__after {
 }
 .svx-plist li {
   position: relative;
-  padding: 12px 0 12px 22px;
+  padding: 10px 0 10px 22px;
   border-top: 1px solid var(--line);
   color: var(--ink-2);
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 .svx-plist li:last-child {
   border-bottom: 1px solid var(--line);
@@ -1023,11 +1031,17 @@ html.js .svx-shift__row.is-in .svx-shift__after {
   content: "";
   position: absolute;
   left: 0;
-  top: 20px;
+  top: 17px;
   width: 10px;
   height: 2px;
   border-radius: 2px;
   background: var(--acc);
+}
+.svx-mobile .svx-offer {
+  gap: 8px;
+}
+.svx-mobile .svx-mini {
+  margin-bottom: 8px;
 }
 .svx-mobile .svx-plist li {
   color: var(--night-ink-2);
@@ -1038,14 +1052,14 @@ html.js .svx-shift__row.is-in .svx-shift__after {
 .svx-mobile__value {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 1.6vw, 22px);
-  margin-top: clamp(40px, 4.4vw, 64px);
+  gap: clamp(12px, 1.4vw, 18px);
+  margin-top: clamp(22px, 2.6vw, 36px);
 }
 .svx-mobile__vitem {
   display: grid;
-  gap: 8px;
+  gap: 6px;
   align-content: start;
-  padding: 20px 22px;
+  padding: 16px 18px;
   border-radius: var(--radius-md);
   background: rgb(var(--white-rgb) / 0.05);
   border: 1px solid rgb(var(--white-rgb) / 0.1);
@@ -1066,8 +1080,8 @@ html.js .svx-shift__row.is-in .svx-shift__after {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 16px 32px;
-  margin-top: clamp(24px, 2.8vw, 36px);
+  gap: 12px 24px;
+  margin-top: clamp(16px, 2vw, 24px);
 }
 .svx-mobile .svx-techrow li {
   background: rgb(var(--white-rgb) / 0.06);
@@ -1635,13 +1649,15 @@ html[data-theme="dark"] .svx-bento__icon {
   }
   .svx-mobile__stage {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px 20px;
   }
   .svx-mobile__phones {
     grid-column: 1 / -1;
     grid-row: 1;
-    max-width: 560px;
+    max-width: 520px;
     width: 100%;
-    margin: 0 auto 12px;
+    margin: 0 auto 4px;
+    padding-bottom: 6px;
   }
   .svx-bento__left,
   .svx-bento__right {

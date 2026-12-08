@@ -8,4 +8,4 @@ client/.env
 client/.env.local
 
 # Django backend
-server/
+# server/

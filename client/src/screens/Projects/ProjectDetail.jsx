@@ -7,7 +7,7 @@ import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
 import NotFound from "../NotFound";
 import { useCases, useGrace } from "./projectContent";
-import { Chips, Img, ProjectsCta, useLightbox } from "./parts";
+import { Chips, Img, useLightbox } from "./parts";
 import "../Home/home.css";
 import "./projects.css";
 
@@ -252,8 +252,6 @@ function ProjectPage({ p, cases }) {
           </p>
         </div>
       </section>
-
-      <ProjectsCta />
     </main>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Link } from "../../navigation";
-import { ButtonLink, Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
+import { Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
 import { useCmsCareers, useCmsSite } from "../../data/cms";
@@ -81,7 +81,6 @@ export default function Career() {
       <LifeSection />
       <Openings openings={openings} loading={loading} hasOpenings={hasOpenings} onApply={applyFor} />
       <ApplySection formRef={formRef} openings={openings} />
-      <ClosingCta />
     </main>
   );
 }
@@ -436,34 +435,6 @@ function ApplySection({ formRef, openings }) {
         </div>
         <Reveal delay={1} className="crx-apply__card">
           <ApplicationForm ref={formRef} positions={openings.map((j) => j.title)} />
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- 6. Closing CTA ---------- */
-function ClosingCta() {
-  return (
-    <section className="section crx-close" aria-labelledby="crx-close-title">
-      <div className="wrap">
-        <Reveal className="crx-close__panel">
-          <div className="crx-close__lines" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
-          <Eyebrow>Your next chapter</Eyebrow>
-          <h2 id="crx-close-title" className="crx-close__title">
-            Your Next Chapter <span>Starts Here.</span>
-          </h2>
-          <p>Have a question about working with us, or want to introduce yourself first? We'd be glad to hear from you.</p>
-          <div className="crx-close__ctas">
-            <ButtonLink to="/contact">Connect With AiMantra</ButtonLink>
-            <a className="btn btn--ghost" href="#apply">
-              Apply now
-            </a>
-          </div>
         </Reveal>
       </div>
     </section>

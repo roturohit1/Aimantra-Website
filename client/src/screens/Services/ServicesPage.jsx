@@ -28,7 +28,6 @@ export default function ServicesPage() {
       <ProcessSection />
       <WhySection />
       <TechSection />
-      <ClosingCta />
     </main>
   );
 }
@@ -659,40 +658,6 @@ function TechSection() {
             </Reveal>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- G. Closing CTA ---------- */
-function ClosingCta() {
-  return (
-    <section className="section svx-close" aria-labelledby="svx-close-title">
-      <div className="wrap">
-        <Reveal className="svx-close__panel tone-deep" data-tone="dark">
-          <svg className="svx-close__art" viewBox="0 0 600 300" aria-hidden="true" preserveAspectRatio="xMaxYMid slice">
-            <circle cx="470" cy="150" r="220" />
-            <circle cx="470" cy="150" r="160" />
-            <circle cx="470" cy="150" r="100" />
-            <circle cx="470" cy="150" r="40" />
-          </svg>
-          <div className="svx-close__copy">
-            <Eyebrow>Start a project</Eyebrow>
-            <h2 id="svx-close-title" className="svx-close__title">
-              Tell us how the work happens today. <span>We'll show you what it could look like.</span>
-            </h2>
-            <p>
-              Share the problem, the people involved and where it hurts. We'll come back with questions, a suggested
-              approach and a free proposal.
-            </p>
-          </div>
-          <div className="svx-close__actions">
-            <ButtonLink to="/contact">Let's Discuss Your Project</ButtonLink>
-            <Link className="btn btn--ghost" to="/projects">
-              See our work
-            </Link>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

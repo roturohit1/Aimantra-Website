@@ -28,7 +28,6 @@ export default function ContactPage() {
       <StartAnywhere />
       <Topics onDiscuss={discuss} />
       <Location site={site} />
-      <FinalCta site={site} />
     </main>
   );
 }
@@ -418,38 +417,6 @@ function Location({ site }) {
             <p className="ctx-loc__note">The map loads from Google only when you ask for it.</p>
           </Reveal>
         </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- Closing CTA ---------- */
-function FinalCta({ site }) {
-  return (
-    <section className="section ctx-cta" aria-labelledby="ctx-cta-title">
-      <div className="wrap">
-        <Reveal className="ctx-cta__panel tone-deep" data-tone="dark">
-          <svg className="ctx-cta__art" viewBox="0 0 1200 420" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-            <path d="M-20 320 C 240 320, 330 130, 600 130 S 960 290, 1220 100" />
-            <path className="ctx-cta__line--2" d="M-20 360 C 280 350, 380 200, 620 200 S 960 350, 1220 170" />
-          </svg>
-          <Eyebrow>Let&rsquo;s talk</Eyebrow>
-          <h2 id="ctx-cta-title" className="ctx-cta__title">
-            Your Next Big Idea Deserves <em>the Right Team.</em>
-          </h2>
-          <p className="ctx-cta__copy">Tell us what you&rsquo;re planning, and we&rsquo;ll take it from there.</p>
-          <div className="ctx-cta__actions">
-            <a className="btn" href="#inquiry" onClick={goToForm}>
-              Let&rsquo;s Talk
-              <Arrow />
-            </a>
-            {site.email && (
-              <a className="btn btn--ghost" href={`mailto:${site.email}`}>
-                Email {site.email}
-              </a>
-            )}
-          </div>
-        </Reveal>
       </div>
     </section>
   );

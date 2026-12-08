@@ -5,7 +5,7 @@ import Reveal from "../../ui/Reveal";
 import { BrowserFrame, PhoneFrame } from "../../ui/Media";
 import ScreenSwitcher from "../../ui/ScreenSwitcher";
 import { INDUSTRIES, useCases } from "./projectContent";
-import { BuiltReveal, Chips, Img, ProjectsCta, useLightbox, useScrollVar } from "./parts";
+import { BuiltReveal, Chips, Img, useLightbox, useScrollVar } from "./parts";
 import "../Home/home.css";
 import "./projects.css";
 
@@ -40,7 +40,6 @@ export default function ProjectsPage() {
         })}
       </section>
       <Industries caseById={caseById} />
-      <ProjectsCta />
     </main>
   );
 }

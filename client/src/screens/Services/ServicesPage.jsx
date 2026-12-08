@@ -262,39 +262,31 @@ function WebDive({ s }) {
         </div>
 
         <div className="svx-shift">
-          <Reveal className="svx-shift__head">
-            <h3 className="svx-mini">Problems we solve</h3>
-            <span className="svx-shift__legend" aria-hidden="true">
-              <span className="svx-shift__leg svx-shift__leg--before">Before</span>
-              <span className="svx-shift__rail" />
-              <span className="svx-shift__leg svx-shift__leg--after">With AiMantra</span>
-            </span>
+          <Reveal className="svx-shift__intro">
+            <Eyebrow>Problems we solve</Eyebrow>
+            <h3 className="svx-shift__title">From friction to a site that works.</h3>
           </Reveal>
-          <div className="svx-shift__body">
-            {s.problems.map((r, i) => (
-              <Reveal key={r.before} delay={i} className="svx-shift__row row-fx">
-                <span className="svx-shift__idx" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <p className="svx-shift__before">
-                  <span>{r.before}</span>
-                </p>
-                <span className="svx-shift__arrow" aria-hidden="true">
-                  <svg viewBox="0 0 48 14" width="48" height="14">
-                    <path
-                      className="svx-shift__draw"
-                      d="M1 7h40M36 2.5l6.5 4.5L36 11.5"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-                <p className="svx-shift__after">{r.after}</p>
-              </Reveal>
-            ))}
+          <div className="svx-shift__compare" role="table" aria-label="Before versus with AiMantra">
+            <Reveal className="svx-shift__cols" role="row">
+              <span className="svx-shift__leg" aria-hidden="true" />
+              <span className="svx-shift__leg svx-shift__leg--before">Before</span>
+              <span className="svx-shift__leg svx-shift__leg--after">With AiMantra</span>
+            </Reveal>
+            <ul className="svx-shift__body">
+              {s.problems.map((r, i) => (
+                <Reveal as="li" key={r.before} delay={i} className="svx-shift__row row-fx" role="row">
+                  <span className="svx-shift__idx" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <p className="svx-shift__before" role="cell">
+                    <span>{r.before}</span>
+                  </p>
+                  <p className="svx-shift__after" role="cell">
+                    {r.after}
+                  </p>
+                </Reveal>
+              ))}
+            </ul>
           </div>
         </div>
 

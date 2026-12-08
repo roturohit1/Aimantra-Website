@@ -1,0 +1,456 @@
+import { useState } from "react";
+import { Check, Clock, Copy, Mail, MapPin, Phone } from "lucide-react";
+import { useCmsSite } from "../../data/cms";
+import { Arrow, Eyebrow, TextLink, usePageMeta } from "../../ui/kit";
+import Reveal from "../../ui/Reveal";
+import ContactForm from "./ContactForm";
+import { HOURS, NEXT_STEPS, SOCIAL_LABELS, START_POINTS, TOPICS, goToForm, verifiedPhone } from "./contactData";
+import "./contact.css";
+
+const DESCRIPTION =
+  "Tell AiMantra what you're planning: a website, web application, mobile app or custom software. Send a project inquiry or email us. Gurugram, India.";
+
+export default function ContactPage() {
+  usePageMeta("Contact", DESCRIPTION);
+  const site = useCmsSite();
+  const phone = verifiedPhone(site);
+  const [prefill, setPrefill] = useState(null);
+
+  const discuss = (topic) => (e) => {
+    setPrefill({ key: `${topic.key}-${Date.now()}`, text: `I'd like to talk about ${topic.title.toLowerCase()}. ` });
+    goToForm(e);
+  };
+
+  return (
+    <main id="main" className="ctx">
+      <Hero site={site} phone={phone} />
+      <Inquiry site={site} prefill={prefill} />
+      <StartAnywhere />
+      <Topics onDiscuss={discuss} />
+      <Location site={site} />
+      <FinalCta site={site} />
+    </main>
+  );
+}
+
+/* ---------- Hero + contact rail ---------- */
+function Hero({ site, phone }) {
+  return (
+    <section className="ctx-hero page-top" aria-labelledby="ctx-title">
+      <div className="ctx-hero__bg" aria-hidden="true">
+        <svg className="ctx-hero__lines" viewBox="0 0 1440 760" preserveAspectRatio="none">
+          <path className="ctx-draw" d="M-10 560 C 280 560, 420 300, 760 300 S 1180 120, 1450 100" stroke="var(--crimson-500)" />
+          <path className="ctx-draw ctx-draw--2" d="M-10 610 C 320 600, 470 370, 800 365 S 1200 210, 1450 190" stroke="var(--blue-500)" />
+        </svg>
+      </div>
+      <div className="wrap ctx-hero__grid">
+        <div className="ctx-hero__copy">
+          <div className="enter" style={{ "--e": 0 }}>
+            <Eyebrow>Contact</Eyebrow>
+          </div>
+          <h1 id="ctx-title" className="ctx-hero__title">
+            <span className="line-mask">
+              <span style={{ "--l": 0 }}>Let&rsquo;s Build Something</span>
+            </span>
+            <span className="line-mask">
+              <span style={{ "--l": 1 }}>
+                <em>Meaningful Together.</em>
+              </span>
+            </span>
+          </h1>
+          <p className="ctx-hero__lead enter" style={{ "--e": 2 }}>
+            Every great digital experience starts with a conversation. Tell us what you&rsquo;re planning, and let&rsquo;s
+            explore how Aimantra can help bring your vision to life.
+          </p>
+          <div className="ctx-hero__ctas enter" style={{ "--e": 3 }}>
+            <a className="btn btn--brand" href="#inquiry" onClick={goToForm}>
+              Start a Conversation
+              <Arrow />
+            </a>
+            {site.email && <TextLink href={`mailto:${site.email}`}>{site.email}</TextLink>}
+          </div>
+        </div>
+        <Conversation />
+      </div>
+      <div className="wrap">
+        <ContactRail site={site} phone={phone} />
+      </div>
+    </section>
+  );
+}
+
+/** Illustrative thread: the three ways people start, and our reply. Decorative only. */
+function Conversation() {
+  return (
+    <div className="ctx-chat enter" style={{ "--e": 2 }} aria-hidden="true">
+      <div className="ctx-chat__bar">
+        <span className="ctx-chat__dot" />
+        <span>New conversation</span>
+        <span className="ctx-chat__to">to AiMantra</span>
+      </div>
+      <ul className="ctx-chat__list">
+        {START_POINTS.map((s, i) => (
+          <li key={s.key} className="ctx-bub ctx-bub--you" style={{ "--d": i }}>
+            <b>{s.label}</b>
+            {s.line.replace(/[\u201c\u201d]/g, "")}
+          </li>
+        ))}
+        <li className="ctx-bub ctx-bub--us" style={{ "--d": 3 }}>
+          <b>AiMantra</b>
+          Let&rsquo;s talk it through.
+        </li>
+        <li className="ctx-typing" style={{ "--d": 4 }}>
+          <i />
+          <i />
+          <i />
+        </li>
+      </ul>
+    </div>
+  );
+}
+
+function ContactRail({ site, phone }) {
+  const [copied, setCopied] = useState(false);
+  const socials = Object.entries(site.social || {}).filter(([, url]) => /^https?:\/\//i.test(url || ""));
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(site.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopied(false);
+    }
+  };
+  return (
+    <div className="ctx-rail enter" style={{ "--e": 4 }}>
+      <h2 className="sr-only">Contact details</h2>
+      <ul className="ctx-rail__list">
+        {site.email && (
+          <li>
+            <Mail size={18} aria-hidden="true" />
+            <span className="ctx-rail__label">Email</span>
+            <span className="ctx-rail__value">
+              <a href={`mailto:${site.email}`}>{site.email}</a>
+              {typeof navigator !== "undefined" && navigator.clipboard && (
+                <button type="button" className="ctx-copy" onClick={copy} aria-label={copied ? "Email copied" : "Copy email address"}>
+                  {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+                  <span aria-hidden="true">{copied ? "Copied" : "Copy"}</span>
+                </button>
+              )}
+              <span className="sr-only" aria-live="polite">
+                {copied ? "Email address copied" : ""}
+              </span>
+            </span>
+          </li>
+        )}
+        {phone && (
+          <li>
+            <Phone size={18} aria-hidden="true" />
+            <span className="ctx-rail__label">Phone</span>
+            <span className="ctx-rail__value">
+              <a href={`tel:${phone.href}`}>{phone.label}</a>
+            </span>
+          </li>
+        )}
+        {site.address && (
+          <li>
+            <MapPin size={18} aria-hidden="true" />
+            <span className="ctx-rail__label">Office</span>
+            <span className="ctx-rail__value">
+              <a href="#location">{site.address}</a>
+            </span>
+          </li>
+        )}
+        <li>
+          <Clock size={18} aria-hidden="true" />
+          <span className="ctx-rail__label">Hours</span>
+          <span className="ctx-rail__value">{HOURS}</span>
+        </li>
+        {socials.length > 0 && (
+          <li>
+            <span className="ctx-rail__icon-txt" aria-hidden="true">
+              in
+            </span>
+            <span className="ctx-rail__label">Follow</span>
+            <span className="ctx-rail__value ctx-rail__socials">
+              {socials.map(([k, url]) => (
+                <a key={k} href={url} target="_blank" rel="noopener noreferrer">
+                  {SOCIAL_LABELS[k] || k}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              ))}
+            </span>
+          </li>
+        )}
+      </ul>
+    </div>
+  );
+}
+
+/* ---------- Form ---------- */
+function Inquiry({ site, prefill }) {
+  return (
+    <section className="section ctx-inq" id="inquiry" aria-labelledby="ctx-inq-title" tabIndex={-1}>
+      <div className="wrap ctx-inq__grid">
+        <div className="ctx-inq__aside">
+          <Reveal>
+            <Eyebrow index="01">Project inquiry</Eyebrow>
+          </Reveal>
+          <Reveal delay={1} as="h2" id="ctx-inq-title" className="ctx-h2">
+            Tell us about <em>your project.</em>
+          </Reveal>
+          <Reveal delay={2} as="p" className="ctx-inq__lead">
+            Share as much or as little as you like. The more we know, the more useful our first conversation will be.
+          </Reveal>
+          <ol className="ctx-steps">
+            {NEXT_STEPS.map((s, i) => (
+              <Reveal as="li" key={s.title} delay={i + 2}>
+                <span className="ctx-steps__num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span>
+                  <b>{s.title}</b>
+                  {s.text}
+                </span>
+              </Reveal>
+            ))}
+          </ol>
+          {site.email && (
+            <Reveal delay={4} as="p" className="ctx-inq__alt">
+              Prefer email? Write to <a href={`mailto:${site.email}`}>{site.email}</a>
+            </Reveal>
+          )}
+        </div>
+        <Reveal delay={1} className="ctx-card">
+          <ContactForm siteEmail={site.email} prefill={prefill} />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Not sure where to start ---------- */
+function StartAnywhere() {
+  return (
+    <section className="section ctx-start" aria-labelledby="ctx-start-title">
+      <div className="wrap ctx-start__grid">
+        <div className="ctx-start__head">
+          <Reveal>
+            <Eyebrow index="02">No brief needed</Eyebrow>
+          </Reveal>
+          <Reveal delay={1} as="h2" id="ctx-start-title" className="ctx-h2">
+            Not Sure Where to Start? <em>That&rsquo;s Okay.</em>
+          </Reveal>
+          <Reveal delay={2} as="p" className="ctx-start__lead">
+            You don&rsquo;t need a finished specification to talk to us. Bring an idea, a business challenge or a technical
+            requirement, and we&rsquo;ll work out the next step together.
+          </Reveal>
+          <Reveal delay={3}>
+            <a className="btn btn--ghost" href="#inquiry" onClick={goToForm}>
+              Start a Conversation
+              <Arrow />
+            </a>
+          </Reveal>
+        </div>
+        <ul className="ctx-openers">
+          {START_POINTS.map((s, i) => (
+            <Reveal as="li" key={s.key} delay={i + 1} className={`ctx-opener ctx-opener--${i + 1}`}>
+              <span className="ctx-opener__label">{s.label}</span>
+              <p className="ctx-opener__line">{s.line}</p>
+              <p className="ctx-opener__bring">
+                <span>Bring:</span> {s.bring}
+              </p>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- What we can discuss: a selectable map of topics ---------- */
+const RING = TOPICS.map((t, i) => {
+  const a = (-90 + i * 72) * (Math.PI / 180);
+  return { x: 160 + Math.cos(a) * 118, y: 160 + Math.sin(a) * 118 };
+});
+
+function Topics({ onDiscuss }) {
+  const [active, setActive] = useState(0);
+  const t = TOPICS[active];
+  const onKey = (e) => {
+    const n = TOPICS.length;
+    let next = null;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") next = (active + 1) % n;
+    if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = (active - 1 + n) % n;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = n - 1;
+    if (next === null) return;
+    e.preventDefault();
+    setActive(next);
+    document.getElementById(`ctx-topic-${TOPICS[next].key}`)?.focus();
+  };
+  return (
+    <section className="section ctx-topics" aria-labelledby="ctx-topics-title">
+      <div className="wrap">
+        <div className="ctx-topics__head">
+          <Reveal>
+            <Eyebrow index="03">What we can discuss</Eyebrow>
+          </Reveal>
+          <Reveal delay={1} as="h2" id="ctx-topics-title" className="ctx-h2">
+            Five good reasons <em>to get in touch.</em>
+          </Reveal>
+        </div>
+        <Reveal className="ctx-topics__stage">
+          <div className="ctx-topics__list" role="tablist" aria-label="Discussion topics" aria-orientation="vertical" onKeyDown={onKey}>
+            {TOPICS.map((x, i) => (
+              <button
+                key={x.key}
+                id={`ctx-topic-${x.key}`}
+                type="button"
+                role="tab"
+                aria-selected={i === active}
+                aria-controls="ctx-topic-panel"
+                tabIndex={i === active ? 0 : -1}
+                className={`ctx-topic${i === active ? " is-active" : ""}`}
+                onClick={() => setActive(i)}
+                onMouseEnter={() => setActive(i)}
+              >
+                <span className="ctx-topic__num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="ctx-topic__title">{x.title}</span>
+              </button>
+            ))}
+          </div>
+          <div className="ctx-topics__panel" id="ctx-topic-panel" role="tabpanel" aria-labelledby={`ctx-topic-${t.key}`}>
+            <svg className="ctx-orbit" viewBox="0 0 320 320" aria-hidden="true">
+              <circle className="ctx-orbit__ring" cx="160" cy="160" r="118" />
+              <circle className="ctx-orbit__ring ctx-orbit__ring--in" cx="160" cy="160" r="64" />
+              {RING.map((p, i) => (
+                <g key={TOPICS[i].key} className={i === active ? "is-on" : ""}>
+                  <line className="ctx-orbit__spoke" x1="160" y1="160" x2={p.x} y2={p.y} />
+                  <circle className="ctx-orbit__node" cx={p.x} cy={p.y} r={i === active ? 11 : 6} />
+                </g>
+              ))}
+              <circle className="ctx-orbit__core" cx="160" cy="160" r="30" />
+              <text x="160" y="165" textAnchor="middle" className="ctx-orbit__label">
+                You + us
+              </text>
+            </svg>
+            <div className="ctx-topics__copy" key={t.key}>
+              <span className="ctx-topics__index">{String(active + 1).padStart(2, "0")} / 05</span>
+              <h3 className="ctx-topics__title">{t.title}</h3>
+              <p className="ctx-topics__line">{t.line}</p>
+              <p className="ctx-topics__bring">
+                <span>Bring:</span> {t.bring}
+              </p>
+              <a className="btn btn--sm" href="#inquiry" onClick={onDiscuss(t)}>
+                Discuss this with us
+                <Arrow />
+              </a>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Location: static preview, Google Maps only on request ---------- */
+function Location({ site }) {
+  const [live, setLive] = useState(false);
+  if (!site.address) return null;
+  const embed = `https://www.google.com/maps?q=${encodeURIComponent(site.address)}&output=embed`;
+  return (
+    <section className="section ctx-loc" id="location" aria-labelledby="ctx-loc-title">
+      <div className="wrap ctx-loc__grid">
+        <Reveal mask className="ctx-map">
+          {live ? (
+            <iframe
+              className="ctx-map__frame"
+              src={embed}
+              title={`Map of ${site.address}`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          ) : (
+            <div className="ctx-map__preview">
+              <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <path className="ctx-map__water" d="M-10 330 C 120 300, 210 360, 330 330 S 520 250, 650 280 L 650 410 L -10 410 Z" />
+                <g className="ctx-map__roads">
+                  <path d="M-10 120 L 650 70" />
+                  <path d="M-10 230 C 200 210, 420 250, 650 200" />
+                  <path d="M120 -10 L 190 410" />
+                  <path d="M330 -10 C 300 140, 360 260, 330 410" />
+                  <path d="M520 -10 L 470 410" />
+                </g>
+                <g className="ctx-map__minor">
+                  <path d="M-10 170 L 650 140" />
+                  <path d="M-10 280 L 650 250" />
+                  <path d="M250 -10 L 270 410" />
+                  <path d="M420 -10 L 405 410" />
+                  <path d="M60 -10 L 80 410" />
+                  <path d="M590 -10 L 575 410" />
+                </g>
+              </svg>
+              <span className="ctx-map__pin" aria-hidden="true">
+                <MapPin size={22} />
+              </span>
+              <button type="button" className="btn btn--sm ctx-map__load" onClick={() => setLive(true)}>
+                Load Google Map
+              </button>
+            </div>
+          )}
+        </Reveal>
+        <div className="ctx-loc__copy">
+          <Reveal>
+            <Eyebrow index="04">Where we are</Eyebrow>
+          </Reveal>
+          <Reveal delay={1} as="h2" id="ctx-loc-title" className="ctx-h2">
+            Based in <em>{site.address.split(",")[0].trim()}.</em>
+          </Reveal>
+          <Reveal delay={2} as="address" className="ctx-loc__addr">
+            {site.address}
+          </Reveal>
+          <Reveal delay={2} as="p" className="ctx-loc__hours">
+            <Clock size={16} aria-hidden="true" /> {HOURS}
+          </Reveal>
+          <Reveal delay={3} className="ctx-loc__links">
+            {site.mapsUrl && <TextLink href={site.mapsUrl}>Open in Google Maps</TextLink>}
+            <p className="ctx-loc__note">The map loads from Google only when you ask for it.</p>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Closing CTA ---------- */
+function FinalCta({ site }) {
+  return (
+    <section className="section ctx-cta" aria-labelledby="ctx-cta-title">
+      <div className="wrap">
+        <Reveal className="ctx-cta__panel tone-deep" data-tone="dark">
+          <svg className="ctx-cta__art" viewBox="0 0 1200 420" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <path d="M-20 320 C 240 320, 330 130, 600 130 S 960 290, 1220 100" />
+            <path className="ctx-cta__line--2" d="M-20 360 C 280 350, 380 200, 620 200 S 960 350, 1220 170" />
+          </svg>
+          <Eyebrow>Let&rsquo;s talk</Eyebrow>
+          <h2 id="ctx-cta-title" className="ctx-cta__title">
+            Your Next Big Idea Deserves <em>the Right Team.</em>
+          </h2>
+          <p className="ctx-cta__copy">Tell us what you&rsquo;re planning, and we&rsquo;ll take it from there.</p>
+          <div className="ctx-cta__actions">
+            <a className="btn" href="#inquiry" onClick={goToForm}>
+              Let&rsquo;s Talk
+              <Arrow />
+            </a>
+            {site.email && (
+              <a className="btn btn--ghost" href={`mailto:${site.email}`}>
+                Email {site.email}
+              </a>
+            )}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

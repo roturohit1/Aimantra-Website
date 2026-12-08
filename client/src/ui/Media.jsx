@@ -29,9 +29,6 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false, rat
       ([entry]) => {
         if (entry.isIntersecting) {
           setArmed(true);
-          el.playbackRate = speed;
-          const p = el.play?.();
-          if (p && p.catch) p.catch(() => {});
         } else if (!el.paused) {
           el.pause();
         }
@@ -40,12 +37,21 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false, rat
     );
     io.observe(el);
     return () => io.disconnect();
-  }, [speed]);
+  }, []);
 
+  /* Play only after the <source> is mounted (armed), otherwise play() no-ops. */
   useEffect(() => {
     const el = ref.current;
-    if (el) el.playbackRate = speed;
-  }, [speed, armed]);
+    if (!el || still || !armed) return undefined;
+    el.playbackRate = speed;
+    const tryPlay = () => {
+      const p = el.play?.();
+      if (p && p.catch) p.catch(() => {});
+    };
+    tryPlay();
+    el.addEventListener("loadeddata", tryPlay);
+    return () => el.removeEventListener("loadeddata", tryPlay);
+  }, [speed, armed, still, src]);
 
   if (still) {
     return <img src={pub(poster)} alt={alt} className={className} loading={eager ? "eager" : "lazy"} decoding="async" />;

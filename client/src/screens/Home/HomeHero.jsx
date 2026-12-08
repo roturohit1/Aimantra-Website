@@ -7,12 +7,10 @@ import HeroFilm from "./HeroFilm";
 import { Link } from "../../navigation";
 
 /**
- * Homepage product stage playlist.
- * AyurMuni uses the clean desktop still (the mp4 recording captured an open sign-in sheet).
- * Consult AI keeps its live-site reel.
+ * Homepage product stage playlist — live-site reels from AyurMuni and Consult AI.
  */
 const REEL_PLAYLIST = [
-  { id: "ayurmuni", src: null, poster: "/work/ayurmuni-desktop.webp", holdMs: 5200 },
+  { id: "ayurmuni", src: "/work/reel-ayurmuni.mp4", poster: "/work/reel-ayurmuni.webp" },
   { id: "consultai", src: "/work/reel-consultai.mp4", poster: "/work/reel-consultai.webp" },
 ];
 

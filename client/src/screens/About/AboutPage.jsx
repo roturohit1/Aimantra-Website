@@ -257,7 +257,10 @@ function WorkIndex() {
     let y = 0;
     const onMove = (e) => {
       const r = el.getBoundingClientRect();
-      y = Math.min(Math.max(e.clientY - r.top, 0), r.height);
+      // Keep the preview fully inside the wrap so Process below cannot clip it.
+      const max = Math.max(0, el.offsetHeight - pv.offsetHeight);
+      const raw = e.clientY - r.top - pv.offsetHeight * 0.35;
+      y = Math.min(Math.max(raw, 0), max);
       if (!frame)
         frame = requestAnimationFrame(() => {
           frame = 0;

@@ -604,6 +604,11 @@ html[data-theme="dark"] .ab-princ__item:focus-within h3 {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6.5fr);
   gap: clamp(18px, 2.5vw, 40px);
   align-items: start;
+  overflow: visible;
+}
+.ab-index {
+  overflow: visible;
+  padding-bottom: clamp(48px, 6vw, 88px);
 }
 .ab-index__list {
   list-style: none;
@@ -657,17 +662,18 @@ html[data-theme="dark"] .ab-princ__item:focus-within h3 {
   --y: 0px;
   position: relative;
   width: 100%;
-  max-width: 560px;
+  max-width: 520px;
   justify-self: end;
   aspect-ratio: 16 / 10;
-  min-height: clamp(220px, 26vw, 360px);
+  min-height: clamp(200px, 22vw, 320px);
   align-self: start;
   border-radius: var(--radius-frame);
   overflow: hidden;
   box-shadow: var(--shadow-lift);
   background: var(--surface);
-  transform: translateY(clamp(0px, calc(var(--y) - 160px), 360px));
-  transition: transform 0.7s var(--ease-out);
+  will-change: transform;
+  transform: translate3d(0, var(--y), 0);
+  transition: transform 0.55s var(--ease-out);
 }
 .ab-index__preview img {
   position: absolute;

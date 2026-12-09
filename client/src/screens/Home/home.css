@@ -88,6 +88,7 @@
 .hero__line > span {
   display: inline-block;
   animation: hero-line 1.15s var(--ease-emph) both;
+  transform: translateY(-5px);
   animation-delay: calc(var(--i) * 120ms + 350ms);
 }
 .hero__soft {
@@ -105,7 +106,8 @@
 .hero__lead {
   max-width: 46ch;
   color: rgb(var(--white-rgb) / 0.96);
-  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  /* font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem); */
+  font-size: clamp(0.9rem, 0.85rem + 0.15vw, 1rem);
   line-height: 1.65;
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 6px 22px rgb(0 0 0 / 0.32);
 }

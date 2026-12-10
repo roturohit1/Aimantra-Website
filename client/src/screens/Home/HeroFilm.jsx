@@ -14,16 +14,26 @@ import { prefersReducedMotion } from "../../ui/observe";
  *   off-screen or the tab is hidden.
  */
 const FILM = {
-  webm: "/media/hero-glass-1080.webm",
-  mp4: "/media/hero-glass-1080.mp4",
-  webmSmall: "/media/hero-glass-720.webm",
-  mp4Small: "/media/hero-glass-720.mp4",
-  posterAvif: "/media/hero-glass-poster.avif",
-  poster: "/media/hero-glass-poster.webp",
-  posterJpg: "/media/hero-glass-poster.jpg",
-  posterSmall: "/media/hero-glass-poster-960.webp",
-  posterSmallJpg: "/media/hero-glass-poster-960.jpg",
+  webm: "",
+  mp4: "/media/aimantra-spark-hero-with-music (1).mp4",
+  webmSmall: "",
+  mp4Small: "/media/aimantra-spark-hero-with-music (1).mp4",
+  posterAvif: "",
+  poster: "",
 };
+
+// const FILM = {
+//   webm: "",
+//   mp4: "/media/aimantra-spark-hero-with-music (1).mp4",
+//   webmSmall: "",
+//   mp4Small: "/media/aimantra-spark-hero-with-music (1).mp4",
+//   posterAvif: "/media/hero-glass-poster.avif",
+//   poster: "/media/hero-glass-poster.webp",
+//   posterJpg: "/media/hero-glass-poster.jpg",
+//   posterSmall: "/media/hero-glass-poster-960.webp",
+//   posterSmallJpg: "/media/hero-glass-poster-960.jpg",
+// };
+
 
 function connection() {
   return typeof navigator !== "undefined" ? navigator.connection : undefined;
@@ -104,7 +114,7 @@ export default function HeroFilm() {
           <video
             ref={video}
             className={`film__video${ready ? " is-ready" : ""}`}
-            muted
+            // muted
             loop
             playsInline
             autoPlay

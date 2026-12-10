@@ -62,7 +62,7 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false, rat
       ref={ref}
       className={className}
       poster={pub(poster)}
-      muted
+      // muted
       loop
       playsInline
       autoPlay={eager}

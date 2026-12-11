@@ -26,7 +26,6 @@ const FILM = {
   posterSmallJpg: "/media/spark-hero-poster-960.jpg",
 };
 
-<<<<<<< HEAD
 // const FILM = {
 //   webm: "",
 //   mp4: "/media/aimantra-spark-hero-with-music (1).mp4",
@@ -44,8 +43,6 @@ const HAS_POSTER = Boolean(
   FILM.posterAvif || FILM.poster || FILM.posterJpg || FILM.posterSmall || FILM.posterSmallJpg
 );
 
-=======
->>>>>>> 30536fdd248e96fd59ed24f25a44176442b2ebdd
 function connection() {
   return typeof navigator !== "undefined" ? navigator.connection : undefined;
 }
@@ -72,7 +69,6 @@ export default function HeroFilm() {
   const [small] = useState(wantsSmall);
   const [ready, setReady] = useState(false);
 
-<<<<<<< HEAD
   const webmSrc = small ? FILM.webmSmall : FILM.webm;
   const mp4Src = small ? FILM.mp4Small : FILM.mp4;
 
@@ -85,19 +81,11 @@ export default function HeroFilm() {
     v.defaultMuted = true;
 
     let inView = true;
-=======
-  useEffect(() => {
-    const v = video.current;
-    if (still || !v) return undefined;
-    const onReady = () => setReady(true);
-    v.addEventListener("canplay", onReady);
-    if (v.readyState >= 3) onReady();
->>>>>>> 30536fdd248e96fd59ed24f25a44176442b2ebdd
     const play = () => {
       if (!inView || document.hidden) return;
       v.muted = true;
       const p = v.play?.();
-      if (p && p.catch) p.catch(() => {});
+      if (p && p.catch) p.catch(() => { });
     };
     const onReady = () => {
       setReady(true);
@@ -138,11 +126,7 @@ export default function HeroFilm() {
       io?.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
-<<<<<<< HEAD
   }, [still, webmSrc, mp4Src]);
-=======
-  }, [still]);
->>>>>>> 30536fdd248e96fd59ed24f25a44176442b2ebdd
 
   return (
     <div className="film" aria-hidden="true">
@@ -162,10 +146,6 @@ export default function HeroFilm() {
           <video
             ref={video}
             className={`film__video${ready ? " is-ready" : ""}`}
-<<<<<<< HEAD
-=======
-            poster={pub(small ? FILM.posterSmall : FILM.posterJpg)}
->>>>>>> 30536fdd248e96fd59ed24f25a44176442b2ebdd
             muted
             loop
             playsInline
@@ -173,22 +153,8 @@ export default function HeroFilm() {
             preload="auto"
             disablePictureInPicture
           >
-<<<<<<< HEAD
             {webmSrc && <source src={pub(webmSrc)} type="video/webm" />}
             {mp4Src && <source src={pub(mp4Src)} type="video/mp4" />}
-=======
-            {small ? (
-              <>
-                <source src={pub(FILM.webmSmall)} type="video/webm" />
-                <source src={pub(FILM.mp4Small)} type="video/mp4" />
-              </>
-            ) : (
-              <>
-                <source src={pub(FILM.webm)} type="video/webm" />
-                <source src={pub(FILM.mp4)} type="video/mp4" />
-              </>
-            )}
->>>>>>> 30536fdd248e96fd59ed24f25a44176442b2ebdd
           </video>
         )}
       </div>

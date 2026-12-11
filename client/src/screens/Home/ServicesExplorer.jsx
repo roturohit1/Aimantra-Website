@@ -1,12 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Eyebrow } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
-<<<<<<< HEAD
-import { BrowserFrame, PhoneFrame } from "../../ui/Media";
-import { prefersReducedMotion } from "../../ui/observe";
-=======
 import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
->>>>>>> 30536fdd248e96fd59ed24f25a44176442b2ebdd
+import { prefersReducedMotion } from "../../ui/observe";
 import { useCmsProjectMap, useCmsServices } from "../../data/cms";
 
 /*
@@ -144,15 +140,6 @@ export default function ServicesExplorer({ index = "03", headingId = "services-t
                     <div className="svx__inline-visual">
                       <Visual s={s} byId={byId} />
                     </div>
-<<<<<<< HEAD
-=======
-                    <ul className="svx__points">
-                      {(s.points || []).map((pt) => (
-                        <li key={pt}>{pt}</li>
-                      ))}
-                    </ul>
-                    <TextLink to="/#services">More on {s.title.toLowerCase()}</TextLink>
->>>>>>> 30536fdd248e96fd59ed24f25a44176442b2ebdd
                   </div>
                 </li>
               );

@@ -1,0 +1,154 @@
+import { useEffect, useRef, useState } from "react";
+import { ButtonLink, Eyebrow, TextLink } from "../../ui/kit";
+import { BrowserFrame, pub } from "../../ui/Media";
+import { prefersReducedMotion } from "../../ui/observe";
+import { useCmsProjectMap } from "../../data/cms";
+import HeroFilm from "./HeroFilm";
+import { Link } from "../../navigation";
+
+/**
+ * Homepage product stage playlist — live-site reels from AyurMuni and Consult AI.
+ */
+const REEL_PLAYLIST = [
+  { id: "ayurmuni", src: "/work/reel-ayurmuni.mp4", poster: "/work/reel-ayurmuni.webp" },
+  { id: "consultai", src: "/work/reel-consultai.mp4", poster: "/work/reel-consultai.webp" },
+];
+
+/** Showreel from live AyurMuni + Consult AI. Address bar follows the active clip. */
+function HeroReel() {
+  const video = useRef(null);
+  const [clip, setClip] = useState(0);
+  const [reduceMotion, setReduceMotion] = useState(false);
+  const { byId } = useCmsProjectMap();
+  const active = REEL_PLAYLIST[clip] || REEL_PLAYLIST[0];
+  const host = byId[active.id]?.host || byId.ayurmuni?.host || "ayurmuni.com";
+  const showStill = reduceMotion || !active.src;
+
+  useEffect(() => {
+    if (prefersReducedMotion() || navigator.connection?.saveData) {
+      setReduceMotion(true);
+      return undefined;
+    }
+    if (!active.src) {
+      const timer = window.setTimeout(() => setClip((i) => (i + 1) % REEL_PLAYLIST.length), active.holdMs || 5000);
+      return () => window.clearTimeout(timer);
+    }
+    const v = video.current;
+    if (!v) return undefined;
+    const onEnded = () => setClip((i) => (i + 1) % REEL_PLAYLIST.length);
+    v.addEventListener("ended", onEnded);
+    const p = v.play?.();
+    if (p && p.catch) p.catch(() => {});
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        const q = v.play?.();
+        if (q && q.catch) q.catch(() => {});
+      } else if (!v.paused) {
+        v.pause();
+      }
+    });
+    io.observe(v);
+    return () => {
+      v.removeEventListener("ended", onEnded);
+      io.disconnect();
+    };
+  }, [active.src, active.holdMs, clip]);
+
+  return (
+    <figure className="frame hero__reel" style={{ margin: 0 }}>
+      <div className="frame__bar" aria-hidden="true">
+        <span className="frame__dots">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="frame__url">{host}</span>
+        <span className="hero__rec">Live site</span>
+      </div>
+      <div className="frame__media">
+        {showStill ? (
+          <img src={pub(active.poster)} alt={`${byId[active.id]?.name || "Product"} from the live site`} />
+        ) : (
+          <video
+            key={active.src}
+            ref={video}
+            src={pub(active.src)}
+            poster={pub(active.poster)}
+            muted
+            playsInline
+            autoPlay
+            preload="auto"
+            aria-label="Showreel recorded from the live AyurMuni and Consult AI websites"
+          />
+        )}
+      </div>
+    </figure>
+  );
+}
+
+export default function HomeHero() {
+  const { projects: PROJECTS } = useCmsProjectMap();
+  const stage = useRef(null);
+  const hero = useRef(null);
+
+  // Scroll-linked: the film dims and drifts as the hero leaves; the product
+  // stage straightens out of a slight tilt as it arrives. Transforms only.
+  useEffect(() => {
+    const el = stage.current;
+    const h = hero.current;
+    if (!el || !h || prefersReducedMotion()) {
+      el?.style.setProperty("--p", "1");
+      return undefined;
+    }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const vh = window.innerHeight || 1;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--p", Math.min(1, Math.max(0, 1 - (r.top - vh * 0.2) / (vh * 0.7))).toFixed(3));
+      const hr = h.getBoundingClientRect();
+      h.style.setProperty("--hp", Math.min(1, Math.max(0, -hr.top / Math.max(1, hr.height))).toFixed(3));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return (
+    <>
+      <section className="hero tone-night" data-tone="dark" aria-labelledby="hero-title" ref={hero}>
+        <HeroFilm />
+
+       
+
+        <div className="hero__foot hero-in" style={{ "--i": 6 }}>
+          <div className="wrap hero__foot-in">
+            <p className="hero__foot-label">
+              <span className="chip chip--live">Live in production</span>
+            </p>
+            <ul className="hero__proof">
+              {PROJECTS.map((p) => (
+                <li key={p.id}>
+                  <Link to={p.caseStudy || `/projects#${p.id}`}>{p.short || p.name}</Link>
+                </li>
+              ))}
+            </ul>
+            <a href="#showreel" className="hero__cue" aria-label="Scroll to the showreel">
+              <span aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      
+    </>
+  );
+}

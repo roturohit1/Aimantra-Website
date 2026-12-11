@@ -1,6 +1,11 @@
-node_modules
-build
-.next
-.env
-.env.local
 .DS_Store
+
+# Frontend (client/)
+client/node_modules/
+client/build/
+client/.next/
+client/.env
+client/.env.local
+
+# Django backend
+server/

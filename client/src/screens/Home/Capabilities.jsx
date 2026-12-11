@@ -13,15 +13,15 @@ export default function Capabilities({ index = "07", tone = "" }) {
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="caps-title" className="t-h2">
-              The industry default. The AiMantra standard.
+              Why Choose AiMantra
             </h2>
           </Reveal>
-          <Reveal delay={2} className="shead__aside">
+          {/* <Reveal delay={2} className="shead__aside">
             <p>
               Most vendors sell familiarity. We sell software that earns its place — measured in
               decisions sped up, hours returned, and work that holds under real use.
             </p>
-          </Reveal>
+          </Reveal> */}
         </header>
 
         <div className="caps__compare" role="table" aria-label="Industry default versus AiMantra standard">

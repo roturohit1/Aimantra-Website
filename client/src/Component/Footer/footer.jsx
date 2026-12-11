@@ -9,7 +9,7 @@ const GROUPS = [
     label: "Company",
     links: [
       { label: "About Us", to: "/about" },
-      { label: "Services", to: "/services" },
+      { label: "Services", to: "/#services" },
       { label: "Projects", to: "/projects" },
       { label: "Career", to: "/career" },
       { label: "Contact", to: "/contact" },
@@ -18,10 +18,10 @@ const GROUPS = [
   {
     label: "Services",
     links: [
-      { label: "Website Development", to: "/services#sv-web" },
-      { label: "Web Applications", to: "/services#sv-apps" },
-      { label: "Mobile Apps", to: "/services#sv-mobile" },
-      { label: "Custom Software", to: "/services#sv-software" },
+      { label: "Website Development", to: "/#services" },
+      { label: "Web Applications", to: "/#services" },
+      { label: "Mobile Apps", to: "/#services" },
+      { label: "Custom Software", to: "/#services" },
     ],
   },
   {

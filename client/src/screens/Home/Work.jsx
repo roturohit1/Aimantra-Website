@@ -95,7 +95,7 @@ export default function Work() {
       <div className="wrap">
         <header className="shead">
           <Reveal className="shead__label">
-            <Eyebrow index="02">Selected work</Eyebrow>
+            <Eyebrow index="02">Our work</Eyebrow>
           </Reveal>
           <Reveal delay={1} className="shead__title">
             <h2 id="work-title" className="t-h2">

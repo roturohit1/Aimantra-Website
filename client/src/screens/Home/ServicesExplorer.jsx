@@ -1,13 +1,56 @@
 import { useEffect, useRef, useState } from "react";
 import { Eyebrow } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
+<<<<<<< HEAD
 import { BrowserFrame, PhoneFrame } from "../../ui/Media";
 import { prefersReducedMotion } from "../../ui/observe";
+=======
+import { BrowserFrame, PhoneFrame, pub } from "../../ui/Media";
+>>>>>>> 30536fdd248e96fd59ed24f25a44176442b2ebdd
 import { useCmsProjectMap, useCmsServices } from "../../data/cms";
+
+/*
+ * Illustration shown in the browser-frame preview for each service
+ * (supplied by Rishabh, converted from PNG to WebP: 1200w + 640w).
+ */
+const PREVIEW_ART = {
+  "sv-web": {
+    src: "/media/responsive-web-design.webp",
+    alt: "Illustration of a responsive website shown on a desktop monitor, laptop, tablet and phone",
+  },
+  "sv-apps": {
+    src: "/media/web-app-dashboard.webp",
+    alt: "Illustration of a web application dashboard with charts, a workflow diagram and connected tools",
+  },
+  "sv-mobile": {
+    src: "/media/mobile-app-ecosystem.webp",
+    alt: "Illustration of a mobile app on a smartphone surrounded by connected feature icons",
+  },
+  "sv-software": {
+    src: "/media/connected-ai-core.webp",
+    alt: "Illustration of an AI core connected to code, analytics, cloud and automation modules",
+  },
+};
+
+const small = (src) => src.replace(/\.webp$/, "-640.webp");
 
 function Visual({ s, byId }) {
   const proof = byId[s.proof];
   const proofName = proof?.name || s.title;
+  const art = PREVIEW_ART[s.id];
+  if (art) {
+    // Keep the browser frame and the URL bar exactly as before; only the picture changes.
+    return (
+      <BrowserFrame
+        url={s.url}
+        src={art.src}
+        srcSet={`${pub(small(art.src))} 640w, ${pub(art.src)} 1200w`}
+        sizes="(max-width: 960px) calc(100vw - 48px), 56vw"
+        alt={art.alt}
+        className="svx__art"
+      />
+    );
+  }
   return s.phone ? (
     <div className="svx__phone">
       <PhoneFrame src={s.image} alt={`${proofName} on a phone`} />
@@ -58,7 +101,7 @@ export default function ServicesExplorer({ index = "03", headingId = "services-t
   }, []);
 
   return (
-    <section id="services" className="section svx tone-blue grain" data-tone="dark" aria-labelledby={headingId}>
+    <section id="services-explorer" className="section svx tone-blue grain" data-tone="dark" aria-labelledby={headingId}>
       <div className="wrap svx__wrap">
         <header className="shead">
           <Reveal className="shead__label">
@@ -101,6 +144,15 @@ export default function ServicesExplorer({ index = "03", headingId = "services-t
                     <div className="svx__inline-visual">
                       <Visual s={s} byId={byId} />
                     </div>
+<<<<<<< HEAD
+=======
+                    <ul className="svx__points">
+                      {(s.points || []).map((pt) => (
+                        <li key={pt}>{pt}</li>
+                      ))}
+                    </ul>
+                    <TextLink to="/#services">More on {s.title.toLowerCase()}</TextLink>
+>>>>>>> 30536fdd248e96fd59ed24f25a44176442b2ebdd
                   </div>
                 </li>
               );

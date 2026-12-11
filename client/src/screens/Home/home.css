@@ -952,6 +952,11 @@ html[data-theme="dark"] .pillars__item::before {
   width: 34%;
   margin-inline: auto;
 }
+/* Illustration previews: show the whole 16:9 artwork inside the browser frame. */
+.svx__art .frame__media img {
+  object-fit: contain;
+  object-position: center;
+}
 .svx__caption {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
@@ -1850,5 +1855,270 @@ html[data-theme="dark"] .lead__sign::before {
   .hero__phone,
   .hero__aside {
     transform: none !important;
+  }
+}
+
+/* ---------- 05 / Industries (homepage redesign mock-up) ----------
+   Kept dark navy in both site themes, like the mock-up. */
+.indw {
+  --indw-bg: #0e1a2e;
+  --indw-card: #13223b;
+  --indw-line: rgba(255, 255, 255, 0.08);
+  --indw-red: #f06a6e;
+  --indw-blue: #7aa7ee;
+  --indw-text: #c9d2e1;
+  --indw-muted: #a9b4c7;
+  --indw-chip: #dde3ee;
+  background: var(--indw-bg);
+  color: #ffffff;
+  color-scheme: dark;
+}
+.indw__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--indw-text);
+}
+.indw__rule {
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--indw-red);
+  flex: none;
+}
+.indw__eyebrow b {
+  font-weight: 500;
+  color: var(--indw-red);
+}
+.indw__title {
+  margin: 18px 0 0;
+  color: #ffffff;
+}
+.indw__accent {
+  color: var(--indw-blue);
+}
+.indw__intro {
+  margin: 14px 0 0;
+  max-width: 620px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--indw-text);
+}
+.indw__grid {
+  list-style: none;
+  margin: 48px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.indw__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px;
+  border-radius: 16px;
+  background: var(--indw-card);
+  border: 1px solid var(--indw-line);
+}
+.indw__card--wide {
+  grid-column: 1 / -1;
+}
+.indw__icon {
+  display: block;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  color: var(--indw-blue);
+}
+.indw__name {
+  margin: 18px 0 0;
+  font-size: 19px;
+  font-weight: 600;
+  color: #ffffff;
+}
+.indw__text {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--indw-muted);
+}
+.indw__chips {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 16px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.indw__chip {
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(122, 167, 238, 0.4);
+  color: var(--indw-chip);
+}
+.indw__chip--placeholder {
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  color: var(--indw-muted);
+}
+/* Tablet: two columns; the full-width card still spans the row. */
+@media (max-width: 1023px) {
+  .indw__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Mobile: one column. */
+@media (max-width: 639px) {
+  .indw__grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 36px;
+  }
+  .indw__card {
+    padding: 24px;
+  }
+}
+
+/* ---------- 09 / FAQ (homepage redesign mock-up) ----------
+   Kept dark navy in both site themes, like Industries. */
+.faqh {
+  --faqh-bg: #0e1a2e;
+  --faqh-line: rgba(255, 255, 255, 0.14);
+  --faqh-red: #f06a6e;
+  --faqh-blue: #7aa7ee;
+  --faqh-text: #c9d2e1;
+  --faqh-muted: #a9b4c7;
+  background: var(--faqh-bg);
+  color: #ffffff;
+  color-scheme: dark;
+}
+.faqh__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: start;
+}
+.faqh__aside {
+  position: sticky;
+  top: calc(var(--nav-h) + 32px);
+}
+.faqh__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faqh-text);
+}
+.faqh__rule {
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--faqh-red);
+  flex: none;
+}
+.faqh__eyebrow b {
+  font-weight: 500;
+  color: var(--faqh-red);
+}
+.faqh__title {
+  margin: 18px 0 0;
+  color: #ffffff;
+  text-wrap: initial;
+}
+.faqh__accent {
+  color: var(--faqh-blue);
+}
+.faqh__list {
+  border-bottom: 1px solid var(--faqh-line);
+}
+.faqh__item {
+  border-top: 1px solid var(--faqh-line);
+}
+.faqh__q {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.faqh__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 22px 0;
+  border: 0;
+  background: none;
+  color: #ffffff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.faqh__btn:focus-visible {
+  outline: 2px solid var(--faqh-blue);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.faqh__icon {
+  flex: none;
+  min-width: 1em;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--faqh-muted);
+}
+.faqh__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s var(--ease-out, ease);
+}
+.faqh__item.is-open .faqh__panel {
+  grid-template-rows: 1fr;
+}
+.faqh__panel-in {
+  overflow: hidden;
+  min-height: 0;
+}
+.faqh__a {
+  margin: 0;
+  padding: 0 40px 22px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--faqh-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .faqh__panel {
+    transition: none;
+  }
+}
+/* Tablet and mobile: single column. */
+@media (max-width: 1023px) {
+  .faqh__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .faqh__aside {
+    position: static;
+  }
+}
+@media (max-width: 639px) {
+  .faqh__q {
+    font-size: 17px;
+  }
+  .faqh__btn {
+    padding: 18px 0;
+  }
+  .faqh__a {
+    padding-right: 0;
+    padding-bottom: 18px;
   }
 }

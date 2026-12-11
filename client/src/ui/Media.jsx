@@ -75,7 +75,7 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false, rat
 }
 
 /** Browser chrome around a real product screen (image or footage). */
-export function BrowserFrame({ url, src, alt, video, poster, light = false, eager = false, className = "", position, ratio, rate }) {
+export function BrowserFrame({ url, src, alt, video, poster, light = false, eager = false, className = "", position, ratio, rate, srcSet, sizes }) {
   return (
     <figure className={`frame ${light ? "frame--light" : ""} ${className}`.trim()} style={{ margin: 0 }}>
       <div className="frame__bar" aria-hidden="true">
@@ -97,6 +97,8 @@ export function BrowserFrame({ url, src, alt, video, poster, light = false, eage
         ) : (
           <img
             src={pub(src)}
+            srcSet={srcSet}
+            sizes={srcSet ? sizes : undefined}
             alt={alt}
             loading={eager ? "eager" : "lazy"}
             decoding="async"

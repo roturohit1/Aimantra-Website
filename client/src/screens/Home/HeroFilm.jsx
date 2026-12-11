@@ -4,36 +4,27 @@ import { prefersReducedMotion } from "../../ui/observe";
 
 /**
  * Full-bleed cinematic background for the home hero.
- * Film: an abstract blue glass-and-steel architectural render generated for
- * AiMantra (see public/media/CREDITS.md), encoded as VP9 WebM + H.264 MP4 at
- * 1080p and 720p with a seamless 20 s boomerang loop.
+ * Film: "aimantra-spark-hero" (46 s, with a music track in the original), re-encoded
+ * without audio as VP9 WebM + H.264 MP4 at 1080p and 720p, faststart, with posters
+ * taken from its first frame.
  *
  * - Phones (<768px), reduced motion, Save-Data and slow connections get the still poster only.
- * - Sources are attached after mount, chosen by viewport, so nothing competes with first paint.
+ * - Sources are in the markup from the first render (no waiting for window load / idle).
+ * - Muted + playsInline so browsers allow autoplay.
  * - The film fades in from the poster once it can play, and pauses when it is
  *   off-screen or the tab is hidden.
  */
 const FILM = {
-  webm: "",
-  mp4: "/media/aimantra-spark-hero-with-music (1).mp4",
-  webmSmall: "",
-  mp4Small: "/media/aimantra-spark-hero-with-music (1).mp4",
-  posterAvif: "",
-  poster: "",
+  webm: "/media/spark-hero-1080.webm",
+  mp4: "/media/spark-hero-1080.mp4",
+  webmSmall: "/media/spark-hero-720.webm",
+  mp4Small: "/media/spark-hero-720.mp4",
+  posterAvif: "/media/spark-hero-poster.avif",
+  poster: "/media/spark-hero-poster.webp",
+  posterJpg: "/media/spark-hero-poster.jpg",
+  posterSmall: "/media/spark-hero-poster-960.webp",
+  posterSmallJpg: "/media/spark-hero-poster-960.jpg",
 };
-
-// const FILM = {
-//   webm: "",
-//   mp4: "/media/aimantra-spark-hero-with-music (1).mp4",
-//   webmSmall: "",
-//   mp4Small: "/media/aimantra-spark-hero-with-music (1).mp4",
-//   posterAvif: "/media/hero-glass-poster.avif",
-//   poster: "/media/hero-glass-poster.webp",
-//   posterJpg: "/media/hero-glass-poster.jpg",
-//   posterSmall: "/media/hero-glass-poster-960.webp",
-//   posterSmallJpg: "/media/hero-glass-poster-960.jpg",
-// };
-
 
 function connection() {
   return typeof navigator !== "undefined" ? navigator.connection : undefined;
@@ -58,32 +49,14 @@ export default function HeroFilm() {
   const video = useRef(null);
   const [still] = useState(wantsStill);
   const [small] = useState(wantsSmall);
-  const [armed, setArmed] = useState(false);
   const [ready, setReady] = useState(false);
-
-  // Attach the sources once the page has loaded (or on idle), not during first paint.
-  useEffect(() => {
-    if (still) return undefined;
-    let idle = 0;
-    const arm = () => {
-      if ("requestIdleCallback" in window) idle = window.requestIdleCallback(() => setArmed(true), { timeout: 1500 });
-      else idle = window.setTimeout(() => setArmed(true), 200);
-    };
-    if (document.readyState === "complete") arm();
-    else window.addEventListener("load", arm, { once: true });
-    return () => {
-      window.removeEventListener("load", arm);
-      if (idle) (window.cancelIdleCallback || window.clearTimeout)(idle);
-    };
-  }, [still]);
 
   useEffect(() => {
     const v = video.current;
-    if (still || !armed || !v) return undefined;
+    if (still || !v) return undefined;
     const onReady = () => setReady(true);
     v.addEventListener("canplay", onReady);
     if (v.readyState >= 3) onReady();
-    v.load();
     const play = () => {
       const p = v.play?.();
       if (p && p.catch) p.catch(() => {});
@@ -98,7 +71,7 @@ export default function HeroFilm() {
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [still, armed]);
+  }, [still]);
 
   return (
     <div className="film" aria-hidden="true">
@@ -114,25 +87,25 @@ export default function HeroFilm() {
           <video
             ref={video}
             className={`film__video${ready ? " is-ready" : ""}`}
-            // muted
+            poster={pub(small ? FILM.posterSmall : FILM.posterJpg)}
+            muted
             loop
             playsInline
             autoPlay
-            preload="metadata"
+            preload="auto"
             disablePictureInPicture
           >
-            {armed &&
-              (small ? (
-                <>
-                  <source src={pub(FILM.webmSmall)} type="video/webm" />
-                  <source src={pub(FILM.mp4Small)} type="video/mp4" />
-                </>
-              ) : (
-                <>
-                  <source src={pub(FILM.webm)} type="video/webm" />
-                  <source src={pub(FILM.mp4)} type="video/mp4" />
-                </>
-              ))}
+            {small ? (
+              <>
+                <source src={pub(FILM.webmSmall)} type="video/webm" />
+                <source src={pub(FILM.mp4Small)} type="video/mp4" />
+              </>
+            ) : (
+              <>
+                <source src={pub(FILM.webm)} type="video/webm" />
+                <source src={pub(FILM.mp4)} type="video/mp4" />
+              </>
+            )}
           </video>
         )}
       </div>

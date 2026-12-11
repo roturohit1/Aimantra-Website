@@ -3,14 +3,13 @@
 import { useEffect, useRef, lazy, Suspense } from "react";
 import { scrollToElement } from "./ui/observe";
 import { startMotion } from "./ui/motion";
-import { Routes, Route, useLocation as useRRLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation as useRRLocation } from "react-router-dom";
 import { Navbar } from "./Component/NavBar/Navbar";
 import Footer from "./Component/Footer/footer";
 import { ThemeProvider } from "./theme/ThemeContext";
 
 const Landing      = lazy(() => import("./Component/Landing/Landing"));
 const AboutPage    = lazy(() => import("./screens/About/AboutPage"));
-const ServicesPage = lazy(() => import("./screens/Services/ServicesPage"));
 const ProjectsPage = lazy(() => import("./screens/Projects/ProjectsPage"));
 const ProjectDetail = lazy(() => import("./screens/Projects/ProjectDetail"));
 const Career       = lazy(() => import("./Component/Career/Career"));
@@ -83,7 +82,7 @@ function Shell() {
           <Routes>
             <Route path="/"             element={<Landing />} />
             <Route path="/about"        element={<AboutPage />} />
-            <Route path="/services"     element={<ServicesPage />} />
+            <Route path="/services"     element={<Navigate to="/#services" replace />} />
             <Route path="/projects"     element={<ProjectsPage />} />
             <Route path="/projects/hrms" element={<ProjectDetail id="hrms" />} />
             <Route path="/projects/:id" element={<ProjectDetail />} />

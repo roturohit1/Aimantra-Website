@@ -26,17 +26,35 @@ const FILM = {
   posterSmallJpg: "/media/spark-hero-poster-960.jpg",
 };
 
+// const FILM = {
+//   webm: "",
+//   mp4: "/media/aimantra-spark-hero-with-music (1).mp4",
+//   webmSmall: "",
+//   mp4Small: "/media/aimantra-spark-hero-with-music (1).mp4",
+//   posterAvif: "/media/hero-glass-poster.avif",
+//   poster: "/media/hero-glass-poster.webp",
+//   posterJpg: "/media/hero-glass-poster.jpg",
+//   posterSmall: "/media/hero-glass-poster-960.webp",
+//   posterSmallJpg: "/media/hero-glass-poster-960.jpg",
+// };
+
+
+const HAS_POSTER = Boolean(
+  FILM.posterAvif || FILM.poster || FILM.posterJpg || FILM.posterSmall || FILM.posterSmallJpg
+);
+
 function connection() {
   return typeof navigator !== "undefined" ? navigator.connection : undefined;
 }
 
 function wantsStill() {
-  if (typeof window === "undefined") return true;
+  if (typeof window === "undefined") return false;
   if (prefersReducedMotion()) return true;
   const c = connection();
   if (c?.saveData) return true;
   if (/(^|-)(2g|3g)$/.test(c?.effectiveType || "")) return true;
-  return !window.matchMedia?.("(min-width: 768px)").matches;
+  if (HAS_POSTER && !window.matchMedia?.("(min-width: 768px)").matches) return true;
+  return false;
 }
 
 // Tablets and small laptops get the lighter 720p encodes.
@@ -51,43 +69,83 @@ export default function HeroFilm() {
   const [small] = useState(wantsSmall);
   const [ready, setReady] = useState(false);
 
+  const webmSrc = small ? FILM.webmSmall : FILM.webm;
+  const mp4Src = small ? FILM.mp4Small : FILM.mp4;
+
   useEffect(() => {
     const v = video.current;
     if (still || !v) return undefined;
-    const onReady = () => setReady(true);
-    v.addEventListener("canplay", onReady);
-    if (v.readyState >= 3) onReady();
+
+    // Browsers block unmuted autoplay on initial load before a user gesture.
+    v.muted = true;
+    v.defaultMuted = true;
+
+    let inView = true;
     const play = () => {
+      if (!inView || document.hidden) return;
+      v.muted = true;
       const p = v.play?.();
-      if (p && p.catch) p.catch(() => {});
+      if (p && p.catch) p.catch(() => { });
     };
-    play();
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? play() : v.pause()), { threshold: 0.02 });
-    io.observe(v);
+    const onReady = () => {
+      setReady(true);
+      play();
+    };
+
+    v.addEventListener("loadeddata", onReady);
+    v.addEventListener("canplay", onReady);
+    v.addEventListener("playing", onReady);
+
+    if (v.readyState >= 2) {
+      onReady();
+    } else {
+      if (v.networkState === 0) v.load?.();
+      play();
+    }
+
+    let io = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        ([e]) => {
+          inView = e.isIntersecting;
+          if (inView) play();
+          else if (!v.paused) v.pause();
+        },
+        { threshold: 0.02 }
+      );
+      io.observe(v);
+    }
+
     const onVis = () => (document.hidden ? v.pause() : play());
     document.addEventListener("visibilitychange", onVis);
+
     return () => {
+      v.removeEventListener("loadeddata", onReady);
       v.removeEventListener("canplay", onReady);
-      io.disconnect();
+      v.removeEventListener("playing", onReady);
+      io?.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [still]);
+  }, [still, webmSrc, mp4Src]);
 
   return (
     <div className="film" aria-hidden="true">
       <div className="film__media">
-        <picture>
-          <source media="(max-width: 767px)" srcSet={pub(FILM.posterSmall)} type="image/webp" />
-          <source media="(max-width: 767px)" srcSet={pub(FILM.posterSmallJpg)} type="image/jpeg" />
-          <source srcSet={pub(FILM.posterAvif)} type="image/avif" />
-          <source srcSet={pub(FILM.poster)} type="image/webp" />
-          <img className="film__poster" src={pub(FILM.posterJpg)} alt="" fetchpriority="high" decoding="async" />
-        </picture>
+        {HAS_POSTER && (
+          <picture>
+            {FILM.posterSmall && <source media="(max-width: 767px)" srcSet={pub(FILM.posterSmall)} type="image/webp" />}
+            {FILM.posterSmallJpg && <source media="(max-width: 767px)" srcSet={pub(FILM.posterSmallJpg)} type="image/jpeg" />}
+            {FILM.posterAvif && <source srcSet={pub(FILM.posterAvif)} type="image/avif" />}
+            {FILM.poster && <source srcSet={pub(FILM.poster)} type="image/webp" />}
+            {(FILM.posterJpg || FILM.poster) && (
+              <img className="film__poster" src={pub(FILM.posterJpg || FILM.poster)} alt="" fetchpriority="high" decoding="async" />
+            )}
+          </picture>
+        )}
         {!still && (
           <video
             ref={video}
             className={`film__video${ready ? " is-ready" : ""}`}
-            poster={pub(small ? FILM.posterSmall : FILM.posterJpg)}
             muted
             loop
             playsInline
@@ -95,17 +153,8 @@ export default function HeroFilm() {
             preload="auto"
             disablePictureInPicture
           >
-            {small ? (
-              <>
-                <source src={pub(FILM.webmSmall)} type="video/webm" />
-                <source src={pub(FILM.mp4Small)} type="video/mp4" />
-              </>
-            ) : (
-              <>
-                <source src={pub(FILM.webm)} type="video/webm" />
-                <source src={pub(FILM.mp4)} type="video/mp4" />
-              </>
-            )}
+            {webmSrc && <source src={pub(webmSrc)} type="video/webm" />}
+            {mp4Src && <source src={pub(mp4Src)} type="video/mp4" />}
           </video>
         )}
       </div>

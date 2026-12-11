@@ -43,14 +43,22 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false, rat
   useEffect(() => {
     const el = ref.current;
     if (!el || still || !armed) return undefined;
+    el.muted = true;
+    el.defaultMuted = true;
     el.playbackRate = speed;
+    if (el.networkState === 0) el.load?.();
     const tryPlay = () => {
+      el.muted = true;
       const p = el.play?.();
       if (p && p.catch) p.catch(() => {});
     };
     tryPlay();
     el.addEventListener("loadeddata", tryPlay);
-    return () => el.removeEventListener("loadeddata", tryPlay);
+    el.addEventListener("canplay", tryPlay);
+    return () => {
+      el.removeEventListener("loadeddata", tryPlay);
+      el.removeEventListener("canplay", tryPlay);
+    };
   }, [speed, armed, still, src]);
 
   if (still) {
@@ -62,14 +70,14 @@ export function AutoVideo({ src, poster, alt, className = "", eager = false, rat
       ref={ref}
       className={className}
       poster={pub(poster)}
-      // muted
+      muted
       loop
       playsInline
       autoPlay={eager}
       preload={armed ? "auto" : "none"}
       aria-label={alt}
     >
-      {armed && <source src={pub(src)} type="video/mp4" />}
+      {armed && src && <source src={pub(src)} type="video/mp4" />}
     </video>
   );
 }

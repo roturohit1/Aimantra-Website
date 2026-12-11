@@ -1,7 +1,8 @@
-import { useState } from "react";
-import { Eyebrow, TextLink } from "../../ui/kit";
+import { useEffect, useRef, useState } from "react";
+import { Eyebrow } from "../../ui/kit";
 import Reveal from "../../ui/Reveal";
 import { BrowserFrame, PhoneFrame } from "../../ui/Media";
+import { prefersReducedMotion } from "../../ui/observe";
 import { useCmsProjectMap, useCmsServices } from "../../data/cms";
 
 function Visual({ s, byId }) {
@@ -17,14 +18,44 @@ function Visual({ s, byId }) {
 }
 
 /**
- * Four services. Choosing one (hover, focus or tap) swaps the live example
- * beside it, so the visitor sees real work for each capability.
+ * Four services. Hovering, focusing, or tapping any row smoothly shifts the
+ * row highlight and transitions the matching live preview beside it.
  */
 export default function ServicesExplorer({ index = "03", headingId = "services-title" }) {
   const { data: SERVICES } = useCmsServices();
   const { byId } = useCmsProjectMap();
   const [active, setActive] = useState(0);
-  const current = SERVICES[active] || SERVICES[0];
+  const listRef = useRef(null);
+  const previewRef = useRef(null);
+
+  useEffect(() => {
+    const el = listRef.current;
+    const pv = previewRef.current;
+    if (!el || !pv || prefersReducedMotion() || !window.matchMedia?.("(hover: hover) and (pointer: fine)").matches) {
+      return undefined;
+    }
+    let frame = 0;
+    let y = 0;
+    const onMove = (e) => {
+      const r = el.getBoundingClientRect();
+      const progress = Math.min(Math.max((e.clientY - r.top) / Math.max(1, r.height), 0), 1);
+      const overflow = el.offsetHeight - pv.offsetHeight;
+      y = overflow > 0
+        ? Math.min(Math.max(e.clientY - r.top - pv.offsetHeight * 0.35, 0), overflow)
+        : (progress - 0.35) * 64;
+      if (!frame) {
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          pv.style.setProperty("--y", `${y.toFixed(1)}px`);
+        });
+      }
+    };
+    el.addEventListener("pointermove", onMove);
+    return () => {
+      el.removeEventListener("pointermove", onMove);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
 
   return (
     <section id="services" className="section svx tone-blue grain" data-tone="dark" aria-labelledby={headingId}>
@@ -44,42 +75,39 @@ export default function ServicesExplorer({ index = "03", headingId = "services-t
         </header>
 
         <div className="svx__grid">
-          <ol className="svx__list">
+          <ol className="svx__list" ref={listRef}>
             {SERVICES.map((s, i) => {
               const on = i === active;
+              const tag = byId[s.proof]?.name;
               return (
                 <li key={s.id} className={`svx__item row-fx${on ? " is-on" : ""}`}>
                   <button
                     type="button"
                     className="svx__btn"
-                    aria-expanded={on}
+                    aria-pressed={on}
                     aria-controls={`svx-panel-${s.id}`}
                     onClick={() => setActive(i)}
-                    onMouseEnter={() => window.matchMedia?.("(hover: hover)").matches && setActive(i)}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType !== "touch") setActive(i);
+                    }}
                     onFocus={() => setActive(i)}
                   >
                     <span className="svx__num">{s.num}</span>
                     <span className="svx__name">{s.title}</span>
+                    {tag && <span className="svx__tag">{tag}</span>}
                     <span className="svx__plus" aria-hidden="true" />
                   </button>
                   <div className="svx__detail" id={`svx-panel-${s.id}`}>
-                    <p className="svx__line">{s.line}</p>
                     <div className="svx__inline-visual">
                       <Visual s={s} byId={byId} />
                     </div>
-                    <ul className="svx__points">
-                      {(s.points || []).map((pt) => (
-                        <li key={pt}>{pt}</li>
-                      ))}
-                    </ul>
-                    <TextLink to={`/services#${s.id}`}>More on {s.title.toLowerCase()}</TextLink>
                   </div>
                 </li>
               );
             })}
           </ol>
 
-          <div className="svx__panel" aria-live="polite">
+          <div className="svx__panel" ref={previewRef} aria-live="polite">
             <div className="svx__stack">
               {SERVICES.map((s, i) => (
                 <div key={s.id} className={`svx__slide${i === active ? " is-on" : ""}`} aria-hidden={i !== active}>
@@ -87,14 +115,6 @@ export default function ServicesExplorer({ index = "03", headingId = "services-t
                 </div>
               ))}
             </div>
-            {current && (
-              <div className="svx__caption">
-                <p className="svx__seen">
-                  Seen in <strong>{byId[current.proof]?.name || current.proof}</strong>
-                </p>
-                <p className="svx__text">{current.text}</p>
-              </div>
-            )}
           </div>
         </div>
       </div>
